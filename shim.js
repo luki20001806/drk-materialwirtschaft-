@@ -57,11 +57,11 @@
           await afterLogin();
         } else if (mode === 'register') {
           const { data, error } = await sb.auth.signUp({ email: $('gE').value.trim(), password: $('gP').value, options: { data: { name: $('gN').value.trim() }, emailRedirectTo: location.origin + location.pathname } });
-          if (error) throw new Error(/registered/i.test(error.message) ? 'Diese E-Mail ist schon registriert.' : error.message);
+          if (error) throw new Error(/registered/i.test(error.message) ? 'Diese E-Mail ist schon registriert.' : /rate limit/i.test(error.message) ? 'Gerade können keine Bestätigungs-Mails verschickt werden. Bitte später erneut versuchen oder einem Admin Bescheid geben.' : error.message);
           if (data.session) await afterLogin(); else { say('Fast geschafft: Bitte den Link in der E-Mail anklicken, die wir dir gerade geschickt haben.'); }
         } else if (mode === 'forgot') {
           const { error } = await sb.auth.resetPasswordForEmail($('gE').value.trim(), { redirectTo: location.origin + location.pathname });
-          if (error) throw error; say('Wenn die E-Mail bei uns bekannt ist, kommt gleich ein Link zum Zurücksetzen.');
+          if (error) throw new Error(/rate limit/i.test(error.message) ? 'Gerade können keine Mails verschickt werden. Bitte später erneut versuchen oder einen Admin fragen.' : error.message); say('Wenn die E-Mail bei uns bekannt ist, kommt gleich ein Link zum Zurücksetzen.');
         } else if (mode === 'newpw') {
           const { error } = await sb.auth.updateUser({ password: $('gP').value }); if (error) throw error;
           recovering = false; await afterLogin();
