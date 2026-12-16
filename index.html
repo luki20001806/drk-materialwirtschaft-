@@ -767,6 +767,7 @@ function applyPerms() {
   document.querySelectorAll('#nav a').forEach(a => { const f = VIEW_SEE[a.dataset.v]; a.hidden = f ? !f() : false; });
   const main = $('main'), ro = lockMain();
   curRO = !!ro;
+  if (window.APPAUTH?.pending && APPAUTH.role === 'admin' && !simRole && view !== 'lagebild' && view !== 'einstellungen') main.insertAdjacentHTML('afterbegin', `<div class="robar"><b>${APPAUTH.pending} ${APPAUTH.pending === 1 ? 'Person wartet' : 'Personen warten'} auf Freischaltung.</b> <a href="#einstellungen">Jetzt freischalten</a></div>`);
   if ((ro || simRole) && view !== 'lagebild') main.insertAdjacentHTML('afterbegin', `<div class="robar">${simRole ? `<b>Testansicht als „${esc(roleName(simRole))}“.</b> ` : ''}${ro ? `Nur Ansicht: Die Rolle „${esc(roleName(myRole()))}“ darf hier nichts ändern.` : ''}${simRole ? ' <button class="s" id="simEnd">Testansicht beenden</button>' : ''}</div>`);
   $('simEnd') && ($('simEnd').onclick = () => { simRole = ''; try { sessionStorage.removeItem('kv_simRole'); } catch (_) {} render(); });
 }

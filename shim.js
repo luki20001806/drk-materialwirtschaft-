@@ -85,7 +85,7 @@
     if (!session) { showGate('login'); return; }
     AUTH.user = session.user; await loadMember();
     if (AUTH.role === 'neu') { showGate('wait', manual ? 'Noch nicht freigeschaltet.' : '', true); return; }
-    hideGate(); resolveReady();
+    hideGate(); resolveReady(); setTimeout(() => AUTH.countPending(), 1500);
   }
   if (!sb) { document.addEventListener('DOMContentLoaded', () => showGate('nocfg')); }
   else {
@@ -100,6 +100,8 @@
 
   /* ---------- Mitglieder (Rollen) ---------- */
   AUTH.listMembers = async () => { const { data, error } = await sb.from('members').select('*').order('name'); if (error) throw error; return AUTH.members = data || []; };
+  AUTH.pending = 0;
+  AUTH.countPending = async () => { if (AUTH.role !== 'admin') { AUTH.pending = 0; return; } const m = await AUTH.listMembers().catch(() => AUTH.members); const n = m.filter(x => x.role === 'neu').length; if (n !== AUTH.pending) { AUTH.pending = n; window.__roleChanged?.(); } };
   AUTH.setRole = async (id, role) => { const { error } = await sb.from('members').update({ role }).eq('user_id', id); if (error) throw error; };
   AUTH.removeMember = async id => { const { error } = await sb.from('members').delete().eq('user_id', id); if (error) throw error; };
   AUTH.setMyName = async n => { const { error } = await sb.rpc('set_my_name', { n }); if (error) throw error; if (AUTH.member) AUTH.member.name = n; };
@@ -128,7 +130,7 @@
     chan = sb.channel('docs-live').on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, p => {
       if (p.eventType === 'DELETE') { const o = p.old || {}; cache[o.col]?.delete(o.id); emit(o.col); return; }
       const n = p.new; (cache[n.col] ||= new Map()).set(n.id, n.data); emit(n.col);
-    }).on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => { AUTH.onMembers?.(); if (AUTH.user) loadMember().then(() => window.__roleChanged?.()); })
+    }).on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => { AUTH.onMembers?.(); if (AUTH.user) loadMember().then(() => { window.__roleChanged?.(); AUTH.countPending(); }); })
       .subscribe(s => { if (s === 'SUBSCRIBED') { if (!first) loadAll().catch(() => {}); first = false; } });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadAll().catch(() => {}); });
     window.addEventListener('online', () => loadAll().catch(() => {}));
