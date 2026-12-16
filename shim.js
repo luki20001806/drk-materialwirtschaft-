@@ -186,7 +186,7 @@
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; const b = document.getElementById('install'); if (b) { b.hidden = false; b.textContent = 'App installieren'; b.onclick = async () => { deferred.prompt(); await deferred.userChoice; deferred = null; b.hidden = true; }; } });
   window.addEventListener('DOMContentLoaded', () => {
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone, b = document.getElementById('install');
-    if (ios && b) { b.hidden = false; b.textContent = 'Auf den Home-Bildschirm'; b.onclick = () => alertBox('So kommt die App auf den Home-Bildschirm: unten auf das Teilen-Symbol (Quadrat mit Pfeil) tippen, dann „Zum Home-Bildschirm“.'); }
+    if (ios && b) { b.hidden = false; b.textContent = 'Installieren'; b.onclick = () => alertBox('So kommt die App auf den Home-Bildschirm: unten auf das Teilen-Symbol (Quadrat mit Pfeil) tippen, dann „Zum Home-Bildschirm“.'); }
   });
   function alertBox(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:90vw;background:#1d1d1f;color:#fff;padding:12px 16px;border-radius:10px;z-index:9998;font-size:15px'; document.body.appendChild(d); setTimeout(() => d.remove(), 8000); d.onclick = () => d.remove(); }
 })();

@@ -25,6 +25,7 @@ header{background:var(--card);border-bottom:3px solid var(--red);position:sticky
 .brand .org{color:var(--red);font-weight:bold;font-size:26px;line-height:1;padding-right:12px;border-right:1px solid var(--line)}
 .brand h1{font-size:20px;margin:0}
 #store{font-size:13px;color:var(--mute)}
+#hello{margin-left:auto;font-size:15px;font-weight:600}#hello:empty{display:none}#hello+#store{margin-left:0}
 nav{display:flex;gap:2px;overflow-x:auto;padding:6px 14px 0;max-width:1400px;margin:0 auto}
 nav a{flex:none;padding:10px 13px;color:var(--mute);text-decoration:none;font-weight:bold;border-bottom:3px solid transparent;margin-bottom:-3px}
 nav a.on{color:var(--red);border-color:var(--red)}
@@ -156,7 +157,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .top{padding:8px 12px 0;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   #store{display:none}
   .brand{gap:8px}.brand i{width:22px;height:22px}.brand .org{font-size:20px;padding-right:8px}.brand h1{font-size:16px}
-  #install{font-size:13px;padding:6px 10px}
+  #install,#logout{font-size:13px;padding:6px 10px;min-height:0}
+  #hello{order:5;flex-basis:100%;margin:-4px 0 0;font-size:14px;color:var(--mute);font-weight:500}
+  .brand{min-width:0}.brand .org{white-space:nowrap;border:0}.brand .org+h1{display:none}
   nav{padding:2px 6px 0}nav a{padding:10px 10px}
   main{padding:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
   h2{font-size:23px}
@@ -353,7 +356,7 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
 </head>
 <body>
 <header>
-  <div class="top"><div class="brand" id="brand"><h1>Materialwirtschaft</h1></div><span id="store">Lädt …</span><button class="s" id="install" hidden>App installieren</button><button class="s" id="logout" title="Abmelden">Abmelden</button></div>
+  <div class="top"><div class="brand" id="brand"><h1>Materialwirtschaft</h1></div><span id="hello"></span><span id="store">Lädt …</span><button class="s" id="install" hidden>App installieren</button><button class="s" id="logout" title="Abmelden">Abmelden</button></div>
   <nav id="nav">
     <a href="#uebersicht" data-v="uebersicht">Übersicht</a>
     <a href="#fahrzeuge" data-v="fahrzeuge">Standorte</a>
@@ -792,7 +795,9 @@ async function initUser() {
   userNS = await claude.use('user').catch(() => null);
   if (userNS) { me.owner = !!(await userNS.isOwner().catch(() => false)); me.id = await userNS.id?.().catch(() => '') || ''; }
   me.ready = true; if (settingsLive) ensureMember(); render();
-  window.__roleChanged = () => { me.owner = APPAUTH.role === 'admin'; render(); };
+  const hello = () => { const n = (APPAUTH.member?.name || '').trim().split(/\s+/)[0]; $('hello').textContent = n ? `Willkommen, ${n}` : ''; };
+  hello();
+  window.__roleChanged = () => { me.owner = APPAUTH.role === 'admin'; hello(); render(); };
   $('logout').onclick = () => APPAUTH.signOut();
 }
 function ensureMember() {
@@ -819,7 +824,7 @@ async function rolesInto(el) {
       <button class="s" id="rpReset" ${ok ? '' : 'disabled'}>Standard wiederherstellen</button></details>`;
   $('simSel').onchange = e => { simRole = e.target.value; try { simRole ? sessionStorage.setItem('kv_simRole', simRole) : sessionStorage.removeItem('kv_simRole'); } catch (_) {} toast(simRole ? `Testansicht: ${roleName(simRole)}` : 'Testansicht beendet'); render(); };
   $('uOut').onclick = () => A.signOut();
-  $('uName').onclick = async () => { const n = prompt('Dein Name, wie ihn die anderen sehen:', A.member?.name || ''); if (n && n.trim()) { try { await A.setMyName(n.trim()); toast('Name gespeichert.'); rolesInto(el); } catch (_) { toast('Speichern fehlgeschlagen.'); } } };
+  $('uName').onclick = async () => { const n = prompt('Dein Name, wie ihn die anderen sehen:', A.member?.name || ''); if (n && n.trim()) { try { await A.setMyName(n.trim()); toast('Name gespeichert.'); window.__roleChanged?.(); rolesInto(el); } catch (_) { toast('Speichern fehlgeschlagen.'); } } };
   A.onMembers = () => { if (document.body.contains(el)) rolesInto(el); };
   if (!ok) return;
   el.querySelectorAll('[data-urole]').forEach(x => x.onchange = async () => { try { await A.setRole(x.dataset.urole, x.value); toast(x.value === 'neu' ? 'Zugang gesperrt.' : 'Rolle gespeichert.'); } catch (_) { toast('Nur Admins dürfen Rollen vergeben.'); } rolesInto(el); });
