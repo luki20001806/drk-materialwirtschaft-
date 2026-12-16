@@ -104,6 +104,8 @@
   AUTH.countPending = async () => { if (AUTH.role !== 'admin') { AUTH.pending = 0; return; } const m = await AUTH.listMembers().catch(() => AUTH.members); const n = m.filter(x => x.role === 'neu').length; if (n !== AUTH.pending) { AUTH.pending = n; window.__roleChanged?.(); } };
   AUTH.setRole = async (id, role) => { const { error } = await sb.from('members').update({ role }).eq('user_id', id); if (error) throw error; };
   AUTH.removeMember = async id => { const { error } = await sb.from('members').delete().eq('user_id', id); if (error) throw error; };
+  AUTH.setPassword = async (id, pw) => { const { error } = await sb.rpc('admin_set_password', { uid: id, pw }); if (error) throw error; };
+  AUTH.changeMyPassword = async pw => { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; };
   AUTH.setMyName = async n => { const { error } = await sb.rpc('set_my_name', { n }); if (error) throw error; if (AUTH.member) AUTH.member.name = n; };
 
   /* ---------- Datenbank wie bisher (Sammlungen + Dokumente), mit Live-Abgleich ---------- */
