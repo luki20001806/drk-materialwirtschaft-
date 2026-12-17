@@ -380,6 +380,28 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
   #bnav[hidden]{display:none!important}
   #msg{bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
+
+.svlist{display:grid;gap:10px}
+.svc{display:flex;flex-wrap:wrap;align-items:center}.svc.past{opacity:.75}
+.svcm{display:flex;gap:14px;align-items:center;padding:12px 14px;flex:1 1 320px;color:var(--ink);text-decoration:none;min-width:0}
+.svcm em{font-style:normal;color:var(--mute);font-size:24px;margin-left:auto}
+.svd{flex:none;width:52px;text-align:center;border:2px solid var(--red);border-radius:10px;padding:4px 0;line-height:1.1}.svd b{display:block;font-size:22px;color:var(--red)}.svd span{font-size:12px;font-weight:bold;text-transform:uppercase;color:var(--mute)}
+.svt{min-width:0}.svn{font-weight:bold;font-size:17px}.svchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.svact{padding:0 14px 12px;margin-left:auto}
+.svhead .svbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.svgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}.svwide{grid-column:1/-1}
+.svgrid h3{margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.svcr,.svp{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.svp{justify-content:space-between}.svpr{display:flex;gap:6px;align-items:center}.svpr select{width:auto;min-width:150px}
+.svadd{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.svadd input[type=text]{flex:1 1 180px}.svadd select{width:auto;flex:1 1 160px}
+.svv{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}.svv.locked{border:2px solid var(--red);background:var(--badb)}
+.svvh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.svvh b{font-size:16px}
+.svvb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px}.svvb label{display:block}
+.sveq{display:flex;gap:6px;flex-wrap:wrap}.sveq .x{border:0;background:none;padding:0 0 0 4px;min-height:0;font-weight:bold;cursor:pointer;color:inherit}
+.svg3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.svneed{display:flex;gap:14px;flex-wrap:wrap}
+.svnext{margin:0 0 14px}.svnr{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;flex-wrap:wrap}
+@media(max-width:700px){.svgrid{grid-template-columns:minmax(0,1fr)}.svvb{grid-template-columns:minmax(0,1fr)}.svg3{grid-template-columns:1fr 1fr}.svg3>div:first-child{grid-column:1/-1}
+  .svact{width:100%;padding:0 14px 12px}.svact button{width:100%}.svpr{width:100%}.svpr select{flex:1}}
 </style>
 </head>
 <body>
@@ -394,6 +416,7 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
     <a href="#maengel" data-v="maengel">Mängel</a>
     <a href="#berichte" data-v="berichte">Berichte</a>
     <a href="#einstellungen" data-v="einstellungen">Einstellungen</a>
+    <a href="#dienste" data-v="dienste">Dienste</a>
     <a href="#einsaetze" data-v="einsaetze" class="ops">Einsätze</a>
   </nav>
 </header>
@@ -472,8 +495,8 @@ const rgb = c => `rgb(${c.join(',')})`;
 const expW = it => isVp(it) ? settings.vpDays : settings.expDays;
 const VPCATS = () => CATS.filter(c => c.vp);
 
-let S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [] };
-const COLS = ['boxes', 'items', 'vehicles', 'protocols', 'templates', 'reports', 'retired', 'recipes', 'missions'];
+let S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [] };
+const COLS = ['boxes', 'items', 'vehicles', 'protocols', 'templates', 'reports', 'retired', 'recipes', 'missions', 'services'];
 let settings = { labelFmt: 'a4', org: '', cross: false, inspector: '', warnDays: 30, expDays: 60, vpDays: 30, mailTo: '', unit: '', appUrl: '', formUrl: '', formUrlUse: '', formKeys: [], defReview: '' };
 let view = 'uebersicht', vehId = null, vehTab = 'uebersicht', curBox = null, boxVeh = null, boxVp = false, vpTab = 'boxen';
 const F = { vp: { f: 'alle', q: '', c: '' }, a: { f: 'alle', q: '', c: '', v: '' }, r: { f: 'alle', q: '', c: '', v: '' } };
@@ -531,7 +554,7 @@ const normTpl = t => ({ id: t.id || uid(), name: str(t.name), load: t.load !== f
   secs: (Array.isArray(t.secs) ? t.secs : []).map(x => ({ h: str(x?.h), pts: (Array.isArray(x?.pts) ? x.pts : []).map(q => ({ t: str(q?.t), u: str(q?.u) })) })) });
 const normRep = r => ({ id: r.id || uid(), kind: r.kind === 'use' ? 'use' : 'def', qty: str(r.qty).slice(0, 40), vid: str(r.vid), frn: str(r.frn).slice(0, 120), what: str(r.what).slice(0, 200), spot: str(r.spot).slice(0, 120), text: str(r.text).slice(0, 2000), urgent: !!r.urgent, by: str(r.by).slice(0, 120), ts: str(r.ts), d: str(r.d) });
 const normRet = o => ({ ...normItem(o), ret: { d: str(o.ret?.d), by: str(o.ret?.by), why: str(o.ret?.why), how: str(o.ret?.how), from: str(o.ret?.from) } });
-const NORM = { boxes: normBox, items: normItem, vehicles: normVeh, protocols: normProt, templates: normTpl, reports: normRep, retired: normRet, recipes: r => normRcp(r), missions: m => normMis(m) };
+const NORM = { boxes: normBox, items: normItem, vehicles: normVeh, protocols: normProt, templates: normTpl, reports: normRep, retired: normRet, recipes: r => normRcp(r), missions: m => normMis(m), services: s => normSvc(s) };
 /* Vorschläge für Prüfvorlagen (frei änderbar, werden beim ersten Start einmal angelegt) */
 const TS = (h, ...pts) => ({ h, pts: pts.map(q => Array.isArray(q) ? { t: q[0], u: q[1] } : { t: q, u: '' }) });
 const TPL_SEED = [
@@ -782,25 +805,25 @@ function mapHtml(m, on, src, tv) {
 /* ================= Benutzer & Rollen (Testversion) ================= */
 const PERMS = [['opsView', 'Einsätze und Lagebild ansehen'], ['ops', 'Einsätze führen (anlegen, Kräfte buchen, Lagekarte)'], ['fms', 'Fahrzeugstatus setzen'], ['lock', 'Fahrzeuge sperren und freigeben'],
   ['veh', 'Standorte, Fahrzeuge und Kisten bearbeiten'], ['mat', 'Geräte & Material bearbeiten'], ['check', 'Prüfungen durchführen'], ['report', 'Mängel melden'], ['def', 'Mängel bearbeiten und aussondern'],
-  ['vp', 'Verpflegung bearbeiten'], ['rep', 'Berichte ansehen und erstellen'], ['set', 'Einstellungen ändern'], ['users', 'Benutzer und Rollen verwalten']];
+  ['vp', 'Verpflegung bearbeiten'], ['rep', 'Berichte ansehen und erstellen'], ['set', 'Einstellungen ändern'], ['users', 'Benutzer und Rollen verwalten'], ['dienst', 'Dienste planen (anlegen, Personal und Fahrzeuge einteilen)'], ['svc', 'Sich selbst für Dienste eintragen']];
 const UROLES = [['admin', 'Admin'], ['bl', 'Bereitschaftsleitung'], ['el', 'Einsatzleitung'], ['wart', 'Material-/Gerätewart'], ['helfer', 'Helfer/in'], ['lesen', 'Nur lesen']];
-const ROLE_DEF = { admin: PERMS.map(p => p[0]), bl: PERMS.map(p => p[0]).filter(k => k !== 'users'), el: ['opsView', 'ops', 'fms', 'lock', 'check', 'report', 'def', 'rep'],
-  wart: ['opsView', 'fms', 'lock', 'veh', 'mat', 'check', 'report', 'def', 'vp', 'rep'], helfer: ['opsView', 'fms', 'check', 'report'], lesen: ['opsView'] };
+const ROLE_DEF = { admin: PERMS.map(p => p[0]), bl: PERMS.map(p => p[0]).filter(k => k !== 'users'), el: ['opsView', 'ops', 'fms', 'lock', 'check', 'report', 'def', 'rep', 'dienst', 'svc'],
+  wart: ['opsView', 'fms', 'lock', 'veh', 'mat', 'check', 'report', 'def', 'vp', 'rep', 'svc'], helfer: ['opsView', 'fms', 'check', 'report', 'svc'], lesen: ['opsView'] };
 const roleName = k => (UROLES.find(r => r[0] === k) || [0, k])[1];
 let settingsLive = false, me = { id: '', owner: false, ready: !window.claude?.use }, userNS = null, simRole = (() => { try { return sessionStorage.getItem('kv_simRole') || ''; } catch (_) { return ''; } })();
 const permsOf = r => r === 'admin' ? ROLE_DEF.admin : (settings.rolePerms?.[r] || ROLE_DEF[r] || []);
 function myRole() { if (simRole) return simRole; if (!me.ready) return 'lesen'; if (!window.claude?.use || !userNS || me.owner) return 'admin'; return window.APPAUTH ? APPAUTH.role : (settings.members?.[me.id]?.role || settings.defRole || 'helfer'); }
 const can = k => permsOf(myRole()).includes(k);
 const VIEW_SEE = { einstellungen: () => can('set') || can('users'), berichte: () => can('rep'), einsaetze: () => can('opsView') || can('ops'), lagebild: () => can('opsView') || can('ops') };
-const VIEW_EDIT = { fahrzeuge: 'veh', fahrzeug: 'veh', kisten: 'veh', geraete: 'mat', material: 'mat', verpflegung: 'vp', pruefungen: 'check', maengel: 'def', berichte: 'rep', einstellungen: 'set', einsaetze: 'ops', uebersicht: 'def' };
-const ACT = [['[data-chk],#vRun,[data-tp],[data-ipdf]', 'check'], ['[data-fms],[data-ufms]', 'fms'], ['#pLock,#pUnlock', 'lock'], ['[data-report]', 'report']];
+const VIEW_EDIT = { fahrzeuge: 'veh', fahrzeug: 'veh', kisten: 'veh', geraete: 'mat', material: 'mat', verpflegung: 'vp', pruefungen: 'check', maengel: 'def', berichte: 'rep', einstellungen: 'set', einsaetze: 'ops', uebersicht: 'def', dienste: 'dienst', dienst: 'dienst' };
+const ACT = [['[data-sme],[data-snot]', 'svc'], ['[data-chk],#vRun,[data-tp],[data-ipdf]', 'check'], ['[data-fms],[data-ufms]', 'fms'], ['#pLock,#pUnlock', 'lock'], ['[data-report]', 'report']];
 function applyPerms() {
   queueMicrotask(() => { try { bnav(); } catch (_) {} });
   document.querySelectorAll('#nav a').forEach(a => { const f = VIEW_SEE[a.dataset.v]; a.hidden = f ? !f() : false; });
   const main = $('main'), ro = lockMain();
   curRO = !!ro;
   if (window.APPAUTH?.pending && APPAUTH.role === 'admin' && !simRole && view !== 'lagebild' && view !== 'einstellungen') main.insertAdjacentHTML('afterbegin', `<div class="robar"><b>${APPAUTH.pending} ${APPAUTH.pending === 1 ? 'Person wartet' : 'Personen warten'} auf Freischaltung.</b> <a href="#einstellungen">Jetzt freischalten</a></div>`);
-  if ((ro || simRole) && view !== 'lagebild') main.insertAdjacentHTML('afterbegin', `<div class="robar">${simRole ? `<b>Testansicht als „${esc(roleName(simRole))}“.</b> ` : ''}${ro ? `Nur Ansicht: Die Rolle „${esc(roleName(myRole()))}“ darf hier nichts ändern.` : ''}${simRole ? ' <button class="s" id="simEnd">Testansicht beenden</button>' : ''}</div>`);
+  if ((ro || simRole) && view !== 'lagebild' && !((view === 'dienste' || view === 'dienst') && ro && can('svc') && !simRole)) main.insertAdjacentHTML('afterbegin', `<div class="robar">${simRole ? `<b>Testansicht als „${esc(roleName(simRole))}“.</b> ` : ''}${ro ? `Nur Ansicht: Die Rolle „${esc(roleName(myRole()))}“ darf hier nichts ändern.` : ''}${simRole ? ' <button class="s" id="simEnd">Testansicht beenden</button>' : ''}</div>`);
   $('simEnd') && ($('simEnd').onclick = () => { simRole = ''; try { sessionStorage.removeItem('kv_simRole'); } catch (_) {} render(); });
 }
 function lockMain() {
@@ -883,9 +906,10 @@ const BN_ICO = {
   fahrzeuge: '<path d="M2 16V7a1 1 0 0 1 1-1h11v10M14 9h4l3 4v3h-7"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
   geraete: '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
   einsaetze: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
+  dienste: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/>',
   mehr: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
-const BN_MAIN = ['uebersicht', 'fahrzeuge', 'geraete', 'einsaetze'];
+const BN_MAIN = ['uebersicht', 'dienste', 'geraete', 'einsaetze'];
 function bnav() {
   let n = document.getElementById('bnav');
   if (!n) { n = document.createElement('nav'); n.id = 'bnav'; n.setAttribute('aria-label', 'Hauptmenü'); document.body.appendChild(n);
@@ -893,10 +917,10 @@ function bnav() {
     s.addEventListener('click', e => { if (e.target === s || e.target.closest('a')) s.hidden = true; }); }
   const links = [...document.querySelectorAll('#nav a')], vis = links.filter(a => !a.hidden), cur = document.querySelector('#nav a.on')?.dataset.v;
   const cnt = a => a.querySelector('.c,.live')?.outerHTML || '';
-  const label = { uebersicht: 'Übersicht', fahrzeuge: 'Standorte', geraete: 'Material', einsaetze: 'Einsätze' };
+  const label = { uebersicht: 'Übersicht', dienste: 'Dienste', fahrzeuge: 'Standorte', geraete: 'Material', einsaetze: 'Einsätze' };
   const more = vis.filter(a => !BN_MAIN.includes(a.dataset.v)), moreOn = more.some(a => a.dataset.v === cur) || view === 'fahrzeug' && false;
   const moreBadge = more.some(a => a.querySelector('.c'));
-  n.innerHTML = vis.filter(a => BN_MAIN.includes(a.dataset.v)).map(a => `<a href="#${a.dataset.v}" class="${a.dataset.v === cur ? 'on' : ''} ${a.dataset.v === 'einsaetze' ? 'ops' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${BN_ICO[a.dataset.v]}</svg><span>${label[a.dataset.v]}</span>${cnt(a)}</a>`).join('')
+  n.innerHTML = vis.filter(a => BN_MAIN.includes(a.dataset.v)).sort((a, b) => BN_MAIN.indexOf(a.dataset.v) - BN_MAIN.indexOf(b.dataset.v)).map(a => `<a href="#${a.dataset.v}" class="${a.dataset.v === cur ? 'on' : ''} ${a.dataset.v === 'einsaetze' ? 'ops' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${BN_ICO[a.dataset.v]}</svg><span>${label[a.dataset.v]}</span>${cnt(a)}</a>`).join('')
     + `<button type="button" id="bmore" class="${moreOn ? 'on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${BN_ICO.mehr}</svg><span>Mehr</span>${moreBadge ? '<i class="dot"></i>' : ''}</button>`;
   n.hidden = view === 'melden' || view === 'lagebild';
   const s = document.getElementById('bsheet'), ins = document.getElementById('install');
@@ -908,6 +932,186 @@ function bnav() {
   document.getElementById('bsPw').onclick = () => { s.hidden = true; myPw(); };
   document.getElementById('bsOut').onclick = () => document.getElementById('logout').click();
   const bi = document.getElementById('bsIns'); if (bi) bi.onclick = () => { s.hidden = true; ins.click(); };
+}
+
+/* ================= Dienste (Dienstverwaltung) ================= */
+const normSvc = s => ({ id: s.id || uid(), name: str(s.name), place: str(s.place), date: str(s.date), from: str(s.from), to: str(s.to), note: str(s.note), by: str(s.by), mid: str(s.mid),
+  need: (Array.isArray(s.need) ? s.need : []).map(x => ({ q: str(x?.q), n: Math.max(1, Number(x?.n) || 1) })).filter(x => x.q),
+  staff: (Array.isArray(s.staff) ? s.staff : []).map(x => ({ id: str(x?.id) || uid(), n: str(x?.n), q: str(x?.q), vid: str(x?.vid), r: str(x?.r), uid: str(x?.uid) })).filter(x => x.n),
+  veh: (Array.isArray(s.veh) ? s.veh : []).map(x => ({ vid: str(x?.vid), task: str(x?.task), equip: (Array.isArray(x?.equip) ? x.equip : []).map(str).filter(Boolean), note: str(x?.note) })).filter(x => x.vid) });
+const MED = ['EH', 'San', 'RH', 'RS', 'NFS', 'NA'];
+const qCovers = (have, need) => have === need || (MED.includes(have) && MED.includes(need) && MED.indexOf(have) >= MED.indexOf(need));
+const qName = k => (QUALI.find(x => x[0] === k) || [0, k])[1];
+let svcId = '', svcPast = false;
+const svcStart = s => new Date(`${s.date}T${s.from || '00:00'}`);
+const svcEnd = s => { const e = new Date(`${s.date}T${s.to || '23:59'}`); if (s.to && s.from && s.to <= s.from) e.setDate(e.getDate() + 1); return e; };
+const svcOver = (a, b) => a.id !== b.id && a.date && b.date && svcStart(a) < svcEnd(b) && svcStart(b) < svcEnd(a);
+const svcPastQ = s => s.date && svcEnd(s) < new Date();
+const svcWhen = s => { if (!s.date) return 'Datum offen'; const d = pd(s.date); return `${d.toLocaleDateString('de-DE', { weekday: 'short' })} ${fmt(s.date)}${s.from ? ', ' + s.from + (s.to ? '–' + s.to : '') + ' Uhr' : ''}`; };
+const myName = () => (window.APPAUTH?.member?.name || settings.inspector || '').trim();
+const isMe = p => (me.id && p.uid === me.id) || (!p.uid && myName() && p.n.trim().toLowerCase() === myName().toLowerCase());
+function svcCover(s) {
+  // Wer deckt welchen Bedarf? Höchste Anforderung zuerst, dazu jeweils die niedrigste passende Quali.
+  const pool = s.staff.map(p => p.q), rows = s.need.map(x => ({ ...x, have: 0 })).sort((a, b) => MED.indexOf(b.q) - MED.indexOf(a.q));
+  rows.forEach(r => { for (let i = 0; i < r.n; i++) { let best = -1; pool.forEach((q, j) => { if (q != null && qCovers(q, r.q) && (best < 0 || (MED.indexOf(q) >= 0 && MED.indexOf(q) < MED.indexOf(pool[best])))) best = j; }); if (best >= 0) { pool[best] = null; r.have++; } } });
+  const need = s.need.reduce((a, x) => a + x.n, 0), miss = rows.reduce((a, r) => a + Math.max(0, r.n - r.have), 0);
+  return { rows, need, have: s.staff.length, miss, ok: need ? miss === 0 && s.staff.length >= need : s.staff.length > 0 };
+}
+function svcWarn(s) {
+  const w = [], V = id => S.vehicles.find(v => v.id === id);
+  s.veh.forEach(x => { const v = V(x.vid); if (!v) return; if (v.locked) w.push(`${v.frn} ist gesperrt${v.lockNote ? ': ' + v.lockNote : ''}`); else if (v.defect) w.push(`${v.frn} hat einen offenen Mangel`); });
+  S.services.filter(o => svcOver(s, o)).forEach(o => {
+    s.veh.filter(x => o.veh.some(y => y.vid === x.vid)).forEach(x => w.push(`${V(x.vid)?.frn || 'Fahrzeug'} ist zur selben Zeit bei „${o.name}“ eingeplant`));
+    s.staff.filter(p => o.staff.some(q => q.n.trim().toLowerCase() === p.n.trim().toLowerCase())).forEach(p => w.push(`${p.n} ist zur selben Zeit bei „${o.name}“ eingetragen`)); });
+  return [...new Set(w)];
+}
+const saveSvc = (s, d = 400) => upsert('services', s, d);
+function svcCard(s) {
+  const c = svcCover(s), mine = s.staff.some(isMe), past = svcPastQ(s), w = svcWarn(s);
+  return `<div class="svc card${past ? ' past' : ''}"><a class="svcm" href="#dienst-${esc(s.id)}">
+      <div class="svd"><b>${s.date ? pd(s.date).getDate() : '?'}</b><span>${s.date ? pd(s.date).toLocaleDateString('de-DE', { month: 'short' }) : ''}</span></div>
+      <div class="svt"><div class="svn">${esc(s.name || 'Dienst')}</div><div class="hint">${esc(svcWhen(s))}${s.place ? ' · ' + esc(s.place) : ''}</div>
+        <div class="svchips"><span class="pill ${c.ok ? 'ok' : c.have ? 'soon' : 'over'}">Personal ${c.have}/${c.need || '–'}</span>${c.miss ? `<span class="pill over">fehlt ${c.rows.filter(r => r.have < r.n).map(r => `${r.n - r.have}× ${esc(r.q)}`).join(', ')}</span>` : ''}
+          ${s.veh.map(x => `<span class="pill none">${esc(S.vehicles.find(v => v.id === x.vid)?.frn || '?')}</span>`).join('')}${w.length ? `<span class="pill over" title="${esc(w.join('\n'))}">⚠ ${w.length}</span>` : ''}${mine ? '<span class="pill ok">Du bist dabei</span>' : ''}${s.mid ? '<span class="pill none">als Einsatz</span>' : ''}</div></div>
+      <em>›</em></a>
+      ${!past && !mine && can('svc') ? `<div class="svact"><button class="s p" data-sme="${esc(s.id)}">Ich bin dabei</button></div>` : ''}</div>`;
+}
+function vSvc() {
+  const list = [...S.services].sort((a, b) => (a.date + a.from).localeCompare(b.date + b.from)), up = list.filter(s => !svcPastQ(s)), past = list.filter(svcPastQ).reverse();
+  $('main').innerHTML = `<div class="head"><h2>Dienste</h2>${can('dienst') ? '<button class="p" id="svNew">+ Neuer Dienst</button>' : ''}</div>
+    <p class="hint" style="margin-top:-6px">Geplante Dienste mit Personal, Fahrzeugen und Ausstattung. ${can('svc') ? 'Mit „Ich bin dabei“ trägst du dich selbst ein.' : ''}</p>
+    <div class="svlist">${up.map(svcCard).join('') || '<div class="card pad hint">Keine anstehenden Dienste.</div>'}</div>
+    ${past.length ? `<details style="margin-top:18px" ${svcPast ? 'open' : ''} id="svPast"><summary><b>Vergangene Dienste (${past.length})</b></summary><div class="svlist" style="margin-top:10px">${past.map(svcCard).join('')}</div></details>` : ''}`;
+  $('svNew') && ($('svNew').onclick = () => svcEdit(null));
+  $('svPast') && ($('svPast').ontoggle = e => svcPast = e.target.open);
+  bindSvcSelf();
+}
+function bindSvcSelf() {
+  $('main').querySelectorAll('[data-sme]').forEach(b => b.onclick = () => svcSelf(S.services.find(s => s.id === b.dataset.sme)));
+  $('main').querySelectorAll('[data-snot]').forEach(b => b.onclick = async () => { const s = S.services.find(x => x.id === b.dataset.snot); if (!s || !await ask(`Für „${s.name}“ absagen?`)) return; s.staff = s.staff.filter(p => !isMe(p)); saveSvc(s, 0); toast('Abgesagt.'); render(); });
+}
+function svcSelf(s) {
+  if (!s) return; const n = myName(); if (!n) { toast('Bitte zuerst unter Einstellungen deinen Namen eintragen.'); return; }
+  const known = (settings.staff || []).find(x => x.n.toLowerCase() === n.toLowerCase())?.q || '', d = $('dlg'); d.onclose = null;
+  $('dlgIn').innerHTML = `<div class="hd"><h3>Für Dienst eintragen</h3><button class="s" id="ssX">Schließen</button></div>
+    <div class="bd"><p style="margin-top:0"><b>${esc(s.name)}</b><br><span class="hint">${esc(svcWhen(s))}${s.place ? ' · ' + esc(s.place) : ''}</span></p>
+      <label for="ssQ">Deine Qualifikation</label><select id="ssQ"><option value="">– bitte wählen –</option>${QUALI.map(([k, t]) => `<option value="${k}" ${known === k ? 'selected' : ''}>${k} – ${t}</option>`).join('')}</select></div>
+    <div class="ft"><span class="sp"></span><button id="ssNo">Abbrechen</button><button class="p" id="ssOk">Eintragen</button></div>`;
+  $('ssX').onclick = $('ssNo').onclick = () => d.close();
+  $('ssOk').onclick = () => { const q = $('ssQ').value; if (!q) { toast('Bitte Qualifikation wählen.'); return; }
+    if (!s.staff.some(isMe)) s.staff.push({ id: uid(), n, q, vid: '', r: '', uid: me.id || '' }); learnStaff(n, q); saveSettings(); saveSvc(s, 0); d.close(); toast('Du bist eingetragen.'); render(); };
+  d.showModal();
+}
+function svcEdit(s) {
+  const nw = !s, x = s || normSvc({ date: '', from: '', to: '' }), d = $('dlg'); d.onclose = null;
+  $('dlgIn').innerHTML = `<div class="hd"><h3>${nw ? 'Neuer Dienst' : 'Dienst bearbeiten'}</h3><button class="s" id="seX">Schließen</button></div>
+    <div class="bd">
+      <div style="margin-bottom:12px"><label for="seN">Bezeichnung</label><input type="text" id="seN" value="${esc(x.name)}" placeholder="z. B. Sanitätsdienst Minigolfplatz"></div>
+      <div style="margin-bottom:12px"><label for="seP">Ort / Adresse</label><input type="text" id="seP" value="${esc(x.place)}" placeholder="z. B. Minigolfplatz, Bad Urach"></div>
+      <div class="svg3" style="margin-bottom:12px"><div><label for="seD">Datum</label><input type="date" id="seD" value="${esc(x.date)}"></div><div><label for="seF">von</label><input type="time" id="seF" value="${esc(x.from)}"></div><div><label for="seT">bis</label><input type="time" id="seT" value="${esc(x.to)}"></div></div>
+      <div style="margin-bottom:12px"><label for="seO">Hinweise</label><textarea id="seO" rows="3" placeholder="z. B. Treffpunkt 13:15 Uhr Unterkunft, Ansprechpartner Veranstalter …">${esc(x.note)}</textarea></div>
+      ${nw ? `<label>Personalbedarf</label><div class="svneed">${['San', 'RS', 'RH', 'EH'].map(q => `<label class="inl">${q} <input type="number" min="0" max="50" value="${q === 'San' ? 2 : 0}" data-nq="${q}" style="width:70px"></label>`).join('')}</div><p class="hint">Weitere Qualifikationen kannst du danach auf der Dienst-Seite ergänzen.</p>` : ''}
+    </div>
+    <div class="ft">${nw ? '' : '<button id="seDel" class="d">Löschen</button>'}<span class="sp"></span><button id="seNo">Abbrechen</button><button class="p" id="seOk">${nw ? 'Anlegen' : 'Speichern'}</button></div>`;
+  $('seX').onclick = $('seNo').onclick = () => d.close();
+  $('seDel') && ($('seDel').onclick = async () => { d.close(); if (!await ask(`Dienst „${x.name}“ löschen?`)) return; await del('services', x.id); svcId = ''; go('dienste'); toast('Dienst gelöscht.'); });
+  $('seOk').onclick = () => { const name = $('seN').value.trim(); if (!name) { toast('Bitte eine Bezeichnung eingeben.'); $('seN').focus(); return; }
+    if (!$('seD').value) { toast('Bitte ein Datum wählen.'); $('seD').focus(); return; }
+    Object.assign(x, { name, place: $('seP').value.trim(), date: $('seD').value, from: $('seF').value, to: $('seT').value, note: $('seO').value.trim() });
+    if (nw) { x.by = myName(); x.need = [...d.querySelectorAll('[data-nq]')].map(i => ({ q: i.dataset.nq, n: Number(i.value) || 0 })).filter(y => y.n > 0); }
+    saveSvc(x, 0); d.close(); toast(nw ? 'Dienst angelegt.' : 'Gespeichert.'); if (nw) go('dienst-' + x.id); else render(); };
+  d.showModal(); setTimeout(() => $('seN').focus(), 50);
+}
+function vSvcPage() {
+  const s = S.services.find(x => x.id === svcId); if (!s) { $('main').innerHTML = '<div class="card pad">Dienst nicht gefunden. <a href="#dienste">Zur Übersicht</a></div>'; return; }
+  const ed = can('dienst'), c = svcCover(s), w = svcWarn(s), past = svcPastQ(s), mine = s.staff.some(isMe), cars = S.vehicles.filter(v => !isRoom(v));
+  const V = id => S.vehicles.find(v => v.id === id), names = [...new Set([...(settings.staff || []).map(x => x.n), ...(window.APPAUTH?.members || []).filter(m => m.role !== 'neu').map(m => m.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+  const equipL = [...new Set([...S.boxes.filter(b => !b.vp).map(b => `Kiste ${b.nr || ''} ${b.title || ''}`.replace(/\s+/g, ' ').trim()), ...S.items.filter(i => !isVp(i)).map(i => i.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+  const vSel = (p) => `<select data-pv="${esc(p.id)}" ${ed ? '' : 'disabled'} aria-label="Fahrzeug"><option value="">ohne Fahrzeug</option>${s.veh.map(x => `<option value="${esc(x.vid)}" ${p.vid === x.vid ? 'selected' : ''}>${esc(V(x.vid)?.frn || '?')}</option>`).join('')}</select>`;
+  $('main').innerHTML = `<div class="svhead card pad${past ? ' past' : ''}"><div class="opk">DIENST${past ? ' · VERGANGEN' : ''}</div><h2 style="margin:2px 0 4px">${esc(s.name)}</h2>
+      <div class="hint" style="font-size:15px">${esc(svcWhen(s))}${s.place ? ' · ' + esc(s.place) : ''}</div>
+      ${s.note ? `<p style="white-space:pre-wrap;margin:10px 0 0">${esc(s.note)}</p>` : ''}
+      <div class="svbtns"><a class="btn" href="#dienste">‹ Alle Dienste</a>${ed ? '<button id="svE">Bearbeiten</button>' : ''}<button id="svPdf">Dienstplan PDF</button>
+        ${can('ops') && !s.mid && !past ? '<button class="p" id="svOps">Als Einsatz starten</button>' : ''}${s.mid ? '<a class="btn" href="#einsaetze">Zum Einsatz</a>' : ''}
+        ${!past && can('svc') ? (mine ? `<button data-snot="${esc(s.id)}">Absagen</button>` : `<button class="p" data-sme="${esc(s.id)}">Ich bin dabei</button>`) : ''}</div></div>
+    ${w.length ? `<div class="lockbar" style="margin:14px 0 0"><div class="t"><b>Bitte prüfen</b>${w.map(x => `<div>${esc(x)}</div>`).join('')}</div></div>` : ''}
+    <div class="svgrid">
+      <div class="card pad"><h3>Personalbedarf <span class="pill ${c.ok ? 'ok' : 'soon'}">${c.have}/${c.need || '–'}</span></h3>
+        <div class="svcov">${c.rows.map(r => `<div class="svcr"><b>${esc(r.q)}</b><span class="hint">${esc(qName(r.q))}</span><span class="sp"></span><span class="pill ${r.have >= r.n ? 'ok' : 'over'}">${r.have}/${r.n}</span>${ed ? `<button class="s" data-nrm="${esc(r.q)}" aria-label="Bedarf entfernen">×</button>` : ''}</div>`).join('') || '<div class="hint">Kein Bedarf festgelegt.</div>'}</div>
+        ${ed ? `<div class="svadd"><select id="nQ" aria-label="Qualifikation">${QUALI.map(([k, t]) => `<option value="${k}">${k} – ${t}</option>`).join('')}</select><input type="number" id="nN" min="1" max="50" value="1" aria-label="Anzahl" style="width:70px"><button class="s" id="nAdd">+ Bedarf</button></div>` : ''}
+        <p class="hint" style="margin-bottom:0">Höhere sanitätsdienstliche Qualifikation zählt mit (z. B. RS deckt San).</p></div>
+      <div class="card pad"><h3>Personal (${s.staff.length})</h3>
+        <div class="svstaff">${s.staff.map(p => `<div class="svp"><div><b>${esc(p.n)}</b> <span class="pill none">${esc(p.q || '?')}</span>${isMe(p) ? ' <span class="pill ok">du</span>' : ''}</div><div class="svpr">${vSel(p)}${ed || isMe(p) ? `<button class="s" data-prm="${esc(p.id)}" aria-label="Entfernen">×</button>` : ''}</div></div>`).join('') || '<div class="hint">Noch niemand eingetragen.</div>'}</div>
+        ${ed ? `<div class="svadd"><input type="text" id="pN" list="svNames" placeholder="Name"><select id="pQ" aria-label="Qualifikation"><option value="">Quali</option>${QUALI.map(([k]) => `<option>${k}</option>`).join('')}</select><button class="s" id="pAdd">+ Person</button></div>
+          <datalist id="svNames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` : ''}</div>
+      <div class="card pad svwide"><h3>Fahrzeuge & Ausstattung</h3>
+        ${s.veh.map(x => { const v = V(x.vid), crew = s.staff.filter(p => p.vid === x.vid); return `<div class="svv${v?.locked ? ' locked' : ''}"><div class="svvh"><b>${esc(v?.frn || 'Fahrzeug gelöscht')}</b>${v?.locked ? '<span class="pill over">gesperrt</span>' : ''}<span class="hint">${crew.length ? 'Besatzung: ' + crew.map(p => esc(p.n)).join(', ') : 'noch keine Besatzung zugeteilt'}</span><span class="sp"></span>${ed ? `<button class="s" data-vrm="${esc(x.vid)}">Entfernen</button>` : ''}</div>
+          <div class="svvb"><label>Auftrag<select data-vtask="${esc(x.vid)}" ${ed ? '' : 'disabled'}><option value="">–</option>${TASKS.map(([t]) => `<option ${x.task === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+            <div><label>Zusätzliche Ausstattung</label><div class="sveq">${x.equip.map((e, i) => `<span class="pill none">${esc(e)}${ed ? ` <button class="x" data-eqrm="${esc(x.vid)}|${i}" aria-label="Entfernen">×</button>` : ''}</span>`).join('') || '<span class="hint">nur Standardbeladung</span>'}</div>
+              ${ed ? `<div class="svadd"><input type="text" list="svEq" data-eqin="${esc(x.vid)}" placeholder="Kiste oder Gerät, z. B. Kiste 3 Sanitätsmaterial"><button class="s" data-eqadd="${esc(x.vid)}">+</button></div>` : ''}</div>
+            <label>Notiz<input type="text" data-vnote="${esc(x.vid)}" value="${esc(x.note)}" ${ed ? '' : 'disabled'} placeholder="z. B. steht am Eingang"></label></div></div>`; }).join('') || '<div class="hint">Noch kein Fahrzeug eingeplant.</div>'}
+        ${ed ? `<div class="svadd" style="margin-top:10px"><select id="vAddS" aria-label="Fahrzeug"><option value="">Fahrzeug wählen …</option>${cars.filter(v => !s.veh.some(x => x.vid === v.id)).map(v => `<option value="${esc(v.id)}">${esc(v.frn)}${v.locked ? ' (gesperrt)' : ''}</option>`).join('')}</select><button class="s" id="vAdd">+ Fahrzeug</button></div>
+          <datalist id="svEq">${equipL.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` : ''}</div>
+    </div>`;
+  const sv = (t, d = 0) => { saveSvc(s, d); if (t) toast(t); render(); };
+  $('svE') && ($('svE').onclick = () => svcEdit(s));
+  $('svPdf').onclick = () => svcPdf(s);
+  $('svOps') && ($('svOps').onclick = () => svcToOps(s));
+  bindSvcSelf();
+  if ($('nAdd')) $('nAdd').onclick = () => { const q = $('nQ').value, n = Math.max(1, Number($('nN').value) || 1), e = s.need.find(x => x.q === q); if (e) e.n = n; else s.need.push({ q, n }); sv(); };
+  $('main').querySelectorAll('[data-nrm]').forEach(b => b.onclick = () => { s.need = s.need.filter(x => x.q !== b.dataset.nrm); sv(); });
+  if ($('pAdd')) { $('pN').oninput = () => { const k = (settings.staff || []).find(x => x.n.toLowerCase() === $('pN').value.trim().toLowerCase()); if (k?.q) $('pQ').value = k.q; };
+    $('pAdd').onclick = () => { const n = $('pN').value.trim(), q = $('pQ').value; if (!n) { $('pN').focus(); return; } if (s.staff.some(p => p.n.toLowerCase() === n.toLowerCase())) { toast(`${n} ist schon eingetragen.`); return; }
+      const m = (window.APPAUTH?.members || []).find(x => (x.name || '').toLowerCase() === n.toLowerCase());
+      s.staff.push({ id: uid(), n, q, vid: '', r: '', uid: m?.user_id || '' }); learnStaff(n, q); saveSettings(); sv(); setTimeout(() => $('pN')?.focus(), 0); }; }
+  $('main').querySelectorAll('[data-prm]').forEach(b => b.onclick = () => { s.staff = s.staff.filter(p => p.id !== b.dataset.prm); sv(); });
+  $('main').querySelectorAll('[data-pv]').forEach(x => x.onchange = () => { const p = s.staff.find(y => y.id === x.dataset.pv); if (p) p.vid = x.value; sv(); });
+  if ($('vAdd')) $('vAdd').onclick = () => { const v = $('vAddS').value; if (!v) return; s.veh.push({ vid: v, task: 'Sanitätsdienst / Absicherung', equip: [], note: '' }); sv(); };
+  $('main').querySelectorAll('[data-vrm]').forEach(b => b.onclick = () => { s.veh = s.veh.filter(x => x.vid !== b.dataset.vrm); s.staff.forEach(p => { if (p.vid === b.dataset.vrm) p.vid = ''; }); sv(); });
+  $('main').querySelectorAll('[data-vtask]').forEach(x => x.onchange = () => { s.veh.find(y => y.vid === x.dataset.vtask).task = x.value; sv(); });
+  $('main').querySelectorAll('[data-vnote]').forEach(x => x.onchange = () => { s.veh.find(y => y.vid === x.dataset.vnote).note = x.value.trim(); saveSvc(s); });
+  $('main').querySelectorAll('[data-eqadd]').forEach(b => { const inp = $('main').querySelector(`[data-eqin="${b.dataset.eqadd}"]`), add = () => { const t = inp.value.trim(); if (!t) return; s.veh.find(y => y.vid === b.dataset.eqadd).equip.push(t); sv(); };
+    b.onclick = add; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; });
+  $('main').querySelectorAll('[data-eqrm]').forEach(b => b.onclick = () => { const [vid, i] = b.dataset.eqrm.split('|'); s.veh.find(y => y.vid === vid).equip.splice(Number(i), 1); sv(); });
+}
+async function svcToOps(s) {
+  if (curMis()) { toast('Es läuft schon ein Einsatz. Bitte erst beenden.'); return; }
+  if (!await ask(`„${s.name}“ jetzt als Einsatz starten? Fahrzeuge, Besatzung und Aufträge werden übernommen, ab dann wird alles im Einsatztagebuch protokolliert.`)) return;
+  const units = {}; s.veh.forEach(x => { units[x.vid] = { on: true, task: x.task, place: s.place, note: [x.equip.length ? 'Ausstattung: ' + x.equip.join(', ') : '', x.note].filter(Boolean).join(' · '), x: null, y: null,
+    crew: s.staff.filter(p => p.vid === x.vid).map(p => ({ n: p.n, q: p.q, r: p.r || 'Besatzung' })) }; });
+  const nm = normMis({ name: s.name, place: s.place, start: nowLocal(), active: true, by: myName(), map: settings.opsMap || '', units, syms: [] });
+  opLog(nm, `Einsatz aus Dienst „${s.name}“ angelegt`);
+  s.veh.forEach(x => { const v = S.vehicles.find(y => y.id === x.vid), u = nm.units[x.vid]; if (v) opLog(nm, `${v.frn} im Einsatz${u.task ? ': ' + u.task : ''}${u.crew.length ? ', Besatzung ' + u.crew.map(c => c.n + (c.q ? ' (' + c.q + ')' : '')).join(', ') : ''}`); });
+  const free = s.staff.filter(p => !p.vid || !s.veh.some(x => x.vid === p.vid)); if (free.length) opLog(nm, `Ohne Fahrzeug: ${free.map(p => p.n + (p.q ? ' (' + p.q + ')' : '')).join(', ')}`);
+  saveMis(nm, 0); s.mid = nm.id; saveSvc(s, 0); toast('Einsatz läuft, ab jetzt wird protokolliert.'); go('einsaetze');
+}
+function svcPdf(s) {
+  if (!jsPDFok()) return;
+  const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 14, V = id => S.vehicles.find(v => v.id === id), c = svcCover(s); let y = M;
+  if (settings.cross) { pdf.setFillColor(...RED); pdf.rect(M + 3, y, 3, 9, 'F'); pdf.rect(M, y + 3, 9, 3, 'F'); }
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.setTextColor(...GRAY); pdf.text(`DIENSTPLAN · ${settings.org || 'DRK'}`, M + (settings.cross ? 13 : 0), y + 3.5);
+  pdf.setFontSize(17); pdf.setTextColor(0); pdf.text(pdf.splitTextToSize(s.name, W - 2 * M - 13)[0], M + (settings.cross ? 13 : 0), y + 10);
+  y += 17; pdf.setFont('helvetica', 'normal'); pdf.setFontSize(11); pdf.text(`${svcWhen(s)}${s.place ? '  ·  ' + s.place : ''}`, M, y); y += 6;
+  if (s.note) { pdf.setFontSize(10); pdf.setTextColor(...GRAY); pdf.splitTextToSize(s.note, W - 2 * M).forEach(l => { pdf.text(l, M, y); y += 4.6; }); y += 1; }
+  pdf.setFontSize(10); pdf.setTextColor(0); pdf.text(`Personal ${c.have}${c.need ? ' von ' + c.need : ''}${c.rows.length ? '  ·  Bedarf: ' + c.rows.map(r => `${r.q} ${r.have}/${r.n}`).join(', ') : ''}`, M, y); y += 7;
+  const sec = t => { if (y > 262) { pdf.addPage(); y = M + 4; } pdf.setFillColor(...RED); pdf.rect(M, y - 5, W - 2 * M, 7.5, 'F'); pdf.setTextColor(255); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.text(t, M + 2, y); y += 7; pdf.setTextColor(0); };
+  const groups = [...s.veh.map(x => ({ t: V(x.vid)?.frn || 'Fahrzeug', x, ppl: s.staff.filter(p => p.vid === x.vid) })), { t: 'Ohne Fahrzeug', x: null, ppl: s.staff.filter(p => !p.vid || !s.veh.some(x => x.vid === p.vid)) }].filter(g => g.x || g.ppl.length);
+  groups.forEach(g => { sec(g.t + (g.x?.task ? '  –  ' + g.x.task : ''));
+    pdf.setFontSize(10.5);
+    g.ppl.forEach(p => { if (y > 280) { pdf.addPage(); y = M + 4; } pdf.setFont('helvetica', 'bold'); pdf.text(p.n, M + 2, y); pdf.setFont('helvetica', 'normal'); pdf.text(`${p.q || ''}${p.q ? ' – ' + qName(p.q) : ''}`, M + 70, y); pdf.setDrawColor(...MID); pdf.setLineWidth(.2); pdf.line(M, y + 2, W - M, y + 2); y += 6.5; });
+    if (!g.ppl.length) { pdf.setFont('helvetica', 'italic'); pdf.text('keine Besatzung zugeteilt', M + 2, y); y += 6.5; }
+    if (g.x && (g.x.equip.length || g.x.note)) { pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9.5); pdf.setTextColor(...GRAY);
+      pdf.splitTextToSize([g.x.equip.length ? 'Zusätzliche Ausstattung: ' + g.x.equip.join(', ') : '', g.x.note ? 'Notiz: ' + g.x.note : ''].filter(Boolean).join('   '), W - 2 * M - 4).forEach(l => { pdf.text(l, M + 2, y); y += 4.6; }); pdf.setTextColor(0); }
+    y += 4; });
+  const w = svcWarn(s); if (w.length) { sec('Hinweise'); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9.5); w.forEach(t => { pdf.text('• ' + t, M + 2, y); y += 5; }); }
+  pdf.setFontSize(8); pdf.setTextColor(...GRAY); pdf.text(`Stand ${dtTxt(new Date().toISOString())}`, M, 290);
+  emit(`Dienstplan_${fileSafe(s.name)}_${s.date || today()}.pdf`, pdf.output('blob'));
+}
+function nextSvcBar() {
+  const soon = S.services.filter(s => !svcPastQ(s) && s.date && (svcStart(s) - new Date()) < 7 * 864e5).sort((a, b) => svcStart(a) - svcStart(b));
+  if (!soon.length) return '';
+  return `<div class="card pad svnext"><h3 style="margin:0 0 8px">Nächste Dienste</h3>${soon.slice(0, 3).map(s => { const c = svcCover(s), mine = s.staff.some(isMe);
+    return `<a href="#dienst-${esc(s.id)}" class="svnr"><b>${esc(s.name)}</b><span class="hint">${esc(svcWhen(s))}</span><span class="sp"></span>${mine ? '<span class="pill ok">dabei</span>' : ''}<span class="pill ${c.ok ? 'ok' : 'soon'}">${c.have}/${c.need || '–'}</span></a>`; }).join('')}</div>`;
 }
 
 /* ================= Lagebild (Fernseher) ================= */
@@ -1472,12 +1676,12 @@ function vpTablePdf(title, sub, cols, rows, st, name, boxes) {
 }
 
 /* ================= Navigation ================= */
-const VIEWS = ['lagebild', 'uebersicht', 'fahrzeuge', 'geraete', 'material', 'verpflegung', 'pruefungen', 'maengel', 'berichte', 'einstellungen', 'kisten', 'einsaetze'];
+const VIEWS = ['lagebild', 'uebersicht', 'fahrzeuge', 'geraete', 'material', 'verpflegung', 'pruefungen', 'maengel', 'berichte', 'einstellungen', 'kisten', 'einsaetze', 'dienste'];
 function render() {
   dirty = false; people();
   const D = dues(), n = D.filter(d => d.s !== 'ok').length, nd = defects().length + S.reports.length;
   $('nav').hidden = view === 'melden'; document.body.classList.toggle('lbmode', view === 'lagebild'); if (view !== 'lagebild') clearInterval(lbClock);
-  const navOn = view === 'fahrzeug' || view === 'kisten' ? 'fahrzeuge' : view === 'material' ? 'geraete' : view;
+  const navOn = view === 'dienst' ? 'dienste' : view === 'fahrzeug' || view === 'kisten' ? 'fahrzeuge' : view === 'material' ? 'geraete' : view;
   document.querySelectorAll('#nav a').forEach(a => {
     a.classList.toggle('on', a.dataset.v === navOn);
     if (a.dataset.v === 'uebersicht') a.innerHTML = 'Übersicht' + (n ? `<span class="c">${n}</span>` : '');
@@ -1486,7 +1690,8 @@ function render() {
   if (VIEW_SEE[view] && !VIEW_SEE[view]()) { view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }
   vpNav(); { const a = document.querySelector('#nav a[data-v=einsaetze]'), m = curMis(); if (a) a.innerHTML = 'Einsätze' + (m ? '<span class="live">läuft</span>' : ''); }
   ({ uebersicht: vDash, fahrzeuge: vVeh, fahrzeug: vVehPage, geraete: () => vInv('a'), material: () => vInv('a'), verpflegung: vVp, einsaetze: vOps, lagebild: vLagebild,
-     pruefungen: vChecks, maengel: vDefects, melden: vMelden, berichte: vRep, einstellungen: vSet, kisten: () => vBoxesPage(null) })[view]();
+     pruefungen: vChecks, maengel: vDefects, melden: vMelden, berichte: vRep, einstellungen: vSet, kisten: () => vBoxesPage(null), dienste: vSvc, dienst: vSvcPage })[view]();
+  if (view === 'uebersicht') { const nb = nextSvcBar(), f = $('main').firstElementChild; if (nb && f) f.insertAdjacentHTML('afterend', nb); }
   if (view === 'uebersicht' && $('revDone')) $('revDone').onclick = markReviewed;
   if (view === 'uebersicht' && S.reports.length && !reviewDue()) { const nd = S.reports.filter(r => r.kind === 'def').length, nu = S.reports.length - nd;
     $('main').insertAdjacentHTML('afterbegin', `<a class="lockbar" href="#maengel" style="text-decoration:none;margin-bottom:14px"><div class="t"><b>${[nd ? `${nd} neue ${nd === 1 ? 'Mängelmeldung' : 'Mängelmeldungen'}` : '', nu ? `${nu} × Verbrauch auffüllen` : ''].filter(Boolean).join(' · ')}</b><br>${S.reports.slice(0, 3).map(r => esc(r.frn + ': ' + (r.what || r.text).slice(0, 60))).join(' · ')}</div><span class="btn">Ansehen</span></a>`); }
@@ -1496,6 +1701,7 @@ function route() {
   const h = location.hash.slice(1);
   if (h.startsWith('melden') || h.startsWith('verbrauch')) view = 'melden';
   else if (noAccess) { location.hash = 'melden'; return; }
+  else if (h.startsWith('dienst-')) { svcId = h.slice(7); view = 'dienst'; }
   else if (h.startsWith('fz-')) { const id = h.slice(3); if (S.vehicles.some(v => v.id === id) || !S.vehicles.length) { if (vehId !== id) vehTab = 'uebersicht'; vehId = id; view = 'fahrzeug'; } else view = 'fahrzeuge'; }
   else view = VIEWS.includes(h) ? h : 'uebersicht';
   render(); window.scrollTo(0, 0);
@@ -3197,7 +3403,7 @@ function startSync() {
       if (col === 'vehicles') syncSpots();
       if (col === 'vehicles' && view !== 'fahrzeug' && location.hash.startsWith('#fz-')) route(); else refresh();
     }, err => { clearTimeout(tm);
-      if (/permission|denied|forbidden|unauth/i.test(String(err?.code || err?.message || err))) { if (!noAccess) { noAccess = true; S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [] }; $('store').textContent = ''; if (view !== 'melden') location.hash = 'melden'; else render(); } return; }
+      if (/permission|denied|forbidden|unauth/i.test(String(err?.code || err?.message || err))) { if (!noAccess) { noAccess = true; S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [] }; $('store').textContent = ''; if (view !== 'melden') location.hash = 'melden'; else render(); } return; }
       $('store').textContent = 'Speicher nicht erreichbar, Änderungen bleiben im Browser'; });
   }
   db.doc('settings/main').onSnapshot(s => {
