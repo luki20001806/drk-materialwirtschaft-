@@ -110,6 +110,32 @@
 
   /* ---------- Datenbank wie bisher (Sammlungen + Dokumente), mit Live-Abgleich ---------- */
   const cache = {}; // col -> Map(id -> data)
+  const base = {};  // col -> Map(id -> data): letzter bekannter Serverstand (Grundlage fürs Zusammenführen)
+  const J = x => JSON.stringify(x);
+  function merge3(b, l, r) {
+    if (J(l) === J(b)) return r; if (J(r) === J(b) || J(l) === J(r)) return l;
+    if (Array.isArray(l) && Array.isArray(r)) {
+      const bb = new Set((Array.isArray(b) ? b : []).map(J)), ll = new Set(l.map(J)), rr = new Set(r.map(J));
+      const removed = new Set([...bb].filter(x => !ll.has(x)));
+      const out = r.filter(x => !removed.has(J(x))); l.forEach(x => { const k = J(x); if (!bb.has(k) && !rr.has(k)) out.push(x); });
+      if (out.length && out.every(x => x && typeof x === 'object' && 'ts' in x)) out.sort((a, c) => String(a.ts) < String(c.ts) ? -1 : 1);
+      return out;
+    }
+    if (l && r && typeof l === 'object' && typeof r === 'object' && !Array.isArray(l) && !Array.isArray(r)) {
+      const bo = b && typeof b === 'object' && !Array.isArray(b) ? b : {}, o = {};
+      new Set([...Object.keys(l), ...Object.keys(r)]).forEach(k => {
+        const inL = k in l, inR = k in r, inB = k in bo;
+        if (inL && inR) o[k] = merge3(bo[k], l[k], r[k]);
+        else if (inL) { if (!inB || J(l[k]) !== J(bo[k])) o[k] = l[k]; }
+        else if (inR) { if (!inB || J(r[k]) !== J(bo[k])) o[k] = r[k]; }
+      });
+      return o;
+    }
+    return l;
+  }
+  const dirty = new Set(); // Dokumente mit lokaler, noch nicht gespeicherter Änderung: Grundlage nicht verschieben
+  window.__dbDirty = k => dirty.add(k);
+  const setBase = (c, id, d) => { if (!dirty.has(c + '/' + id)) (base[c] ||= new Map()).set(id, structuredClone(d)); };
   const colL = {}, docL = {};
   let loaded = null, chan = null;
   const errOf = e => { const x = new Error(e?.message || 'Fehler'); x.code = /row-level|permission|policy/i.test(e?.message || '') ? 'permission_denied' : (e?.code || 'error'); return x; };
@@ -122,7 +148,7 @@
       const { data, error } = await sb.from('docs').select('col,id,data').range(from, from + 999); if (error) throw errOf(error);
       all.push(...data); if (data.length < 1000) break; }
     const seen = new Set(Object.keys(cache)); Object.keys(cache).forEach(c => cache[c] = new Map());
-    all.forEach(r => { (cache[r.col] ||= new Map()).set(r.id, r.data); seen.add(r.col); });
+    all.forEach(r => { (cache[r.col] ||= new Map()).set(r.id, r.data); setBase(r.col, r.id, r.data); seen.add(r.col); });
     seen.forEach(emit);
   }
   function ensure() {
@@ -130,8 +156,8 @@
     loaded = loadAll();
     let first = true;
     chan = sb.channel('docs-live').on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, p => {
-      if (p.eventType === 'DELETE') { const o = p.old || {}; cache[o.col]?.delete(o.id); emit(o.col); return; }
-      const n = p.new; (cache[n.col] ||= new Map()).set(n.id, n.data); emit(n.col);
+      if (p.eventType === 'DELETE') { const o = p.old || {}; cache[o.col]?.delete(o.id); base[o.col]?.delete(o.id); emit(o.col); return; }
+      const n = p.new; setBase(n.col, n.id, n.data); (cache[n.col] ||= new Map()).set(n.id, n.data); emit(n.col);
     }).on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => { AUTH.onMembers?.(); if (AUTH.user) loadMember().then(() => { window.__roleChanged?.(); AUTH.countPending(); }); })
       .subscribe(s => { if (s === 'SUBSCRIBED') { if (!first) loadAll().catch(() => {}); first = false; } });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadAll().catch(() => {}); });
@@ -147,7 +173,23 @@
       return {
         async set(body) {
           (cache[col] ||= new Map()).set(id, structuredClone(body));
-          const { error } = await sb.from('docs').upsert({ col, id, data: body, updated_at: new Date().toISOString() }); if (error) throw errOf(error);
+          // Gleichzeitige Änderungen zusammenführen: aktuellen Serverstand holen, mit eigener Änderung mischen,
+          // nur speichern, wenn der Serverstand sich inzwischen nicht geändert hat (sonst neu versuchen).
+          for (let i = 0; i < 6; i++) {
+            const { data: row, error: e1 } = await sb.from('docs').select('data,updated_at').eq('col', col).eq('id', id).maybeSingle(); if (e1) throw errOf(e1);
+            const bs = base[col]?.get(id), merged = row ? merge3(bs, body, row.data) : body, ts = new Date().toISOString();
+            if (row) {
+              const { data: upd, error } = await sb.from('docs').update({ data: merged, updated_at: ts }).eq('col', col).eq('id', id).eq('updated_at', row.updated_at).select('id'); if (error) throw errOf(error);
+              if (!upd?.length) { await new Promise(r => setTimeout(r, 80 + Math.random() * 200)); continue; }
+            } else {
+              const { error } = await sb.from('docs').insert({ col, id, data: merged, updated_at: ts });
+              if (error) { if (/duplicate|unique|23505/i.test((error.code || '') + error.message)) continue; throw errOf(error); }
+            }
+            dirty.delete(col + '/' + id); (base[col] ||= new Map()).set(id, structuredClone(merged));
+            if (JSON.stringify(merged) !== JSON.stringify(body)) { cache[col].set(id, structuredClone(merged)); setTimeout(() => emit(col), 0); }
+            return;
+          }
+          throw Object.assign(new Error('Konflikt'), { code: 'conflict' });
         },
         async delete() { cache[col]?.delete(id); const { error } = await sb.from('docs').delete().eq('col', col).eq('id', id); if (error) throw errOf(error); },
         async get() { await ensure(); return docSnap(path); },

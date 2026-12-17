@@ -606,7 +606,7 @@ const belongsTo = (d, v) => d.o === v || (d.col === 'items' && vehOf(d.o) === v)
 function local() { try { localStorage.setItem(LKEY, JSON.stringify({ ...S, settings })); } catch (e) {} }
 function put(col, o, delay = 500) {
   local(); if (!db) return;
-  const k = col + '/' + o.id; clearTimeout(pend[k]);
+  const k = col + '/' + o.id; window.__dbDirty?.(k); clearTimeout(pend[k]);
   pend[k] = setTimeout(async () => {
     const { id, ...body } = o;
     try { await db.doc(k).set(body); } catch (e) { toast(e.code === 'quota_exceeded' ? 'Speicher voll.' : 'Speichern fehlgeschlagen (' + (e.code || 'Fehler') + ').'); }
@@ -837,6 +837,7 @@ async function rolesInto(el) {
   if (!el) return;
   const A = window.APPAUTH, ok = can('users') && !simRole;
   let list = []; try { list = await A.listMembers(); } catch (_) {}
+  if (!document.body.contains(el)) return;
   const pend = list.filter(x => x.role === 'neu'), act = list.filter(x => x.role !== 'neu');
   const roleSel = (x, withNew) => `<select data-urole="${esc(x.user_id)}" ${ok && x.user_id !== me.id ? '' : 'disabled'} aria-label="Rolle">${(withNew ? [['neu', 'Nicht freigeschaltet'], ...UROLES] : UROLES).map(([k, t]) => `<option value="${k}" ${x.role === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
   const row = x => `<div class="urow"><b>${esc(x.name || x.email)}</b><span class="hint">${esc(x.email || '')}</span><span class="sp"></span>${roleSel(x, x.role === 'neu')}
