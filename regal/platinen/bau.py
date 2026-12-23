@@ -164,17 +164,17 @@ def terminal():
     b = Board('terminal-board', 65, 56, 'DRK Regal-Terminal', 3)
     for x, y in ((3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5)): b.add('MountingHole', 'MountingHole_2.7mm_M2.5', f'H{int(x)}{int(y)}', '', x, y)
     pi = {**{str(i): 'GND' for i in (6, 9, 14, 20, 25, 30, 34, 39)}, '1': '3V3', '17': '3V3', '2': '5V', '4': '5V', '3': 'SDA', '5': 'SCL', '11': 'ROT', '13': 'GELB', '15': 'GRUEN', '12': 'SUMMER', '16': 'TASTER', '22': 'SWDIO', '23': 'SWCLK'}
-    b.add('Connector_PinSocket_2.54mm', 'PinSocket_2x20_P2.54mm_Vertical', 'J1', 'Raspberry Pi', 8.37, 4.77, 90, pi, 'Buchsenleiste 2×20, RM 2,54 mm, 8,5 mm hoch (von UNTEN bestücken)')
+    b.add('Connector_PinHeader_2.54mm', 'PinHeader_2x20_P2.54mm_Vertical', 'J1', 'Raspberry Pi', 8.37, 4.77, 90, pi, 'Buchsenleiste 2×20, RM 2,54 mm, 8,5 mm hoch (von UNTEN bestücken)')
     x = lambda s, v: s + v
     b.add('Connector_JST', 'JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical', 'J2', 'Lampen', 9.7, 50, 0, {'1': 'GND', '2': 'L_ROT', '3': 'L_GELB', '4': 'L_GRUEN'}, 'JST XH 4-polig, stehend')
-    b.add('Connector_JST', 'JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical', 'J5', 'Taster', 22.6, 50, 0, {'1': 'TASTER', '2': 'GND'}, 'JST XH 2-polig, stehend')
-    b.add('Connector_JST', 'JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical', 'J3', 'NFC', 31, 50, 0, {'1': 'GND', '2': '3V3', '3': 'SDA', '4': 'SCL'}, 'JST XH 4-polig, stehend')
+    b.add('Connector_JST', 'JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical', 'J5', 'Taster', 23.2, 50, 0, {'1': 'TASTER', '2': 'GND'}, 'JST XH 2-polig, stehend')
+    b.add('Connector_JST', 'JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical', 'J3', 'NFC', 31.7, 50, 0, {'1': 'GND', '2': '3V3', '3': 'SDA', '4': 'SCL'}, 'JST XH 4-polig, stehend')
     b.add('Connector_PinHeader_2.54mm', 'PinHeader_1x04_P2.54mm_Vertical', 'J6', 'Tag flashen', 47, 50, 90, {'1': '3V3', '2': 'F_IO', '3': 'F_CLK', '4': 'GND'}, 'Stiftleiste 1×4, RM 2,54 mm')
     b.add('Connector_PinHeader_2.54mm', 'PinHeader_1x03_P2.54mm_Vertical', 'J4', 'Display 5 V', 61, 14, 0, {'1': '5V', '2': '5V', '3': 'GND'}, 'Stiftleiste 1×3, RM 2,54 mm')
     R = 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'
     for ref, val, xx, yy, a, c in (('R1', '330 Ω', 6, 40, 'ROT', 'L_ROT'), ('R2', '330 Ω', 6, 36, 'GELB', 'L_GELB'), ('R3', '330 Ω', 6, 32, 'GRUEN', 'L_GRUEN'), ('R4', '1 kΩ', 22, 27, 'SUMMER', 'BASIS'), ('R5', '100 Ω', 47, 41, 'SWDIO', 'F_IO'), ('R6', '100 Ω', 47, 37, 'SWCLK', 'F_CLK')):
         b.add('Resistor_THT', R, ref, val, xx, yy, 0, {'1': a, '2': c}, f'Widerstand {val}, ¼ W', refpos=(xx + 5.08, yy))
-    b.add('Package_TO_SOT_THT', 'TO-92_Inline', 'Q1', 'BC337', 24, 35, 0, {'1': 'SUM_K', '2': 'BASIS', '3': 'GND'}, 'Transistor BC337-40', refpos=(25.3, 38.2))
+    b.add('Package_TO_SOT_THT', 'TO-92_Inline', 'Q1', 'BC337', 24, 34, 0, {'1': 'SUM_K', '2': 'BASIS', '3': 'GND'}, 'Transistor BC337-40', refpos=(25.3, 38.2))
     b.add('Diode_THT', 'D_DO-35_SOD27_P7.62mm_Horizontal', 'D1', '1N4148', 22, 22, 0, {'1': '3V3', '2': 'SUM_K'}, 'Diode 1N4148', refpos=(25.8, 19.6))
     b.add('Buzzer_Beeper', 'Buzzer_12x9.5RM7.6', 'BZ1', 'Summer', 36, 33, 0, {'1': '3V3', '2': 'SUM_K'}, 'Aktiver Summer 3 V, Ø 12 mm, RM 7,6 mm (z. B. TMB12A03)')
     b.add('Capacitor_THT', 'CP_Radial_D6.3mm_P2.50mm', 'C1', '100 µF', 52, 17, 0, {'1': '5V', '2': 'GND'}, 'Elko 100 µF 16 V, RM 2,5 mm', refpos=(53.2, 21.5))

@@ -1,5 +1,5 @@
 """Durchlauf Funk -> Terminal -> Datenbank. Braucht lokales Postgres mit schema.sql und schema_regal.sql.
-Aufruf: python3 tests/integration.py <dsn> <egb.json> [bleiben]"""
+Aufruf: python3 tests/integration.py <dsn> <egb.json> [Sekunden weiterlaufen]"""
 import atexit, json, os, random, subprocess, sys, tempfile, threading, time, urllib.request, urllib.error
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 import psycopg2
