@@ -402,6 +402,20 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
 .svnext{margin:0 0 14px}.svnr{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;flex-wrap:wrap}
 @media(max-width:700px){.svgrid{grid-template-columns:minmax(0,1fr)}.svvb{grid-template-columns:minmax(0,1fr)}.svg3{grid-template-columns:1fr 1fr}.svg3>div:first-child{grid-column:1/-1}
   .svact{width:100%;padding:0 14px 12px}.svact button{width:100%}.svpr{width:100%}.svpr select{flex:1}}
+
+.egbhero{border-top:4px solid var(--red)}
+.egbst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.egbst>div{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:8px;padding:10px}
+.egbst b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}.egbst strong{display:block}.egbst span{font-size:14px;color:var(--mute)}.egbst strong{color:var(--ink)}
+.egbbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.egbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+.egbwh{display:flex;gap:8px;align-items:center}.egbwh h3{margin:0;flex:1;font-size:17px}
+.egblv{display:flex;gap:6px;margin-bottom:6px}
+.egbb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:7px 9px;background:var(--card);position:relative;min-height:0}
+.egbb b{font-size:13px}.egbb span{font-size:13px;color:var(--ink);font-weight:normal;line-height:1.25}.egbb i{position:absolute;top:5px;right:7px;font-style:normal;font-size:11px;color:var(--bad,#b00004);font-weight:bold}.egbb i.ok{color:var(--ok)}
+.egbul{margin:6px 0 0;padding-left:18px}.egbul li{margin:4px 0}
+.egbleg{display:flex;gap:14px;flex-wrap:wrap}.egbleg span{display:flex;gap:6px;align-items:center}.egbleg i,.egbdot{width:16px;height:16px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:4px}
+.egbt{width:100%;border-collapse:collapse}.egbt td{padding:6px 4px;border-bottom:1px solid var(--line)}.egbt td:last-child{text-align:right;white-space:nowrap;color:var(--mute)}
+@media(max-width:700px){.egbst{grid-template-columns:minmax(0,1fr)}.egbgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -416,7 +430,6 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
     <a href="#maengel" data-v="maengel">Mängel</a>
     <a href="#berichte" data-v="berichte">Berichte</a>
     <a href="#einstellungen" data-v="einstellungen">Einstellungen</a>
-    <a href="#dienste" data-v="dienste">Dienste</a>
     <a href="#einsaetze" data-v="einsaetze" class="ops">Einsätze</a>
   </nav>
 </header>
@@ -489,7 +502,7 @@ const RTESTS = [['Sichtkontrolle / Ordnung', 1], ['Bestandskontrolle', 3], ['Hyg
 const catOf = n => CATS.find(c => c.n === n) || CATS[8];
 const kindOf = it => catOf(it.cat).k;
 const isVp = it => !!catOf(it.cat).vp;
-const VPCOL = { rot: ['DRK-Rot', [230, 0, 5]], blau: ['Dunkelblau', [0, 45, 85]], hblau: ['Hellblau', [0, 120, 200]], gruen: ['Grün', [0, 135, 60]], braun: ['Kaffeebraun', [110, 70, 40]], orange: ['Orange', [225, 110, 0]], lila: ['Violett', [110, 45, 140]], grau: ['Grau', [85, 79, 74]] };
+const VPCOL = { rot: ['DRK-Rot', [230, 0, 5]], blau: ['Dunkelblau', [0, 45, 85]], hblau: ['Hellblau', [0, 120, 200]], gruen: ['Grün', [0, 135, 60]], braun: ['Kaffeebraun', [110, 70, 40]], orange: ['Orange', [225, 110, 0]], lila: ['Violett', [110, 45, 140]], grau: ['Grau', [85, 79, 74]], tuerkis: ['Türkis (Reserve)', [0, 131, 143]] };
 const boxCol = b => (b.vp && VPCOL[b.col] || VPCOL.rot)[1];
 const rgb = c => `rgb(${c.join(',')})`;
 const expW = it => isVp(it) ? settings.vpDays : settings.expDays;
@@ -805,18 +818,18 @@ function mapHtml(m, on, src, tv) {
 /* ================= Benutzer & Rollen (Testversion) ================= */
 const PERMS = [['opsView', 'Einsätze und Lagebild ansehen'], ['ops', 'Einsätze führen (anlegen, Kräfte buchen, Lagekarte)'], ['fms', 'Fahrzeugstatus setzen'], ['lock', 'Fahrzeuge sperren und freigeben'],
   ['veh', 'Standorte, Fahrzeuge und Kisten bearbeiten'], ['mat', 'Geräte & Material bearbeiten'], ['check', 'Prüfungen durchführen'], ['report', 'Mängel melden'], ['def', 'Mängel bearbeiten und aussondern'],
-  ['vp', 'Verpflegung bearbeiten'], ['rep', 'Berichte ansehen und erstellen'], ['set', 'Einstellungen ändern'], ['users', 'Benutzer und Rollen verwalten'], ['dienst', 'Dienste planen (anlegen, Personal und Fahrzeuge einteilen)'], ['svc', 'Sich selbst für Dienste eintragen']];
+  ['vp', 'Verpflegung bearbeiten'], ['rep', 'Berichte ansehen und erstellen'], ['set', 'Einstellungen ändern'], ['users', 'Benutzer und Rollen verwalten']];
 const UROLES = [['admin', 'Admin'], ['bl', 'Bereitschaftsleitung'], ['el', 'Einsatzleitung'], ['wart', 'Material-/Gerätewart'], ['helfer', 'Helfer/in'], ['lesen', 'Nur lesen']];
-const ROLE_DEF = { admin: PERMS.map(p => p[0]), bl: PERMS.map(p => p[0]).filter(k => k !== 'users'), el: ['opsView', 'ops', 'fms', 'lock', 'check', 'report', 'def', 'rep', 'dienst', 'svc'],
-  wart: ['opsView', 'fms', 'lock', 'veh', 'mat', 'check', 'report', 'def', 'vp', 'rep', 'svc'], helfer: ['opsView', 'fms', 'check', 'report', 'svc'], lesen: ['opsView'] };
+const ROLE_DEF = { admin: PERMS.map(p => p[0]), bl: PERMS.map(p => p[0]).filter(k => k !== 'users'), el: ['opsView', 'ops', 'fms', 'lock', 'check', 'report', 'def', 'rep'],
+  wart: ['opsView', 'fms', 'lock', 'veh', 'mat', 'check', 'report', 'def', 'vp', 'rep'], helfer: ['opsView', 'fms', 'check', 'report'], lesen: ['opsView'] };
 const roleName = k => (UROLES.find(r => r[0] === k) || [0, k])[1];
 let settingsLive = false, me = { id: '', owner: false, ready: !window.claude?.use }, userNS = null, simRole = (() => { try { return sessionStorage.getItem('kv_simRole') || ''; } catch (_) { return ''; } })();
 const permsOf = r => r === 'admin' ? ROLE_DEF.admin : (settings.rolePerms?.[r] || ROLE_DEF[r] || []);
 function myRole() { if (simRole) return simRole; if (!me.ready) return 'lesen'; if (!window.claude?.use || !userNS || me.owner) return 'admin'; return window.APPAUTH ? APPAUTH.role : (settings.members?.[me.id]?.role || settings.defRole || 'helfer'); }
 const can = k => permsOf(myRole()).includes(k);
 const VIEW_SEE = { einstellungen: () => can('set') || can('users'), berichte: () => can('rep'), einsaetze: () => can('opsView') || can('ops'), lagebild: () => can('opsView') || can('ops') };
-const VIEW_EDIT = { fahrzeuge: 'veh', fahrzeug: 'veh', kisten: 'veh', geraete: 'mat', material: 'mat', verpflegung: 'vp', pruefungen: 'check', maengel: 'def', berichte: 'rep', einstellungen: 'set', einsaetze: 'ops', uebersicht: 'def', dienste: 'dienst', dienst: 'dienst' };
-const ACT = [['[data-sme],[data-snot]', 'svc'], ['[data-chk],#vRun,[data-tp],[data-ipdf]', 'check'], ['[data-fms],[data-ufms]', 'fms'], ['#pLock,#pUnlock', 'lock'], ['[data-report]', 'report']];
+const VIEW_EDIT = { fahrzeuge: 'veh', fahrzeug: 'veh', kisten: 'veh', geraete: 'mat', material: 'mat', verpflegung: 'vp', pruefungen: 'check', maengel: 'def', berichte: 'rep', einstellungen: 'set', einsaetze: 'ops', uebersicht: 'def' };
+const ACT = [['[data-chk],#vRun,[data-tp],[data-ipdf]', 'check'], ['[data-fms],[data-ufms]', 'fms'], ['#pLock,#pUnlock', 'lock'], ['[data-report]', 'report']];
 function applyPerms() {
   queueMicrotask(() => { try { bnav(); } catch (_) {} });
   document.querySelectorAll('#nav a').forEach(a => { const f = VIEW_SEE[a.dataset.v]; a.hidden = f ? !f() : false; });
@@ -909,7 +922,7 @@ const BN_ICO = {
   dienste: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/>',
   mehr: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
-const BN_MAIN = ['uebersicht', 'dienste', 'geraete', 'einsaetze'];
+const BN_MAIN = ['uebersicht', 'fahrzeuge', 'geraete', 'einsaetze'];
 function bnav() {
   let n = document.getElementById('bnav');
   if (!n) { n = document.createElement('nav'); n.id = 'bnav'; n.setAttribute('aria-label', 'Hauptmenü'); document.body.appendChild(n);
@@ -1112,6 +1125,62 @@ function nextSvcBar() {
   if (!soon.length) return '';
   return `<div class="card pad svnext"><h3 style="margin:0 0 8px">Nächste Dienste</h3>${soon.slice(0, 3).map(s => { const c = svcCover(s), mine = s.staff.some(isMe);
     return `<a href="#dienst-${esc(s.id)}" class="svnr"><b>${esc(s.name)}</b><span class="hint">${esc(svcWhen(s))}</span><span class="sp"></span>${mine ? '<span class="pill ok">dabei</span>' : ''}<span class="pill ${c.ok ? 'ok' : 'soon'}">${c.have}/${c.need || '–'}</span></a>`; }).join('')}</div>`;
+}
+
+/* ================= Verpflegungskonzept EGB ================= */
+const EGB_BOX = [{"k": "V1.1", "g": "V", "n": "Instant-Kaffee", "c": "braun", "f": "halb", "h": "mittel", "note": "Nur heißes Wasser nötig. 1 bis 2 Gläser reichen für 50 Personen.", "l": [["Instant-Kaffee (Glas/Dose)", "5"], ["Rezeptkarte Instant-Kaffee", "1"]]}, {"k": "V1.2", "g": "V", "n": "Zitronentee", "c": "braun", "f": "halb", "h": "mittel", "note": "Traubenzucker aus K22 wandert in V2.2.", "l": [["Zitronentee-Granulat 400 g", "3 Pkg"], ["Zitronentee-Granulat", "6 Dosen"], ["Rezeptkarte Zitronentee", "1"]]}, {"k": "V1.3", "g": "V", "n": "Zucker & Tee", "c": "braun", "f": "halb", "h": "flach", "note": "Nachfüllung für die Ausgabe in V3.1. Früchtetee bei Bedarf.", "l": [["Zucker", "4 Pkg"], ["Zuckerwürfel", "1 Pkg"], ["Süßstoff einzeln", "1 Pkg"], ["Kaffeeweißer-Sticks", "1 Pkg"], ["Früchtetee (Apfel, Kirsche, Waldbeere, Pfirsich)", "16 Pkg"], ["Rezeptkarten Früchtetee", "1"]]}, {"k": "V2.1", "g": "V", "n": "Snacks salzig", "c": "orange", "f": "halb", "h": "hoch", "note": "Stückzahl Erdnüsse zählen.", "l": [["Brezeln 40 g", "20 Pkg"], ["Erdnüsse geröstet 50 g", "ca. 30 Pkg"]]}, {"k": "V2.2", "g": "V", "n": "Snacks süß", "c": "orange", "f": "halb", "h": "hoch", "note": "Stückzahlen beim Umpacken zählen.", "l": [["Schokoriegel", "Bestand"], ["Müsliriegel", "Bestand"], ["Haselnussschnitten", "Bestand"], ["Traubenzucker", "+ 4 Pkg aus K22"], ["Hustenbonbons", "Bestand"]]}, {"k": "V3.1", "g": "V", "n": "Ausgabe Heißgetränke", "c": "grau", "f": "ganz", "h": "flach", "note": "Fertiges Set für den Ausgabetisch.", "l": [["To-go-Becher", "mind. 100"], ["Deckel", "passend"], ["Rührstäbchen", "1 Box"], ["Zucker", "1 Box"], ["Süßstoff", "1 Box"], ["Kaffeeweißer", "1 Box"]]}, {"k": "V3.2", "g": "V", "n": "Becherhalter & Müll", "c": "grau", "f": "halb", "h": "hoch", "note": "Faltbare Mülleimer flach obenauf.", "l": [["Becherhalter To-go", "Bestand"], ["Müllsäcke groß", "1 Pkg (aus K8)"], ["Kreppband", "1 (aus K1)"], ["Edding", "nachkaufen"], ["Kannenschilder", "2"], ["Faltbarer Mülleimer groß / klein", "je 1 (Bestand)"]]}, {"k": "V4.1", "g": "V", "n": "Hygiene Hände", "c": "blau", "f": "halb", "h": "mittel", "note": "Eimer aus K13 gehen zu W8.", "l": [["Handseife", "2"], ["Desinfektionsmittel", "2"], ["Handcreme", "2"], ["Papier-Handtücher", "1 Pkg"], ["Hand-Desinfektionstücher", "5 Pkg (aus K10)"], ["Einweghandschuhe (OP)", "aus K4"], ["Taschentücher", "1 Pkg"]]}, {"k": "V4.2", "g": "V", "n": "Spülen & Reinigen", "c": "blau", "f": "halb", "h": "hoch", "note": "Bodentücher und Bodenreiniger gehen in die Reserve R4.", "l": [["Spülmittel", "2"], ["Geschirrspülmittel", "1"], ["Schwämme", "1 Pkg"], ["Schwammtücher", "2 Pkg"], ["Edelstahlschwämme", "1 Pkg"], ["Haushaltshandschuhe", "2 Pkg"], ["Küchenrolle", "2 (aus K4)"], ["Eimer, ineinander", "2"]]}, {"k": "V4.3", "g": "V", "n": "Technik & Absicherung", "c": "blau", "f": "halb", "h": "hoch", "note": "Kabeltrommel daneben auf dem Wagen. Optional für viel heißes Wasser: Hockerkocher mit großen Töpfen aus der Unterkunft.", "l": [["Reflektorschnur 15 m", "2 (aus K1)"], ["Rettungsdecken", "6 (K4, K13, K15)"], ["Verlängerungskabel 10 m", "vorhanden"], ["Mehrfachsteckdose", "vorhanden"], ["Arbeitsleuchte Akku", "vorhanden"], ["Wasserkocher", "1"], ["Gewebeband + Kabelbinder", "neu"]]}, {"k": "E1", "g": "E", "n": "Kaffee gemahlen", "c": "braun", "f": "halb", "h": "flach", "note": "5 kg reichen für ca. 80 l Filterkaffee aus den Schnellbrühern (E5).", "l": [["Kaffee gemahlen 500 g", "10 Pkg"], ["Kaffeefilter passend", "vorhanden"], ["Rezeptkarte Filterkaffee", "1"]]}, {"k": "E2.1", "g": "E", "n": "Snacks salzig", "c": "orange", "f": "halb", "h": "hoch", "note": "", "l": [["Brezeln 40 g", "wie V2.1"], ["Erdnüsse geröstet 50 g", "wie V2.1"]]}, {"k": "E2.2", "g": "E", "n": "Snacks süß", "c": "orange", "f": "halb", "h": "hoch", "note": "", "l": [["Schokoriegel, Müsliriegel", "wie V2.2"], ["Traubenzucker, Hustenbonbons", "wie V2.2"]]}, {"k": "E3.1", "g": "E", "n": "Ausgabe Heißgetränke", "c": "grau", "f": "ganz", "h": "flach", "note": "Zweiter Satz wie V3.1.", "l": [["To-go-Becher", "mind. 100"], ["Deckel", "passend"], ["Rührstäbchen, Zucker, Süßstoff, Weißer", "je 1 Box"]]}, {"k": "E3.2", "g": "E", "n": "Becher & Deckel", "c": "grau", "f": "halb", "h": "flach", "note": "", "l": [["To-go-Becher", "4 Stangen"], ["Deckel", "Bestand"]]}, {"k": "E5", "g": "E", "n": "Kaffeemaschinen", "c": "blau", "f": "ganz", "h": "mittel", "note": "Eurobox 600 × 400 × 170 (mittel), neu beschaffen.", "l": [["Schnellbrüh-Kaffeemaschine", "2"], ["Kanne zur Maschine", "2"], ["Entkalker", "1 Pkg"]]}, {"k": "W1", "g": "W", "n": "Kochgeschirr", "c": "gruen", "f": "ganz", "h": "hoch", "note": "", "l": [["Edelstahleimer 10 l", "2"], ["Schneebesen groß", "1"], ["Schöpfkelle groß", "1"], ["Thermometer", "2"], ["Messbecher 3 l / 2 l", "je 1"], ["Dosenöffner", "1"], ["Topflappen", "6 (aus K4)"], ["Messer pink / türkis", "je 2 (aus K4)"]]}, {"k": "W2", "g": "W", "n": "Menü 1 · Nudeln mit Champignons", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Harte Reserve: komplettes Essen für ca. 50 Portionen, Gewürze sind drin. Nur öffnen, wenn nichts beschafft werden kann.", "l": [["Nudeln 2,5 kg", "2 Pkg"], ["Champignons geschnitten 2,5 kg", "3 Dosen"], ["Rinderbrühe", "2 (aus K26)"], ["Speisestärke", "1 Pkg (aus K33)"], ["Salz 500 g", "4 Pkg"], ["Pfeffer weiß", "2 Gläser"], ["Paprika edelsüß", "2 Gläser"], ["Knoblauch, Schnittlauch", "je 1"]]}, {"k": "W3", "g": "W", "n": "Menü 1 · zweiter Satz", "c": "gruen", "f": "halb", "h": "hoch", "note": "Harte Reserve: zweiter Satz für weitere 50 Portionen, Gewürze aus W2.", "l": [["Nudeln 2,5 kg", "2 Pkg (aus K31)"], ["Champignons geschnitten 2,5 kg", "3 Dosen (aus K32)"]]}, {"k": "W4", "g": "W", "n": "Menü 2 · Würstchen mit Püree", "c": "gruen", "f": "ganz", "h": "mittel", "note": "Harte Reserve: komplettes Essen, Gewürze sind drin. Alten Senf entsorgen, MHD prüfen.", "l": [["Wiener Würstchen, Glas à 5", "30 Gläser"], ["Kartoffelpüree", "12 Pkg (aus K31)"], ["Senf (Tube)", "neu kaufen"], ["Salz 500 g", "3 Pkg (aus K26)"], ["Pfeffer weiß", "2 Gläser"], ["Paprika edelsüß", "2 Gläser"], ["Knoblauch, Schnittlauch", "je 1"], ["Rinderbrühe", "1"]]}, {"k": "W5", "g": "W", "n": "Besteck", "c": "gruen", "f": "halb", "h": "hoch", "note": "", "l": [["Einweg-Besteckset Holz (Gabel + Messer)", "Kiste voll"]]}, {"k": "W6", "g": "W", "n": "Imbissteller", "c": "gruen", "f": "halb", "h": "flach", "note": "", "l": [["Imbissteller 13 × 20 cm", "Kiste voll"], ["Müllbeutel", "2"]]}, {"k": "W7", "g": "W", "n": "Bag-in-Box & Tabletts", "c": "gruen", "f": "ganz", "h": "mittel", "note": "", "l": [["Bag-in-Box Halterung", "1"], ["Trichter", "1"], ["Beutel + Kartons", "Bestand"], ["Kantinentabletts", "5"]]}, {"k": "W8", "g": "W", "n": "Eimer", "c": "gruen", "f": "ganz", "h": "mittel", "note": "", "l": [["Eimer 10 l mit Deckel", "4"], ["Eimer 5 l mit Deckel", "7"], ["Putzeimer", "4 (aus K11, K13)"]]}, {"k": "R1", "g": "R", "n": "Müll- & Frühstücksbeutel", "c": "res", "f": "halb", "h": "flach", "note": "", "l": [["Müllbeutel mit Tragegriff", "Bestand"], ["Frühstücksbeutel", "Bestand"], ["Müllsäcke groß / mittel / klein", "aus K1, K4, K5, K6, K8, K11"]]}, {"k": "R2", "g": "R", "n": "Gefrier- & Verpackungsbeutel", "c": "res", "f": "halb", "h": "hoch", "note": "", "l": [["Verpackungsbeutel (Obst)", "Bestand"], ["Gefrierbeutel 25 × 32, 75 Stück", "8 Pkg"]]}, {"k": "R3", "g": "R", "n": "Hygiene Nachfüllung", "c": "res", "f": "halb", "h": "flach", "note": "", "l": [["Hand-Desinfektionstücher à 15", "35 Pkg"], ["Seife", "ca. 10"], ["Handwaschpaste", "2"], ["Handcreme", "Rest"], ["Desinfektionsmittel", "Rest"]]}, {"k": "W9", "g": "W", "n": "Eintopfschalen", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Ausgabe Eintopf und Suppe.", "l": [["Eintopfschalen Einweg", "Kiste voll"]]}, {"k": "W10", "g": "W", "n": "Deckel & Servietten", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Passend zu W9.", "l": [["Deckel für Eintopfschalen", "Bestand"], ["Servietten", "Bestand"]]}, {"k": "W11", "g": "W", "n": "Thermobecher groß", "c": "gruen", "f": "ganz", "h": "mittel", "note": "Für Suppe, Brühe oder große Heißgetränke.", "l": [["To-go-Thermobecher groß", "Kiste voll"]]}, {"k": "W12", "g": "W", "n": "Schalen & Löffel 1", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "W13", "g": "W", "n": "Schalen & Löffel 2", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "W14", "g": "W", "n": "Teller & Besteck", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegteller flach", "Bestand"], ["Einwegmesser", "Bestand"], ["Einweggabeln", "Bestand"]]}, {"k": "R4", "g": "R", "n": "Reinigung Nachfüllung", "c": "res", "f": "halb", "h": "hoch", "note": "", "l": [["Spülmittel", "ca. 8"], ["Schwämme, Schwammtücher", "Rest"], ["Edelstahlschwämme", "ca. 6 Pkg"], ["Bodentücher, Bodenreiniger", "Rest"], ["Haushaltshandschuhe", "Rest"], ["Küchenrolle", "Rest"]]}, {"k": "R5", "g": "R", "n": "Küchenrolle & Einwegbesteck", "c": "res", "f": "ganz", "h": "mittel", "note": "", "l": [["Küchenrolle", "Kiste voll"], ["Einwegbesteck", "Bestand"]]}, {"k": "R6", "g": "R", "n": "Schalen & Löffel", "c": "res", "f": "ganz", "h": "flach", "note": "Nachschub für W12 und W13.", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}];
+const EGB_WAGEN = [
+  { n: 'EGB 1 · Verpflegung', st: 'Stufe 1', ort: 'Rollwagen EGB 1 Verpflegung', l: [['V2.1', 'V2.2'], ['V3.1'], ['V1.1', 'V1.3'], ['V1.2', 'V3.2']] },
+  { n: 'EGB 1 · Technik', st: 'Stufe 1', ort: 'Rollwagen EGB 1 Technik', l: [['V4.2', 'V4.3'], ['V4.1']] },
+  { n: 'EGB 2 · Erweiterung', st: 'Stufe 2', ort: 'Rollwagen EGB 2', l: [['E5'], ['E2.1', 'E2.2'], ['E3.1'], ['E1', 'E3.2']] },
+  { n: 'Kalt/Warm 1 · Küche', st: 'Stufe 3', ort: 'Rollwagen Kalt/Warm 1', l: [['W2'], ['W4'], ['W8'], ['W7'], ['W1'], ['W5', 'W6']] },
+  { n: 'Kalt/Warm 2 · Geschirr', st: 'Stufe 3', ort: 'Rollwagen Kalt/Warm 2', l: [['W9'], ['W10'], ['W11'], ['W12'], ['W13'], ['W14']] },
+  { n: 'Reserve · Lager', st: 'Nachschub', ort: 'Lager Reserve', l: [['R5'], ['R6'], ['R1', 'R3'], ['R2', 'R4']] },
+  { n: 'Lager (Harte Reserve)', st: 'Stufe 3', ort: 'Lager', l: [['W3']] }
+];
+const EGB_COL = { braun: 'braun', orange: 'orange', grau: 'grau', blau: 'blau', gruen: 'gruen', res: 'tuerkis' };
+const EGB_GN = { braun: 'Heißgetränke', orange: 'Snacks', grau: 'Ausgabe', blau: 'Hygiene & Technik', gruen: 'Kalt-/Warmverpflegung', res: 'Reserve' };
+const egbOrt = k => (EGB_WAGEN.find(w => w.l.flat().includes(k)) || {}).ort || 'Lager';
+const egbFind = k => S.boxes.find(b => b.vp && b.nr.trim().toLowerCase() === k.toLowerCase());
+const egbRgb = c => { const v = VPCOL[EGB_COL[c]]; return v ? `rgb(${v[1].join(',')})` : '#777'; };
+function egbInto(el) {
+  const have = EGB_BOX.filter(b => egbFind(b.k)).length, ed = can('vp');
+  const chip = b => { const x = egbFind(b.k); return `<button class="egbb" data-egb="${esc(b.k)}" style="--c:${egbRgb(b.c)}"><b>${esc(b.k)}</b><span>${esc(b.n)}</span><i class="${x ? 'ok' : ''}">${x ? '✓' : 'fehlt'}</i></button>`; };
+  el.innerHTML = `
+    <div class="card pad egbhero"><div class="opk">KONZEPTVORSCHLAG · NACH VORGABE EINSATZFORMATION EGB</div><h3 style="margin:4px 0 10px;font-size:22px">Verpflegungsmodul EGB</h3>
+      <div class="egbst"><div><b>1</b><span><strong>Verpflegungsmodul EGB 1</strong>Grundmodul für mindestens 50 Personen · 2 Rollwagen</span></div>
+        <div><b>2</b><span><strong>Erweiterungsmodul EGB 2</strong>für weitere 50 Personen · 1 Rollwagen</span></div>
+        <div><b>3</b><span><strong>Kalt- und Warmverpflegung</strong>für längere Einsätze, auf Anforderung · zu Stufe 1 oder 1 + 2</span></div></div>
+      <p class="hint" style="margin:10px 0 0">Getränke, Heißgetränke, Ausgabe und Technik kommen immer aus dem Modul. Essen wird im Einsatz in der Regel beschafft (Metzger, Bäcker, Großmarkt), die Menükisten sind die harte Reserve. Betreuung (Hygieneartikel, Sofortbekleidung) optional auf eigenem Rollwagen.</p>
+      <div class="egbbar"><span><b>${have}</b> von ${EGB_BOX.length} Boxen in der App angelegt</span><span class="sp"></span>${ed && have < EGB_BOX.length ? `<button class="p" id="egbAll">${have ? 'Fehlende Boxen anlegen' : 'Alle Boxen in der App anlegen'}</button>` : ''}</div></div>
+    <div class="egbgrid">${EGB_WAGEN.map(w => `<div class="card pad"><div class="egbwh"><h3>${esc(w.n)}</h3><span class="pill none">${esc(w.st)}</span></div>
+      <div class="hint" style="margin-bottom:8px">von oben nach unten</div>
+      ${[...w.l].reverse().map(lv => `<div class="egblv">${lv.map(k => chip(EGB_BOX.find(b => b.k === k))).join('')}</div>`).join('')}</div>`).join('')}
+      <div class="card pad"><div class="egbwh"><h3>Garage (frostfrei)</h3><span class="pill none">immer dabei</span></div>
+        <ul class="egbul"><li><b>Getränke</b> · Mineralwasser und Durstlöscher, Bemessung 50 Personen</li><li><b>4 Thermobehälter</b> mit Zapfhahn · 2 Kaffee (braun), 2 Zitronentee</li></ul></div>
+    </div>
+    <div class="card pad" style="margin-top:16px"><h3 style="margin-top:0">Farben</h3><div class="egbleg">${Object.keys(EGB_GN).map(c => `<span><i style="background:${egbRgb(c)}"></i>${EGB_GN[c]}</span>`).join('')}</div></div>
+    <div class="card pad" style="margin-top:16px"><h3 style="margin-top:0">Bezugsquellen im Einsatz</h3>
+      <ul class="egbul"><li><b>Metzgerei Mock</b>, Bad Urach · 24 h</li><li><b>Bäckerei Beckabeck</b>, Römerstein · 24 h; Backstuben Bäckerhaus Veit (Bempflingen), Bäckerei Keim (Mittelstadt)</li>
+        <li><b>Großmarkt</b> Metro / Selgros · 24 h</li><li><b>Supermarkt</b> Rewe, Lidl bis 22 Uhr (Rewe Fr. 23 Uhr), Aldi bis 20 Uhr</li><li><b>Getränkehandel</b> · offen</li></ul></div>`;
+  el.querySelectorAll('[data-egb]').forEach(b => b.onclick = () => { const x = egbFind(b.dataset.egb); if (x) { curBox = x.id; vpTab = 'boxen'; vVp(); } else egbShow(EGB_BOX.find(y => y.k === b.dataset.egb)); });
+  $('egbAll') && ($('egbAll').onclick = async () => { const miss = EGB_BOX.filter(b => !egbFind(b.k));
+    if (!await ask(`${miss.length} Boxen aus dem Konzept anlegen? Sie bekommen Nummer, Name, Farbe, Standort (Rollwagen) und die Soll-Inhalte. Vorhandene Boxen mit gleicher Nummer bleiben unverändert.`)) return;
+    miss.forEach(b => upsert('boxes', egbMake(b), 0)); sortBoxes(); toast(`${miss.length} Boxen angelegt.`); vVp(); });
+}
+function egbMake(b) {
+  return normBox({ nr: b.k, title: b.n, frn: egbOrt(b.k), vp: true, col: EGB_COL[b.c], every: 3, lines: b.l.slice(0, LINES).map(([i, q]) => ({ i, q, n: '', m: '' })) });
+}
+function egbShow(b) {
+  if (!b) return; const d = $('dlg'); d.onclose = null;
+  $('dlgIn').innerHTML = `<div class="hd"><h3>${esc(b.k)} · ${esc(b.n)}</h3><button class="s" id="egX">Schließen</button></div>
+    <div class="bd"><p class="hint" style="margin-top:0"><span class="egbdot" style="background:${egbRgb(b.c)}"></span>${esc(EGB_GN[b.c])} · ${b.f === 'ganz' ? 'ganze' : 'halbe'} Eurobox, ${esc(b.h)} · Standort: ${esc(egbOrt(b.k))}</p>
+      <table class="egbt">${b.l.map(([i, q]) => `<tr><td>${esc(i)}</td><td>${esc(q)}</td></tr>`).join('')}</table>${b.note ? `<p class="hint">${esc(b.note)}</p>` : ''}
+      <p class="hint">Diese Box ist noch nicht in der App angelegt.</p></div>
+    <div class="ft"><span class="sp"></span><button id="egNo">Schließen</button>${can('vp') ? '<button class="p" id="egOk">Box anlegen</button>' : ''}</div>`;
+  $('egX').onclick = $('egNo').onclick = () => d.close();
+  $('egOk') && ($('egOk').onclick = () => { upsert('boxes', egbMake(b), 0); sortBoxes(); d.close(); toast(`${b.k} angelegt.`); vVp(); });
+  d.showModal();
 }
 
 /* ================= Lagebild (Fernseher) ================= */
@@ -1577,7 +1646,7 @@ function vVp() {
   const need = vpLines().map(x => ({ ...x, need: needOf(x.l) })).filter(x => x.need), refill = need.filter(x => x.need.why === 'auffüllen'), chk = boxes.filter(chkDue);
   const mh = vpLines().filter(x => x.l.m);
   const stock = vpStock();
-  const TABS = [['boxen', `Boxen (${boxes.length})`], ['bestand', `Materialbestand (${stock.length})`], ['verbrauch', 'Verbrauch eintragen'], ['mhd', `MHD-Übersicht (${mh.length})`], ['einkauf', `Einkaufsliste (${need.length})`], ['rezepte', `Rezepte (${S.recipes.length})`]];
+  const TABS = [['konzept', 'Konzept EGB'], ['boxen', `Boxen (${boxes.length})`], ['bestand', `Materialbestand (${stock.length})`], ['verbrauch', 'Verbrauch eintragen'], ['mhd', `MHD-Übersicht (${mh.length})`], ['einkauf', `Einkaufsliste (${need.length})`], ['rezepte', `Rezepte (${S.recipes.length})`]];
   $('main').innerHTML = `
     <div class="head"><h2>Verpflegung</h2><label class="inl" for="vpDays" style="font-weight:bold">Vorwarnzeit MHD</label><select id="vpDays" style="width:auto">${[...new Set([7, 14, 30, 60, 90, Number(settings.vpDays) || 30])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === Number(settings.vpDays) ? 'selected' : ''}>${n} Tage</option>`).join('')}</select><button id="vpPdf">MHD-Liste</button><button id="vpShop">Einkaufsliste</button><button id="vpRcp">Rezepte</button><button class="p" id="vpNew">+ Neue Box</button></div>
     <div class="tiles">
@@ -1595,6 +1664,7 @@ function vVp() {
   const open = id => { curBox = id; vpTab = 'boxen'; vVp(); };
   if (vpTab === 'verbrauch') { vpUseInto(el); return; }
   if (vpTab === 'rezepte') { rcpInto(el); return; }
+  if (vpTab === 'konzept') { egbInto(el); return; }
   if (vpTab === 'bestand') {
     const q = lkey(f.sq || '');
     const l = stock.filter(x => !q || lkey(x.name).includes(q));
@@ -1676,12 +1746,12 @@ function vpTablePdf(title, sub, cols, rows, st, name, boxes) {
 }
 
 /* ================= Navigation ================= */
-const VIEWS = ['lagebild', 'uebersicht', 'fahrzeuge', 'geraete', 'material', 'verpflegung', 'pruefungen', 'maengel', 'berichte', 'einstellungen', 'kisten', 'einsaetze', 'dienste'];
+const VIEWS = ['lagebild', 'uebersicht', 'fahrzeuge', 'geraete', 'material', 'verpflegung', 'pruefungen', 'maengel', 'berichte', 'einstellungen', 'kisten', 'einsaetze'];
 function render() {
   dirty = false; people();
   const D = dues(), n = D.filter(d => d.s !== 'ok').length, nd = defects().length + S.reports.length;
   $('nav').hidden = view === 'melden'; document.body.classList.toggle('lbmode', view === 'lagebild'); if (view !== 'lagebild') clearInterval(lbClock);
-  const navOn = view === 'dienst' ? 'dienste' : view === 'fahrzeug' || view === 'kisten' ? 'fahrzeuge' : view === 'material' ? 'geraete' : view;
+  const navOn = view === 'fahrzeug' || view === 'kisten' ? 'fahrzeuge' : view === 'material' ? 'geraete' : view;
   document.querySelectorAll('#nav a').forEach(a => {
     a.classList.toggle('on', a.dataset.v === navOn);
     if (a.dataset.v === 'uebersicht') a.innerHTML = 'Übersicht' + (n ? `<span class="c">${n}</span>` : '');
@@ -1690,8 +1760,7 @@ function render() {
   if (VIEW_SEE[view] && !VIEW_SEE[view]()) { view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }
   vpNav(); { const a = document.querySelector('#nav a[data-v=einsaetze]'), m = curMis(); if (a) a.innerHTML = 'Einsätze' + (m ? '<span class="live">läuft</span>' : ''); }
   ({ uebersicht: vDash, fahrzeuge: vVeh, fahrzeug: vVehPage, geraete: () => vInv('a'), material: () => vInv('a'), verpflegung: vVp, einsaetze: vOps, lagebild: vLagebild,
-     pruefungen: vChecks, maengel: vDefects, melden: vMelden, berichte: vRep, einstellungen: vSet, kisten: () => vBoxesPage(null), dienste: vSvc, dienst: vSvcPage })[view]();
-  if (view === 'uebersicht') { const nb = nextSvcBar(), f = $('main').firstElementChild; if (nb && f) f.insertAdjacentHTML('afterend', nb); }
+     pruefungen: vChecks, maengel: vDefects, melden: vMelden, berichte: vRep, einstellungen: vSet, kisten: () => vBoxesPage(null) })[view]();
   if (view === 'uebersicht' && $('revDone')) $('revDone').onclick = markReviewed;
   if (view === 'uebersicht' && S.reports.length && !reviewDue()) { const nd = S.reports.filter(r => r.kind === 'def').length, nu = S.reports.length - nd;
     $('main').insertAdjacentHTML('afterbegin', `<a class="lockbar" href="#maengel" style="text-decoration:none;margin-bottom:14px"><div class="t"><b>${[nd ? `${nd} neue ${nd === 1 ? 'Mängelmeldung' : 'Mängelmeldungen'}` : '', nu ? `${nu} × Verbrauch auffüllen` : ''].filter(Boolean).join(' · ')}</b><br>${S.reports.slice(0, 3).map(r => esc(r.frn + ': ' + (r.what || r.text).slice(0, 60))).join(' · ')}</div><span class="btn">Ansehen</span></a>`); }
@@ -1701,7 +1770,6 @@ function route() {
   const h = location.hash.slice(1);
   if (h.startsWith('melden') || h.startsWith('verbrauch')) view = 'melden';
   else if (noAccess) { location.hash = 'melden'; return; }
-  else if (h.startsWith('dienst-')) { svcId = h.slice(7); view = 'dienst'; }
   else if (h.startsWith('fz-')) { const id = h.slice(3); if (S.vehicles.some(v => v.id === id) || !S.vehicles.length) { if (vehId !== id) vehTab = 'uebersicht'; vehId = id; view = 'fahrzeug'; } else view = 'fahrzeuge'; }
   else view = VIEWS.includes(h) ? h : 'uebersicht';
   render(); window.scrollTo(0, 0);
