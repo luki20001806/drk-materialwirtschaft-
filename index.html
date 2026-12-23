@@ -518,6 +518,10 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
 @media(max-width:700px){.varea{gap:6px}.varea button{padding:8px 10px}.varea button.on{padding:7px 9px}.varea button b{font-size:15px}.varea button span{display:none}
   .v3scene{height:420px}.v3w{flex-wrap:nowrap!important;overflow-x:auto}.v3w .chip{flex:none}.v3facts{grid-template-columns:repeat(2,minmax(0,1fr))}.v3facts>div:nth-child(2){border-right:0}.v3tip{display:none}
   .vstep{grid-template-columns:22px 56px minmax(0,1fr);padding:10px 12px;gap:8px}}
+
+.vps.rgo{background:#fff1d6;color:#8a4b00}.vps.rgi{background:var(--okb,#e3f3e8);color:var(--ok)}
+.rgd{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rgd>div{flex:1 1 240px}.rgd select{width:auto}.rgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.rgg .li select{width:auto;max-width:60%}
+@media(max-width:800px){.rgg{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -610,8 +614,8 @@ const rgb = c => `rgb(${c.join(',')})`;
 const expW = it => isVp(it) ? settings.vpDays : settings.expDays;
 const VPCATS = () => CATS.filter(c => c.vp);
 
-let S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [] };
-const COLS = ['boxes', 'items', 'vehicles', 'protocols', 'templates', 'reports', 'retired', 'recipes', 'missions', 'services'];
+let S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [], regal: [] };
+const COLS = ['boxes', 'items', 'vehicles', 'protocols', 'templates', 'reports', 'retired', 'recipes', 'missions', 'services', 'regal'];
 let settings = { labelFmt: 'a4', org: '', cross: false, inspector: '', warnDays: 30, expDays: 60, vpDays: 30, mailTo: '', unit: '', appUrl: '', formUrl: '', formUrlUse: '', formKeys: [], defReview: '' };
 let view = 'uebersicht', vehId = null, vehTab = 'uebersicht', curBox = null, boxVeh = null, boxVp = false, vpTab = 'boxen';
 const F = { vp: { f: 'alle', q: '', c: '' }, a: { f: 'alle', q: '', c: '', v: '' }, r: { f: 'alle', q: '', c: '', v: '' } };
@@ -669,7 +673,7 @@ const normTpl = t => ({ id: t.id || uid(), name: str(t.name), load: t.load !== f
   secs: (Array.isArray(t.secs) ? t.secs : []).map(x => ({ h: str(x?.h), pts: (Array.isArray(x?.pts) ? x.pts : []).map(q => ({ t: str(q?.t), u: str(q?.u) })) })) });
 const normRep = r => ({ id: r.id || uid(), kind: r.kind === 'use' ? 'use' : 'def', qty: str(r.qty).slice(0, 40), vid: str(r.vid), frn: str(r.frn).slice(0, 120), what: str(r.what).slice(0, 200), spot: str(r.spot).slice(0, 120), text: str(r.text).slice(0, 2000), urgent: !!r.urgent, by: str(r.by).slice(0, 120), ts: str(r.ts), d: str(r.d) });
 const normRet = o => ({ ...normItem(o), ret: { d: str(o.ret?.d), by: str(o.ret?.by), why: str(o.ret?.why), how: str(o.ret?.how), from: str(o.ret?.from) } });
-const NORM = { boxes: normBox, items: normItem, vehicles: normVeh, protocols: normProt, templates: normTpl, reports: normRep, retired: normRet, recipes: r => normRcp(r), missions: m => normMis(m), services: s => normSvc(s) };
+const NORM = { boxes: normBox, items: normItem, vehicles: normVeh, protocols: normProt, templates: normTpl, reports: normRep, retired: normRet, recipes: r => normRcp(r), missions: m => normMis(m), services: s => normSvc(s), regal: r => ({ ...r }) };
 /* Vorschläge für Prüfvorlagen (frei änderbar, werden beim ersten Start einmal angelegt) */
 const TS = (h, ...pts) => ({ h, pts: pts.map(q => Array.isArray(q) ? { t: q[0], u: q[1] } : { t: q, u: '' }) });
 const TPL_SEED = [
@@ -945,7 +949,7 @@ function lockMain() {
   const main = $('main'), ro = VIEW_EDIT[view] && !can(VIEW_EDIT[view]);
   if (ro) main.querySelectorAll('button,input,select,textarea,label.btn').forEach(e => {
     if (ACT.some(([sel, k]) => e.matches(sel) && can(k))) return;
-    if (e.id === 'simEnd' || e.closest('.optabs,.subnav,.mzc,.msrch,.pinbar,#rolesCard,.robar') || e.matches('[data-varea],[data-bmode],.v3scene,.v3scene *,[data-w3],.v3chip,#v3x,#vhEdit,[data-st],[data-go2],.vpin input,.vpin button,#ppPdf,.vdots,#vpMore,[data-bf],[data-vgo],#vdBack,#vpBk2,[data-vt],[data-vt2],[data-vpt],[data-otab],[data-go],.tile,[role=tab],input[type=search]') || /pdf|vorschau|csv|drucken|checkliste|filter|alle|suche/i.test((e.id || '') + ' ' + (e.textContent || '') + ' ' + (e.placeholder || '') + ' ' + Object.keys(e.dataset).join(' '))) return;
+    if (e.id === 'simEnd' || e.closest('.optabs,.subnav,.mzc,.msrch,.pinbar,#rolesCard,.robar') || e.matches('#rgQr,[data-ro],[data-varea],[data-bmode],.v3scene,.v3scene *,[data-w3],.v3chip,#v3x,#vhEdit,[data-st],[data-go2],.vpin input,.vpin button,#ppPdf,.vdots,#vpMore,[data-bf],[data-vgo],#vdBack,#vpBk2,[data-vt],[data-vt2],[data-vpt],[data-otab],[data-go],.tile,[role=tab],input[type=search]') || /pdf|vorschau|csv|drucken|checkliste|filter|alle|suche/i.test((e.id || '') + ' ' + (e.textContent || '') + ' ' + (e.placeholder || '') + ' ' + Object.keys(e.dataset).join(' '))) return;
     if (e.tagName === 'LABEL') e.style.display = 'none'; else e.disabled = true; });
   ACT.forEach(([sel, k]) => { if (!can(k)) main.querySelectorAll(sel).forEach(e => { e.disabled = true; }); });
   if (view === 'einstellungen' && !can('set') && can('users')) main.querySelectorAll('.dash>.card:not(#rolesCard) input,.dash>.card:not(#rolesCard) select,.dash>.card:not(#rolesCard) button,.dash>.card:not(#rolesCard) textarea').forEach(e => e.disabled = true);
@@ -1287,6 +1291,7 @@ function egbShow(b) {
 }
 
 /* ================= Verpflegung neu (Übersicht nach Standort, Kontextmenü, Nach-Einsatz-Kontrolle) ================= */
+let vpWant = ''; /* per QR-Code geöffnete Box, die noch geladen wird */
 const vpSel = new Set(); let vpSelMode = false, VP_EMBED = false; const VP_LAST = {};
 const vpOrtKey = b => b.frn.trim() || 'Ohne Standort';
 function vpOrte() {
@@ -1405,7 +1410,7 @@ function vpUseDlg(b) {
   d.querySelectorAll('[data-ug]').forEach(x => x.onclick = () => { const [i, n] = x.dataset.ug.split('|'), inp = d.querySelector(`[data-ugi="${i}"]`); const v = Math.max(0, (Number(inp.value) || 0) + Number(n)); inp.value = v ? String(v) : ''; });
   $('ugOk').onclick = () => {
     const why = $('ugW').value.trim(), by = $('ugB').value.trim(), ts = new Date().toISOString(); let n = 0;
-    d.querySelectorAll('[data-ugi]').forEach(x => { const v = Number(x.value) || 0; if (v <= 0) return; const l = b.lines[+x.dataset.ugi], have = l.n === '' ? Number(l.q) || 0 : Number(l.n) || 0; l.n = String(Math.max(0, have - v)); b.use = [...(b.use || []), { d: today(), why, by, i: l.i, q: String(v), ts }].slice(-200); n++; });
+    d.querySelectorAll('[data-ugi]').forEach(x => { const v = Number(x.value) || 0; if (v <= 0) return; const l = b.lines[+x.dataset.ugi], have = l.n === '' ? qNum(l.q) : Number(l.n) || 0; l.n = String(Math.max(0, have - v)); b.use = [...(b.use || []), { d: today(), why, by, i: l.i, q: String(v), ts }].slice(-200); n++; });
     if (!n) { toast('Bitte bei mindestens einer Position eine Menge eintragen.'); return; }
     put('boxes', b, 0); d.close(); toast(`${n} ${n === 1 ? 'Position' : 'Positionen'} gebucht und auf die Einkaufsliste gesetzt.`); render();
   };
@@ -1427,10 +1432,11 @@ function vVp() {
   const post = boxes.filter(b => b.post), need = vpLines().map(x => ({ ...x, need: needOf(x.l) })).filter(x => x.need);
   const over = vpLines().filter(x => lineSt(x.l) === 'over'), soon = vpLines().filter(x => lineSt(x.l) === 'soon'), chk = boxes.filter(b => chkDue(b) && !b.post);
   const refill = need.filter(x => x.need.why === 'auffüllen');
+  if (vpWant && boxes.some(b => b.id === vpWant)) { curBox = vpWant; vpTab = 'box'; vpWant = ''; }
   if (vpTab === 'box' && !boxes.some(b => b.id === curBox)) vpTab = 'boxen';
   if (vpTab === 'mhd') { vpTab = 'bestand'; F.vp.bm = 'mhd'; }
   const AREAS = [
-    ['lager', 'Lager', 'Boxen, Kontrolle, Einkauf', [['boxen', 'Boxen', 0], ['nach', 'Nach Einsatz', post.length], ['einkauf', 'Einkaufsliste', need.length], ['bestand', 'Bestand & MHD', over.length + soon.length]]],
+    ['lager', 'Lager', 'Boxen, Kontrolle, Einkauf', [['boxen', 'Boxen', 0], ['nach', 'Nach Einsatz', post.length], ['einkauf', 'Einkaufsliste', need.length], ['bestand', 'Bestand & MHD', over.length + soon.length], ['regal', 'Lagerregal', boxes.filter(rgOut).length]]],
     ['einsatz', 'Einsatz', 'Planen, Stützhilfe, Beladung', [['plan', 'Einsatz planen', 0], ['hilfe', 'Stützhilfe', 0], ['laden', 'Beladung 3D', 0]]],
     ['wissen', 'Wissen', 'Konzept, Rezepte', [['konzept', 'Konzept EGB', 0], ['rezepte', 'Rezepte', 0]]]];
   const subOf = { box: 'boxen', verbrauch: 'nach', mhd: 'bestand' }, cur = subOf[vpTab] || vpTab;
@@ -1460,6 +1466,7 @@ function vVp() {
   if (vpTab === 'boxen') { vpOverInto(el); tabs(); return; }
   if (vpTab === 'box') { vpDetailInto(el, boxes.find(b => b.id === curBox)); tabs(); return; }
   if (vpTab === 'nach') { vpNachInto(el); tabs(); return; }
+  if (vpTab === 'regal') { rgInto(el); tabs(); return; }
   if (vpTab === 'plan') { vpPlanInto(el); tabs(); return; }
   if (vpTab === 'hilfe') { vpHilfeInto(el); tabs(); return; }
   if (vpTab === 'laden') { vp3dInto(el); tabs(); return; }
@@ -1495,7 +1502,7 @@ function vpOverInto(el) {
         <div class="vboxes">${L.map(b => { const st = vpBoxSt(b), sel = vpSel.has(b.id);
           return `<div class="vbx ${st[0] ? 'st-' + st[0][0] : 'st-ok'} ${sel ? 'sel' : ''}" data-vb="${esc(b.id)}" tabindex="0" role="button" style="--c:${rgb(boxCol(b))}" aria-label="Box ${esc(b.nr)} ${esc(b.title)}">
             ${vpSelMode ? `<span class="vck">${sel ? '✓' : ''}</span>` : ''}<div class="vbt"><b>${esc(b.nr) || '–'}</b><span>${esc(b.title) || 'ohne Bezeichnung'}</span></div>
-            <div class="vbs">${st.length ? st.slice(0, 2).map(vpPill).join('') : '<span class="vps ok">✓ bereit</span>'}</div>
+            <div class="vbs">${st.length ? st.slice(0, 2).map(vpPill).join('') : rgOut(b) ? '' : '<span class="vps ok">✓ bereit</span>'}${rgOut(b) ? rgPill(b) : ''}</div>
             ${vpSelMode ? '' : `<button class="vdots s" data-bm="${esc(b.id)}" aria-label="Menü Box ${esc(b.nr)}">⋮</button>`}</div>`; }).join('')}</div></section>`; }).join('') || '<div class="card pad"><p class="hint" style="margin:0">Keine Box passt zur Suche.</p></div>'}</div>`;
   const B = id => S.boxes.find(x => x.id === id);
   $('vbQ').oninput = e => { f.bq = e.target.value; const pos = e.target.selectionStart; vpOverInto(el); const n = $('vbQ'); n.focus(); n.setSelectionRange(pos, pos); };
@@ -1520,7 +1527,7 @@ function vpDetailInto(el, b) {
   const hist = [...(b.ev || []).map(e => ({ ts: e.ts || e.d, d: e.d, t: e.t, by: e.by })), ...(b.use || []).map(u => ({ ts: u.ts || u.d, d: u.d, t: `Verbrauch: ${u.q} × ${u.i}${u.why ? ' · ' + u.why : ''}`, by: u.by }))].sort((a, c) => (c.ts || '').localeCompare(a.ts || ''));
   el.innerHTML = `<button class="s" id="vdBack" style="margin-bottom:12px">← Alle Boxen</button>
     <div class="card vdh" style="--c:${rgb(boxCol(b))}"><div class="vdt"><span class="vdn">${esc(b.nr) || '–'}</span><div><h3>${esc(b.title) || 'ohne Bezeichnung'}</h3><span class="hint">${esc(b.frn) || 'ohne Standort'}</span></div></div>
-      <div class="vbs">${st.length ? st.map(vpPill).join('') : '<span class="vps ok">✓ einsatzbereit</span>'}</div>
+      <div class="vbs">${st.length ? st.map(vpPill).join('') : '<span class="vps ok">✓ einsatzbereit</span>'}${rgPill(b)}</div>
       ${ed ? `<div class="row vda">${b.post ? '<button class="p" id="vdChk">Nach-Einsatz-Kontrolle</button><button id="vdOk">Alles da</button>' : '<button class="p" id="vdChk">Box kontrollieren</button><button id="vdPost">War im Einsatz</button>'}<button id="vdUse">Verbrauch eintragen</button><button id="vdPdf">Zettel drucken</button></div>` : ''}</div>
     ${b.post ? `<div class="vpost"><b>War im Einsatz: ${esc(b.post.why)}</b> · ${fmt(b.post.d)}${b.post.by ? ' · ' + esc(b.post.by) : ''}<br><span>Bitte kontrollieren und Fehlendes eintragen. Es landet dann auf der Einkaufsliste.</span></div>` : ''}
     <div class="vdgrid"><section class="card pad" id="bed"></section>
@@ -1540,7 +1547,7 @@ function vpNachInto(el) {
   el.innerHTML = `${ed ? `<div class="row" style="margin-bottom:12px"><span class="hint" style="flex:1">Nach jedem Einsatz kommen die Boxen, die draußen waren, hierher. Jede Box kurz prüfen: „Alles da“ oder „Kontrollieren“ und eintragen, was fehlt.</span><button class="p" id="vnAdd">+ Boxen vom Einsatz erfassen</button></div>` : ''}
     ${groups.length ? groups.map((g, gi) => `<section class="card vnach"><div class="vnh"><div><h3>${esc(g.why)}</h3><span class="hint">${fmt(g.d)}${g.by ? ' · ' + esc(g.by) : ''} · noch ${g.boxes.length} ${g.boxes.length === 1 ? 'Box' : 'Boxen'} offen</span></div>
         ${ed ? `<button class="s" data-vnu="${gi}">Verbrauch für mehrere Boxen</button><button class="s" data-vnall="${gi}">Alle vollständig</button>` : ''}</div>
-      ${g.boxes.map(b => `<div class="vnr" style="--c:${rgb(boxCol(b))}"><div class="vnt" data-vo="${esc(b.id)}"><b>${esc(b.nr)}</b><span>${esc(b.title)}<small>${esc(b.frn)}</small></span></div>
+      ${g.boxes.map(b => `<div class="vnr" style="--c:${rgb(boxCol(b))}"><div class="vnt" data-vo="${esc(b.id)}"><b>${esc(b.nr)}</b><span>${esc(b.title)}<small>${esc(b.frn)}${rgTag(b) ? (rgOut(b) ? ' · noch draußen' : rgTag(b).in ? ' · wieder im Regal' : '') : ''}</small></span></div>
         ${ed ? `<button class="s" data-vnok="${esc(b.id)}">Alles da</button><button class="s p" data-vnchk="${esc(b.id)}">Kontrollieren</button><button class="s vdots" data-vnm="${esc(b.id)}" aria-label="Menü">⋮</button>` : ''}</div>`).join('')}</section>`).join('')
       : `<div class="card pad vempty"><h3 style="margin-top:0">✓ Nichts offen</h3><p style="margin-bottom:0">Nach einem Einsatz: oben „+ Boxen vom Einsatz erfassen“, ganzen Rollwagen über sein Menü ⋮ oder eine Box mit Rechtsklick (am Handy lange drücken) → „War im Einsatz“.</p></div>`}
     ${done.length ? `<div class="card" style="margin-top:16px"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Zuletzt kontrolliert</h3></div>${done.map(e => `<div class="li click" data-vo="${esc(e.b.id)}"><div class="t" style="white-space:normal"><b>${boxTag(e.b)}</b><small>${esc(e.t.replace(/^Nach Einsatz kontrolliert:?\s*/, '') || 'kontrolliert')} · ${fmt(e.d)}${e.by ? ' · ' + esc(e.by) : ''}</small></div></div>`).join('')}</div>` : ''}`;
@@ -1965,6 +1972,69 @@ function vpSrcDlg(after) {
   draw(); d.showModal();
 }
 
+/* ================= Lagerregal: Terminal und Funk-Tags (schema_regal.sql, Gerätecode unter /regal) ================= */
+const rgDevs = () => S.regal.filter(r => r.art === 'geraet'), rgTags = () => S.regal.filter(r => r.art === 'tag');
+const rgTag = b => S.regal.find(r => r.art === 'tag' && r.box === b.id), rgOut = b => rgTag(b)?.in === false;
+const rgOn = d => d.seen && Date.now() - Date.parse(d.seen) < 12 * 6e4;
+const rgTime = s => { const d = new Date(s); return isNaN(d) ? '' : (d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' ') + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
+const rgPill = b => { const t = rgTag(b); return !t ? '' : t.in === false ? `<span class="vps rgo">draußen seit ${rgTime(t.since)}</span>` : t.in === true ? '<span class="vps rgi">im Regal</span>' : ''; };
+const rgLink = b => (str(settings.appUrl).trim() || location.origin + location.pathname).replace(/#.*$/, '') + '#k-' + b.id;
+function rgAssign(tag, boxId) {
+  const old = S.regal.filter(r => r.art === 'tag' && r.box === boxId && r.tag !== tag); old.forEach(r => del('regal', r.id));
+  const ts = new Date().toISOString(); upsert('regal', { id: 't-' + tag, art: 'tag', tag, box: boxId, cal: ts, in: null, since: ts }, 0);
+}
+function rgInto(el) {
+  const ed = can('vp'), adm = window.APPAUTH?.role === 'admin', D = rgDevs(), boxes = vpBoxes(), out = boxes.filter(rgOut), no = boxes.filter(b => !rgTag(b));
+  const neu = [...new Map(D.flatMap(d => d.neu || []).filter(n => !rgTags().some(t => t.tag === n.tag)).map(n => [n.tag, n])).values()];
+  const weak = boxes.filter(b => { const v = Number(rgTag(b)?.bat); return v && v < 2.6; }), opt = `<option value="">Box wählen …</option>${[...no, ...boxes.filter(rgTag)].map(b => `<option value="${esc(b.id)}">${esc(b.nr)} · ${esc(b.title)}${rgTag(b) ? ' (Tag ersetzen)' : ''}</option>`).join('')}`;
+  el.innerHTML = `${D.length ? '' : `<div class="card pad vempty" style="margin-bottom:16px"><h3 style="margin-top:0">Noch kein Regal-Terminal angemeldet</h3><p>Das Terminal hängt am Lagerregal und empfängt die Funk-Tags in den Boxen. Verlässt eine Box das Regal, steht sie hier als „draußen“ und nach der Wartezeit automatisch unter „Nach Einsatz“.</p>${adm ? '' : '<p class="hint" style="margin-bottom:0">Anlegen kann es nur ein Admin.</p>'}</div>`}
+    ${D.map(d => `<div class="card pad rgd"><div><h3 style="margin:0">${ampDot(!rgOn(d) ? 'n' : d.ok === false ? 'r' : 'g')} ${esc(d.name)}</h3><span class="hint">${!d.seen ? 'wartet auf die erste Verbindung' : rgOn(d) ? (d.ok === false ? 'verbunden, Empfang gestört' : 'verbunden') : 'keine Verbindung seit ' + rgTime(d.seen) + '. Der Regalstatus kann veraltet sein.'}</span></div>
+      <label class="inl">Als benutzt melden nach <select data-rk="${esc(d.id)}" ${ed ? '' : 'disabled'}>${[...new Set([5, 10, 20, 30, 60, Number(d.karenz) || 10])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === (Number(d.karenz) || 10) ? 'selected' : ''}>${n} min</option>`).join('')}</select></label>
+      ${adm ? `<button class="s" data-rx="${esc(d.id)}">Entfernen</button>` : ''}</div>`).join('')}
+    <div class="row" style="margin:0 0 16px">${adm ? `<button class="${D.length ? '' : 'p'}" id="rgNew">Terminal anlegen</button>` : ''}<button id="rgQr" ${boxes.length ? '' : 'disabled'}>QR-Etiketten für alle Boxen drucken</button></div>
+    <div class="rgg"><section class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Draußen (${out.length})</h3></div>${out.sort((a, b) => rgTag(a).since < rgTag(b).since ? 1 : -1).map(b => `<div class="li click" data-ro="${esc(b.id)}"><div class="t" style="white-space:normal"><b>${boxTag(b)}</b><small>seit ${rgTime(rgTag(b).since)}${b.post ? ' · nach Einsatz prüfen' : ''}</small></div></div>`).join('') || `<p class="hint pad" style="margin:0">${rgTags().length ? 'Alle Boxen mit Tag stehen im Regal.' : 'Noch keiner Box ist ein Tag zugeordnet.'}</p>`}</section>
+      <section class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Funk-Tags</h3><p class="hint" style="margin:4px 0 0">${boxes.length - no.length} von ${boxes.length} Boxen haben einen Tag.${weak.length ? ` <b style="color:var(--red)">Batterie wechseln: ${weak.map(b => esc(b.nr)).join(', ')}</b>` : ''}</p></div>
+        ${neu.map(n => `<div class="li"><div class="t" style="white-space:normal"><b>Neuer Tag ${esc(n.tag)}</b><small>${n.mv ? 'wird gerade bewegt · ' : ''}Signal ${Math.round(n.db)} dBm</small></div>${ed ? `<select data-rn="${esc(n.tag)}" aria-label="Box für Tag ${esc(n.tag)}">${opt}</select>` : ''}</div>`).join('')}
+        ${rgTags().map(t => ({ t, b: boxes.find(b => b.id === t.box) })).sort((a, b) => (a.b?.nr || '').localeCompare(b.b?.nr || '', 'de', { numeric: true })).map(({ t, b }) => `<div class="li"><div class="t"><b>${b ? esc(b.nr) + ' · ' + esc(b.title) : 'Box gelöscht'}</b><small>Tag ${esc(t.tag)}${t.bat ? ` · ${String(t.bat).replace('.', ',')} V` : ''}${t.in == null ? ' · wartet auf Einlernen' : ''}</small></div>${ed ? `${b ? `<button class="s" data-rc="${esc(t.id)}">Neu einlernen</button>` : ''}<button class="s" data-rd="${esc(t.id)}">Lösen</button>` : ''}</div>`).join('') || (neu.length ? '' : '<p class="hint pad" style="margin:0">Batterie in den Tag einlegen und kurz schütteln. Er erscheint dann hier und am Terminal.</p>')}</section></div>`;
+  el.querySelectorAll('[data-ro]').forEach(x => x.onclick = () => vpOpen(x.dataset.ro));
+  el.querySelectorAll('[data-rk]').forEach(x => x.onchange = () => { const d = S.regal.find(r => r.id === x.dataset.rk); d.karenz = Number(x.value); put('regal', d, 0); toast(`Boxen gelten nach ${d.karenz} Minuten draußen als benutzt.`); });
+  el.querySelectorAll('[data-rn]').forEach(x => x.onchange = () => { if (!x.value) return; const b = S.boxes.find(y => y.id === x.value); rgAssign(x.dataset.rn, b.id); toast(`Tag gehört jetzt zu Box ${b.nr}. Box 1 Minute am Platz stehen lassen.`); render(); });
+  el.querySelectorAll('[data-rc]').forEach(x => x.onclick = () => { const t = S.regal.find(r => r.id === x.dataset.rc); Object.assign(t, { cal: new Date().toISOString(), in: null }); put('regal', t, 0); toast('Box 1 Minute am Platz stehen lassen, dann ist sie eingelernt.'); render(); });
+  el.querySelectorAll('[data-rd]').forEach(x => x.onclick = async () => { if (await ask('Tag von der Box lösen? Er kann danach neu zugeordnet werden.')) { await del('regal', x.dataset.rd); render(); } });
+  el.querySelectorAll('[data-rx]').forEach(x => x.onclick = async () => { if (!await ask('Terminal entfernen? Sein Schlüssel wird sofort ungültig. Die Zuordnung der Tags bleibt.')) return;
+    const { error } = await APPAUTH.sb.rpc('regal_weg', { p_id: x.dataset.rx.slice(2) }); if (error) { toast('Entfernen fehlgeschlagen: ' + error.message); return; } S.regal = S.regal.filter(r => r.id !== x.dataset.rx); local(); render(); });
+  $('rgQr').onclick = () => rgQrPdf(boxes);
+  $('rgNew') && ($('rgNew').onclick = rgNewDlg);
+}
+function rgNewDlg() {
+  const d = $('dlg'); d.onclose = null;
+  $('dlgIn').innerHTML = `<div class="hd"><h3>Regal-Terminal anlegen</h3><button class="s" id="rnX">Schließen</button></div>
+    <div class="bd"><label for="rnN">Name</label><input type="text" id="rnN" value="Lagerregal" maxlength="60"><p class="hint">Danach wird die Datei <b>drk-regal.json</b> heruntergeladen. Sie enthält den Schlüssel des Terminals und gehört auf dessen Speicherkarte (siehe Bauanleitung). Nicht weitergeben. Geht sie verloren, einfach ein neues Terminal anlegen.</p></div>
+    <div class="ft"><span class="sp"></span><button id="rnNo">Abbrechen</button><button class="p" id="rnOk">Anlegen und Datei laden</button></div>`;
+  $('rnX').onclick = $('rnNo').onclick = () => d.close();
+  $('rnOk').onclick = async () => {
+    $('rnOk').disabled = true;
+    const { data, error } = await APPAUTH.sb.rpc('regal_neu', { p_name: $('rnN').value });
+    if (error) { $('rnOk').disabled = false; toast(/PGRST202|find the function/i.test((error.code || '') + error.message) ? 'Bitte zuerst schema_regal.sql in Supabase ausführen.' : 'Anlegen fehlgeschlagen: ' + error.message); return; }
+    const C = window.APP_CONFIG, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ url: C.supabaseUrl, key: C.supabaseKey, token: data.token }, null, 2)], { type: 'application/json' })); a.download = 'drk-regal.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    d.close(); toast('Terminal angelegt. Die Datei drk-regal.json liegt in deinen Downloads.');
+  };
+  d.showModal();
+}
+/* Etiketten 70 × 37 mm, 24 Stück auf A4 (z. B. Avery Zweckform 3474), mit QR-Code für Terminal und Handy */
+function rgQrPdf(list) {
+  if (!jsPDFok()) return; if (!window.qrcode) { toast('QR-Bibliothek lädt noch, bitte gleich nochmal.'); return; }
+  const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+  list.forEach((b, n) => {
+    const k = n % 24; if (n && !k) pdf.addPage(); const x = (k % 3) * 70, y = .5 + Math.floor(k / 3) * 37, m = qrMods(rgLink(b)), s = 27 / m.n;
+    pdf.setFillColor(20, 20, 20); for (let r = 0; r < m.n; r++) for (let c = 0; c < m.n; c++) if (m.dark(r, c)) pdf.rect(x + 5 + c * s, y + 5 + r * s, s + .02, s + .02, 'F');
+    pdf.setFillColor(...boxCol(b)); pdf.rect(x + 35, y + 5, 30, 2.5, 'F');
+    pdf.setTextColor(29, 29, 31); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(20); pdf.text(b.nr || '–', x + 35, y + 16);
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9); pdf.text(pdf.splitTextToSize(b.title || '', 30).slice(0, 3), x + 35, y + 21);
+  });
+  emit('QR-Etiketten_Boxen.pdf', pdf.output('blob'));
+}
+
 /* ================= Lagebild (Fernseher) ================= */
 let lbClock = null, lbManual = 0;
 function vLagebild() {
@@ -2303,7 +2373,8 @@ const VP_TPL = [
 const vpBoxes = () => S.boxes.filter(b => b.vp);
 const vpLines = () => vpBoxes().flatMap(b => b.lines.filter(l => l.i.trim()).map(l => ({ b, l })));
 const lineSt = l => l.m ? status(l.m, settings.vpDays) : '';
-const needOf = l => { const s = lineSt(l), soll = Number(l.q) || 0, ist = l.n === '' ? soll : Number(l.n) || 0; return s === 'over' || s === 'soon' ? { qty: soll || '', why: s === 'over' ? 'MHD abgelaufen' : 'MHD läuft bald ab' } : ist < soll ? { qty: soll - ist, why: 'auffüllen' } : null; };
+const qNum = q => Number(String(q ?? '').match(/(?:^|\s)(\d+)/)?.[1] || 0);
+const needOf = l => { const s = lineSt(l), soll = qNum(l.q), ist = l.n === '' ? soll : Number(l.n) || 0; return s === 'over' || s === 'soon' ? { qty: soll || '', why: s === 'over' ? 'MHD abgelaufen' : 'MHD läuft bald ab' } : ist < soll ? { qty: soll - ist, why: 'auffüllen' } : null; };
 const addMonths = (d, m) => { const x = pd(d); x.setMonth(x.getMonth() + Number(m)); return x.toISOString().slice(0, 10); };
 const chkNext = b => b.chk ? addMonths(b.chk, b.every || 3) : '';
 const chkDue = b => !b.chk || status(chkNext(b), 7) !== 'ok';
@@ -2313,7 +2384,7 @@ const boxTag = b => `<span class="bdot" style="background:${rgb(boxCol(b))}"></s
 const lkey = s => s.trim().toLowerCase();
 function vpStock() {
   const g = {};
-  vpLines().forEach(({ b, l }) => { const k = lkey(l.i), e = g[k] = g[k] || { name: l.i.trim(), soll: 0, ist: 0, m: '', boxes: [] }; const q = Number(l.q) || 0; e.soll += q; e.ist += l.n === '' ? q : Number(l.n) || 0; if (l.m && (!e.m || l.m < e.m)) e.m = l.m; if (!e.boxes.includes(b)) e.boxes.push(b); });
+  vpLines().forEach(({ b, l }) => { const k = lkey(l.i), e = g[k] = g[k] || { name: l.i.trim(), soll: 0, ist: 0, m: '', boxes: [] }; const q = qNum(l.q); e.soll += q; e.ist += l.n === '' ? q : Number(l.n) || 0; if (l.m && (!e.m || l.m < e.m)) e.m = l.m; if (!e.boxes.includes(b)) e.boxes.push(b); });
   return Object.values(g).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 }
 function vpCheckDlg(b) {
@@ -2331,7 +2402,7 @@ function vpCheckDlg(b) {
     d.querySelectorAll('[data-k0]').forEach(x => x.onclick = () => { const i = +x.dataset.k0; L[i].n = '0'; d.querySelector(`[data-kn="${i}"]`).value = '0'; });
     $('kcOk').onclick = () => {
       const by = $('kcBy').value.trim();
-      b.lines = L.map(l => ({ ...l, n: l.n !== '' && Number(l.n) >= Number(l.q) ? '' : l.n })); b.chk = today(); b.chkBy = by; if (b.post) { vpEv(b, 'Nach Einsatz kontrolliert' + (b.lines.some(l => l.i.trim() && needOf(l)) ? ', Fehlendes auf Einkaufsliste' : ': vollständig') + ' · ' + b.post.why, by); b.post = null; } else vpEv(b, 'Kontrolle', by);
+      b.lines = L.map(l => ({ ...l, n: l.n !== '' && Number(l.n) >= qNum(l.q) ? '' : l.n })); b.chk = today(); b.chkBy = by; if (b.post) { vpEv(b, 'Nach Einsatz kontrolliert' + (b.lines.some(l => l.i.trim() && needOf(l)) ? ', Fehlendes auf Einkaufsliste' : ': vollständig') + ' · ' + b.post.why, by); b.post = null; } else vpEv(b, 'Kontrolle', by);
       put('boxes', b, 0); d.close(); const n = b.lines.filter(l => l.i.trim() && needOf(l)).length;
       toast(n ? `Kontrolle gespeichert. ${n} ${n === 1 ? 'Position steht' : 'Positionen stehen'} auf der Einkaufsliste.` : 'Kontrolle gespeichert. Alles vollständig.'); render();
     };
@@ -2365,7 +2436,7 @@ function vpUseInto(el) {
   $('uSave') && ($('uSave').onclick = () => {
     const d0 = $('uD').value || today(), why = $('uWhy').value.trim(), by = $('uBy').value.trim(), ts = new Date().toISOString(); let n = 0; const touched = new Set();
     el.querySelectorAll('[data-u]').forEach(x => { const q = Number(x.value) || 0; if (q <= 0) return; const [id, i] = x.dataset.u.split('|'), b = S.boxes.find(y => y.id === id), l = b?.lines[+i]; if (!l) return;
-      const have = l.n === '' ? Number(l.q) || 0 : Number(l.n) || 0; l.n = String(Math.max(0, have - q)); b.use = [...(b.use || []), { d: d0, why, by, i: l.i, q: String(q), ts }].slice(-200); touched.add(b); n++; });
+      const have = l.n === '' ? qNum(l.q) : Number(l.n) || 0; l.n = String(Math.max(0, have - q)); b.use = [...(b.use || []), { d: d0, why, by, i: l.i, q: String(q), ts }].slice(-200); touched.add(b); n++; });
     if (!n) { toast('Bitte bei mindestens einer Position eine Menge eintragen.'); return; }
     touched.forEach(b => put('boxes', b, 0)); f.uq = ''; toast(`${n} ${n === 1 ? 'Position' : 'Positionen'} gebucht und auf die Einkaufsliste gesetzt.`); vpTab = 'einkauf'; render();
   });
@@ -2399,7 +2470,7 @@ function renderVpEd(b) {
       <button class="p" id="eChk">Box kontrollieren</button></div>
     <div class="row" style="margin-top:6px"><div class="lb" style="flex:1">Inhalt</div><span class="hint">Soll steht auf dem Zettel. Ist und MHD bleiben intern.</span></div>
     <div class="lines vpl"><span></span><span class="lb">Inhalt</span><span class="lb">Soll</span><span class="lb">Ist</span><span class="lb">MHD</span>
-      ${b.lines.map((l, i) => `<span class="n">${i + 1}</span><input type="text" data-i="${i}" value="${esc(l.i)}" aria-label="Inhalt ${i + 1}"><input type="text" inputmode="numeric" data-q="${i}" value="${esc(l.q)}" aria-label="Soll ${i + 1}"><input type="text" inputmode="numeric" data-n="${i}" value="${esc(l.n)}" placeholder="${esc(l.q)}" aria-label="Ist ${i + 1}" class="${l.n !== '' && Number(l.n) < Number(l.q) ? 'mh-soon' : ''}"><input type="date" data-m="${i}" value="${esc(l.m)}" aria-label="MHD ${i + 1}" class="${l.m ? 'mh-' + lineSt(l) : ''}">`).join('')}
+      ${b.lines.map((l, i) => `<span class="n">${i + 1}</span><input type="text" data-i="${i}" value="${esc(l.i)}" aria-label="Inhalt ${i + 1}"><input type="text" inputmode="numeric" data-q="${i}" value="${esc(l.q)}" aria-label="Soll ${i + 1}"><input type="text" inputmode="numeric" data-n="${i}" value="${esc(l.n)}" placeholder="${esc(l.q)}" aria-label="Ist ${i + 1}" class="${l.n !== '' && Number(l.n) < qNum(l.q) ? 'mh-soon' : ''}"><input type="date" data-m="${i}" value="${esc(l.m)}" aria-label="MHD ${i + 1}" class="${l.m ? 'mh-' + lineSt(l) : ''}">`).join('')}
     </div>
     <div class="row" style="margin-top:14px">
       <button class="p" id="ePdf">Zettel dieser Box</button><button id="eFull">Alles aufgefüllt</button><button id="eDup">Duplizieren</button><span class="sp"></span><button class="d" id="eDel">Löschen</button>
@@ -2413,7 +2484,7 @@ function renderVpEd(b) {
   el.querySelectorAll('[data-col]').forEach(x => x.onclick = () => { b.col = x.dataset.col; put('boxes', b, 0); renderVpEd(b); renderBoxList(); });
   el.querySelectorAll('[data-i]').forEach(x => x.oninput = e => { b.lines[+x.dataset.i].i = e.target.value; ch(); });
   el.querySelectorAll('[data-q]').forEach(x => x.oninput = e => { b.lines[+x.dataset.q].q = e.target.value; const n = el.querySelector(`[data-n="${x.dataset.q}"]`); n.placeholder = e.target.value; ch(); });
-  el.querySelectorAll('[data-n]').forEach(x => x.oninput = e => { const l = b.lines[+x.dataset.n]; l.n = e.target.value.replace(/[^\d]/g, ''); x.className = l.n !== '' && Number(l.n) < Number(l.q) ? 'mh-soon' : ''; put('boxes', b); renderBoxList(); });
+  el.querySelectorAll('[data-n]').forEach(x => x.oninput = e => { const l = b.lines[+x.dataset.n]; l.n = e.target.value.replace(/[^\d]/g, ''); x.className = l.n !== '' && Number(l.n) < qNum(l.q) ? 'mh-soon' : ''; put('boxes', b); renderBoxList(); });
   el.querySelectorAll('[data-m]').forEach(x => x.onchange = e => { const l = b.lines[+x.dataset.m]; l.m = e.target.value; x.className = l.m ? 'mh-' + lineSt(l) : ''; put('boxes', b); renderBoxList(); vpNav(); });
   $('eEvery').onchange = e => { b.every = Number(e.target.value); put('boxes', b, 0); renderVpEd(b); };
   $('eChk').onclick = () => vpCheckDlg(b);
@@ -2552,6 +2623,7 @@ function route() {
   const h = location.hash.slice(1);
   if (h.startsWith('melden') || h.startsWith('verbrauch')) view = 'melden';
   else if (noAccess) { location.hash = 'melden'; return; }
+  else if (h.startsWith('k-')) { const id = h.slice(2); view = 'verpflegung'; curBox = id; vpTab = 'box'; vpWant = S.boxes.some(b => b.id === id) ? '' : id; }
   else if (h.startsWith('fz-')) { const id = h.slice(3); if (S.vehicles.some(v => v.id === id) || !S.vehicles.length) { if (vehId !== id) vehTab = 'uebersicht'; vehId = id; view = 'fahrzeug'; } else view = 'fahrzeuge'; }
   else view = VIEWS.includes(h) ? h : 'uebersicht';
   render(); window.scrollTo(0, 0);
@@ -4253,7 +4325,7 @@ function startSync() {
       if (col === 'vehicles') syncSpots();
       if (col === 'vehicles' && view !== 'fahrzeug' && location.hash.startsWith('#fz-')) route(); else refresh();
     }, err => { clearTimeout(tm);
-      if (/permission|denied|forbidden|unauth/i.test(String(err?.code || err?.message || err))) { if (!noAccess) { noAccess = true; S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [] }; $('store').textContent = ''; if (view !== 'melden') location.hash = 'melden'; else render(); } return; }
+      if (/permission|denied|forbidden|unauth/i.test(String(err?.code || err?.message || err))) { if (!noAccess) { noAccess = true; S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [], regal: [] }; $('store').textContent = ''; if (view !== 'melden') location.hash = 'melden'; else render(); } return; }
       $('store').textContent = 'Speicher nicht erreichbar, Änderungen bleiben im Browser'; });
   }
   db.doc('settings/main').onSnapshot(s => {
