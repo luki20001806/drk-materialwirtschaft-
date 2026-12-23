@@ -264,7 +264,7 @@ nav a .live{background:#fff;color:var(--red);border-radius:10px;font-size:11px;p
 .kt .ka{font-size:14px;margin-top:2px}.kt .ka i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}.kt .kc{font-size:14px;color:var(--mute);margin-top:2px}.kt .q{font-size:11px;font-weight:bold;background:var(--badb);color:var(--bad);border-radius:5px;padding:1px 5px}
 .klog{border-top:1px solid var(--line);margin-top:6px}
 body.lbmode header{display:none}body.lbmode main{max-width:none;padding:0}
-.lb{color:var(--ink);height:100vh;display:flex;flex-direction:column;background:light-dark(#f3f1ee,#121314);overflow:hidden}
+main>.lb{color:var(--ink);height:100vh;display:flex;flex-direction:column;background:light-dark(#f3f1ee,#121314);overflow:hidden}
 .lbh{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 20px;background:var(--red);color:#fff}.lbh h2{margin:0;color:#fff;font-size:clamp(22px,2.4vw,40px);line-height:1.1}.lbs{font-size:clamp(14px,1.2vw,20px);opacity:.9}.lbh .opk{font-size:13px}
 .lbx{width:44px;height:44px;flex:none;background:linear-gradient(#fff,#fff) center/34% 100% no-repeat,linear-gradient(#fff,#fff) center/100% 34% no-repeat}
 .lbh .sp{flex:1}.lbh .opsum{margin:0}.lbh .opsum .sm{background:#ffffff1f;border-color:#ffffff55;color:#fff;font-size:clamp(13px,1vw,17px)}.lbh .opsum .sm b{color:#fff}
@@ -276,7 +276,7 @@ body.lbmode header{display:none}body.lbmode main{max-width:none;padding:0}
 .klog.big .oplog{font-size:clamp(14px,1vw,18px)}
 .lbh .opsum .sm.q{display:none}@media(min-width:1500px){.lbh .opsum .sm.q{display:inline-flex}}@media(max-width:1400px){.lbclk{font-size:32px}.lbh{gap:10px}.lbx{width:34px;height:34px}}
 .lbempty{flex:1;display:grid;place-items:center;font-size:28px;color:var(--mute)}
-@media(max-width:1000px){.oplage{grid-template-columns:minmax(0,1fr)}.lb{height:auto;min-height:100vh;overflow:visible}.lbb{grid-template-columns:minmax(0,1fr)}.lbmap{height:70vh}}
+@media(max-width:1000px){.oplage{grid-template-columns:minmax(0,1fr)}main>.lb{height:auto;min-height:100vh;overflow:visible}.lbb{grid-template-columns:minmax(0,1fr)}.lbmap{height:70vh}}
 .opmap{padding-bottom:12px}.opmap .fh{flex-wrap:wrap}.opmap .fh h3{flex:none;white-space:nowrap}.opmap .fh .hint{order:3;flex:1 1 100%}.opmap .fh label{margin-left:auto}.mapbox{position:relative;margin:4px 12px}.mapw{position:relative;border-radius:10px;overflow:hidden;background:#f3f0ea;min-height:260px;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}
 .mapz{position:relative;width:100%}.mapw img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 .mzc{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}.mzc button{width:40px;height:40px;min-height:0;padding:0;font-size:20px;font-weight:bold;background:#fff;color:#222;border-color:#bbb;box-shadow:0 1px 4px #0003}
@@ -416,6 +416,48 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
 .egbleg{display:flex;gap:14px;flex-wrap:wrap}.egbleg span{display:flex;gap:6px;align-items:center}.egbleg i,.egbdot{width:16px;height:16px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:4px}
 .egbt{width:100%;border-collapse:collapse}.egbt td{padding:6px 4px;border-bottom:1px solid var(--line)}.egbt td:last-child{text-align:right;white-space:nowrap;color:var(--mute)}
 @media(max-width:700px){.egbst{grid-template-columns:minmax(0,1fr)}.egbgrid{grid-template-columns:minmax(0,1fr)}}
+
+.vstat{display:flex;align-items:stretch;gap:0;margin-bottom:16px;overflow:hidden;border-left:5px solid #d68a00}.vstat.ok{border-left-color:var(--ok)}
+.vsum{flex:1 1 220px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center}.vsum b{font-size:17px}.vstat.ok .vsum b{color:var(--ok)}.vsum span{color:var(--mute);font-size:14px}
+.vseg{flex:0 1 128px;border:0;justify-content:center;align-items:flex-start;color:inherit;border-left:1px solid var(--line);border-radius:0;background:none;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:0;min-height:0}
+.vseg b{font-size:24px;line-height:1.1}.vseg span{font-size:13px;color:var(--mute);font-weight:normal}.vseg.zero b{color:var(--mute);opacity:.55}
+.vseg.post b,.vseg.over b{color:var(--red)}.vseg.need b,.vseg.soon b{color:#c26a00}.vseg.due b{color:var(--ink)}
+.vtn{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--line);color:var(--ink);font-size:12px;line-height:20px;text-align:center}.vtn.r{background:var(--red);color:#fff}
+.vtool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.vtool input{flex:1 1 240px;max-width:360px}.vtip{margin-left:auto}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
+.vort{overflow:hidden}.voh{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);-webkit-user-select:none;user-select:none}.voh>div{flex:1;min-width:0}.voh h3{margin:0;font-size:17px}
+.vboxes{padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.vbx{position:relative;border:1px solid var(--line);border-left:7px solid var(--c);border-radius:8px;padding:8px 28px 8px 10px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:box-shadow .12s}
+.vbx:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}.vbx:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.vbx.st-post{background:var(--soft);border-color:var(--red);border-left-color:var(--c)}.vbx.sel{outline:3px solid var(--red);outline-offset:-1px}
+.vbt b{display:block;font-size:15px}.vbt span{font-size:13px;line-height:1.25;display:block}
+.vbs{display:flex;gap:4px;flex-wrap:wrap}
+.vps{display:inline-block;font-size:12px;font-weight:bold;padding:1px 8px;border-radius:10px;white-space:nowrap;background:var(--line);color:var(--ink)}
+.vps.ok{background:var(--okb,#e3f3e8);color:var(--ok)}.vps.post,.vps.over{background:var(--red);color:#fff}.vps.need,.vps.soon{background:#fff1d6;color:#8a4b00}.vps.due{background:var(--line);color:var(--ink)}
+.vdots{border:0!important;background:none!important;font-size:20px;line-height:1;padding:2px 8px!important;color:var(--mute);min-height:0}
+.vbx .vdots{position:absolute;top:2px;right:0}.vdots:hover{color:var(--ink)}
+.vck{position:absolute;top:6px;right:6px;width:20px;height:20px;border:2px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff}.vbx.sel .vck{background:var(--red);border-color:var(--red)}
+.vselbar{position:sticky;top:8px;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;border:2px solid var(--red)}
+#vpcm{position:fixed;z-index:200;min-width:230px;max-width:300px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:6px;display:flex;flex-direction:column}
+#vpcm .cmh{padding:6px 10px 8px;font-weight:bold;font-size:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#vpcm button{border:0;background:none;text-align:left;align-items:flex-start;justify-content:flex-start;color:inherit;padding:9px 10px;border-radius:6px;font-weight:normal;display:flex;flex-direction:column;min-height:0}#vpcm button:hover,#vpcm button:focus{background:var(--bg)}
+#vpcm button.acc{color:var(--red)}#vpcm button small{color:var(--mute);font-size:12px}#vpcm hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+#vpcm.sheet{left:0;right:0;bottom:0;top:auto;max-width:none;border-radius:14px 14px 0 0;padding:8px 8px calc(12px + env(safe-area-inset-bottom))}#vpcm.sheet button{padding:13px 12px;font-size:16px}
+.vdh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;border-left:8px solid var(--c);margin-bottom:14px}
+.vdt{display:flex;gap:14px;align-items:center;flex:1 1 280px}.vdt h3{margin:0}.vdn{font-size:26px;font-weight:bold;min-width:54px}.vda{flex:1 1 100%;margin:0}
+.vpost{background:var(--soft);border:1px solid var(--red);border-radius:8px;padding:10px 14px;margin-bottom:14px}.vpost span{color:var(--mute);font-size:14px}
+.vdgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.vnach{margin-bottom:14px;overflow:hidden}.vnh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}.vnh>div{flex:1 1 220px}.vnh h3{margin:0}
+.vnr{display:flex;gap:8px;align-items:center;padding:8px 12px 8px 10px;border-bottom:1px solid var(--line);border-left:6px solid var(--c)}.vnr:last-child{border-bottom:0}
+.vnt{flex:1;display:flex;gap:12px;align-items:center;cursor:pointer;min-width:0}.vnt b{min-width:44px}.vnt span{display:flex;flex-direction:column}.vnt small{color:var(--mute);font-size:12px}
+.vempty{text-align:left}
+.popk{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow:auto}.pogh{display:flex;gap:8px;align-items:center;margin-bottom:4px;font-weight:normal}
+.pob{display:flex;flex-wrap:wrap;gap:6px}.pob button{border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);font-weight:normal;font-size:13px;padding:5px 9px;min-height:0}.pob button.on{background:var(--soft);border-color:var(--red);border-left-color:var(--c);font-weight:bold}
+.ugl{margin-top:8px}.vlb{font-size:13px;font-weight:bold;color:var(--mute);margin:8px 0 6px}.vnr .vdots{align-self:center;display:flex;align-items:center}
+@media(max-width:900px){.vdgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.vstat{flex-wrap:wrap}.vsum{flex:1 1 100%;padding:10px 12px}.vseg{flex:1 1 20%;border-top:1px solid var(--line);padding:8px 6px}.vseg b{font-size:20px}.vseg span{font-size:11px;line-height:1.15}
+  .vgrid{grid-template-columns:minmax(0,1fr)}.vboxes{grid-template-columns:repeat(2,minmax(0,1fr))}.vtip{margin-left:0;flex:1 1 100%}.vnr{flex-wrap:wrap}.vnt{flex:1 1 100%}.vnr button{flex:1}.vnr .vdots{flex:0}
+  .head #vpMore{flex:0 0 auto;padding:8px 14px}.head #vpEin,.head #vpNew{flex:1 1 auto}.vselbar{top:4px}}
 </style>
 </head>
 <body>
@@ -545,7 +587,7 @@ function ask(text) {
 
 const normTests = a => (Array.isArray(a) ? a : []).map(t => ({ k: str(t.k), every: Number(t.every) || 0, last: str(t.last), due: str(t.due), tpl: str(t.tpl) }));
 const normLog = a => (Array.isArray(a) ? a : []).map(l => ({ d: str(l.d), k: str(l.k), by: str(l.by), ok: l.ok !== false, note: str(l.note), hours: str(l.hours) }));
-const normBox = b => ({ id: b.id || uid(), nr: str(b.nr), frn: str(b.frn), title: str(b.title), place: str(b.place), sel: b.sel !== false, auto: !!b.auto, area: str(b.area), vp: !!b.vp, col: str(b.col), chk: str(b.chk), chkBy: str(b.chkBy), every: Number(b.every) || 3, use: Array.isArray(b.use) ? b.use : [],
+const normBox = b => ({ id: b.id || uid(), nr: str(b.nr), frn: str(b.frn), title: str(b.title), place: str(b.place), sel: b.sel !== false, auto: !!b.auto, area: str(b.area), vp: !!b.vp, col: str(b.col), chk: str(b.chk), chkBy: str(b.chkBy), every: Number(b.every) || 3, use: Array.isArray(b.use) ? b.use : [], post: b.post && typeof b.post === 'object' ? { why: str(b.post.why), d: str(b.post.d), by: str(b.post.by) } : null, ev: Array.isArray(b.ev) ? b.ev : [],
   lines: (Array.isArray(b.lines) ? b.lines : []).map(l => ({ i: str(l?.i), q: str(l?.q), n: str(l?.n), m: str(l?.m) })).concat(blank()).slice(0, LINES) });
 const normItem = o => ({ id: o.id || uid(), cat: str(o.cat) || 'Gerät sonstiges', name: str(o.name), model: str(o.model), serial: str(o.serial), boxId: str(o.boxId), vehId: str(o.vehId), area: str(o.area),
   place: str(o.place), qty: str(o.qty === undefined || o.qty === '' ? '1' : o.qty), minQty: str(o.minQty), expiry: str(o.expiry), hours: str(o.hours), note: str(o.note), defect: !!o.defect,
@@ -843,7 +885,7 @@ function lockMain() {
   const main = $('main'), ro = VIEW_EDIT[view] && !can(VIEW_EDIT[view]);
   if (ro) main.querySelectorAll('button,input,select,textarea,label.btn').forEach(e => {
     if (ACT.some(([sel, k]) => e.matches(sel) && can(k))) return;
-    if (e.id === 'simEnd' || e.closest('.optabs,.subnav,.mzc,.msrch,.pinbar,#rolesCard,.robar') || e.matches('[data-vt],[data-vt2],[data-vpt],[data-otab],[data-go],.tile,[role=tab],input[type=search]') || /pdf|vorschau|csv|drucken|checkliste|filter|alle|suche/i.test((e.id || '') + ' ' + (e.textContent || '') + ' ' + (e.placeholder || '') + ' ' + Object.keys(e.dataset).join(' '))) return;
+    if (e.id === 'simEnd' || e.closest('.optabs,.subnav,.mzc,.msrch,.pinbar,#rolesCard,.robar') || e.matches('.vdots,#vpMore,[data-bf],[data-vgo],#vdBack,#vpBk2,[data-vt],[data-vt2],[data-vpt],[data-otab],[data-go],.tile,[role=tab],input[type=search]') || /pdf|vorschau|csv|drucken|checkliste|filter|alle|suche/i.test((e.id || '') + ' ' + (e.textContent || '') + ' ' + (e.placeholder || '') + ' ' + Object.keys(e.dataset).join(' '))) return;
     if (e.tagName === 'LABEL') e.style.display = 'none'; else e.disabled = true; });
   ACT.forEach(([sel, k]) => { if (!can(k)) main.querySelectorAll(sel).forEach(e => { e.disabled = true; }); });
   if (view === 'einstellungen' && !can('set') && can('users')) main.querySelectorAll('.dash>.card:not(#rolesCard) input,.dash>.card:not(#rolesCard) select,.dash>.card:not(#rolesCard) button,.dash>.card:not(#rolesCard) textarea').forEach(e => e.disabled = true);
@@ -1163,7 +1205,7 @@ function egbInto(el) {
     <div class="card pad" style="margin-top:16px"><h3 style="margin-top:0">Bezugsquellen im Einsatz</h3>
       <ul class="egbul"><li><b>Metzgerei Mock</b>, Bad Urach · 24 h</li><li><b>Bäckerei Beckabeck</b>, Römerstein · 24 h; Backstuben Bäckerhaus Veit (Bempflingen), Bäckerei Keim (Mittelstadt)</li>
         <li><b>Großmarkt</b> Metro / Selgros · 24 h</li><li><b>Supermarkt</b> Rewe, Lidl bis 22 Uhr (Rewe Fr. 23 Uhr), Aldi bis 20 Uhr</li><li><b>Getränkehandel</b> · offen</li></ul></div>`;
-  el.querySelectorAll('[data-egb]').forEach(b => b.onclick = () => { const x = egbFind(b.dataset.egb); if (x) { curBox = x.id; vpTab = 'boxen'; vVp(); } else egbShow(EGB_BOX.find(y => y.k === b.dataset.egb)); });
+  el.querySelectorAll('[data-egb]').forEach(b => b.onclick = () => { const x = egbFind(b.dataset.egb); if (x) vpOpen(x.id); else egbShow(EGB_BOX.find(y => y.k === b.dataset.egb)); });
   $('egbAll') && ($('egbAll').onclick = async () => { const miss = EGB_BOX.filter(b => !egbFind(b.k));
     if (!await ask(`${miss.length} Boxen aus dem Konzept anlegen? Sie bekommen Nummer, Name, Farbe, Standort (Rollwagen) und die Soll-Inhalte. Vorhandene Boxen mit gleicher Nummer bleiben unverändert.`)) return;
     miss.forEach(b => upsert('boxes', egbMake(b), 0)); sortBoxes(); toast(`${miss.length} Boxen angelegt.`); vVp(); });
@@ -1181,6 +1223,253 @@ function egbShow(b) {
   $('egX').onclick = $('egNo').onclick = () => d.close();
   $('egOk') && ($('egOk').onclick = () => { upsert('boxes', egbMake(b), 0); sortBoxes(); d.close(); toast(`${b.k} angelegt.`); vVp(); });
   d.showModal();
+}
+
+/* ================= Verpflegung neu (Übersicht nach Standort, Kontextmenü, Nach-Einsatz-Kontrolle) ================= */
+const vpSel = new Set(); let vpSelMode = false, VP_EMBED = false;
+const vpOrtKey = b => b.frn.trim() || 'Ohne Standort';
+function vpOrte() {
+  const order = (typeof EGB_WAGEN !== 'undefined' ? EGB_WAGEN.map(w => w.ort) : []), g = {};
+  vpBoxes().forEach(b => (g[vpOrtKey(b)] = g[vpOrtKey(b)] || []).push(b));
+  const egbName = o => (typeof EGB_WAGEN !== 'undefined' ? EGB_WAGEN.find(w => w.ort === o)?.n : '') || '';
+  return Object.keys(g).sort((a, b) => { const ia = order.indexOf(a), ib = order.indexOf(b); if (a === 'Ohne Standort') return 1; if (b === 'Ohne Standort') return -1; if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); return a.localeCompare(b, 'de'); })
+    .map(o => ({ o, n: egbName(o), boxes: g[o].sort((a, b) => a.nr.localeCompare(b.nr, 'de', { numeric: true })) }));
+}
+function vpBoxSt(b) {
+  const L = b.lines.filter(l => l.i.trim()), r = [];
+  const over = L.filter(l => lineSt(l) === 'over').length, soon = L.filter(l => lineSt(l) === 'soon').length, need = L.filter(l => needOf(l)?.why === 'auffüllen').length;
+  if (b.post) r.push(['post', 'Nach Einsatz prüfen']);
+  if (over) r.push(['over', `MHD abgelaufen${over > 1 ? ' (' + over + ')' : ''}`]);
+  if (need) r.push(['need', `${need} auffüllen`]);
+  if (soon) r.push(['soon', `MHD bald${soon > 1 ? ' (' + soon + ')' : ''}`]);
+  if (chkDue(b) && !b.post) r.push(['due', b.chk ? 'Kontrolle fällig' : 'Kontrolle offen']);
+  return r;
+}
+const vpPill = ([k, t]) => `<span class="vps ${k}">${esc(t)}</span>`;
+const vpEv = (b, t, by) => { b.ev = [...(b.ev || []), { d: today(), ts: new Date().toISOString(), t, by: by || '' }].slice(-60); };
+function vpMisNames() {
+  const s = new Set(); const m = curMis(); if (m?.name) s.add(m.name);
+  [...S.missions].filter(x => !x.practice).sort((a, b) => (b.start || '').localeCompare(a.start || '')).slice(0, 8).forEach(x => x.name && s.add(x.name));
+  vpBoxes().flatMap(b => [b.post?.why, ...(b.ev || []).map(e => e.why)]).filter(Boolean).forEach(x => s.add(x));
+  return [...s];
+}
+/* ---------- Kontextmenü ---------- */
+function vpMenuClose() { $('vpcm')?.remove(); document.removeEventListener('pointerdown', vpMenuOut, true); }
+function vpMenuOut(e) { if (!e.target.closest('#vpcm')) vpMenuClose(); }
+function vpMenu(x, y, head, items) {
+  vpMenuClose();
+  const m = document.createElement('div'); m.id = 'vpcm'; m.setAttribute('role', 'menu');
+  m.innerHTML = (head ? `<div class="cmh">${head}</div>` : '') + items.map((it, i) => it === '-' ? '<hr>' : `<button role="menuitem" data-cm="${i}" class="${it[2] || ''}">${it[0]}</button>`).join('');
+  document.body.appendChild(m);
+  m.querySelectorAll('[data-cm]').forEach(bt => bt.onclick = () => { const it = items[+bt.dataset.cm]; vpMenuClose(); it[1](); });
+  const phone = matchMedia('(max-width:700px)').matches;
+  if (phone) m.classList.add('sheet');
+  else { const r = m.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px'; m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px'; }
+  setTimeout(() => document.addEventListener('pointerdown', vpMenuOut, true), 0);
+  m.querySelector('[data-cm]')?.focus();
+  m.onkeydown = e => { if (e.key === 'Escape') vpMenuClose(); };
+}
+addEventListener('scroll', () => { if ($('vpcm') && !$('vpcm').classList.contains('sheet')) vpMenuClose(); }, { passive: true });
+addEventListener('hashchange', vpMenuClose);
+function vpBoxMenu(b, x, y) {
+  const ed = can('vp'), it = [['Öffnen', () => vpOpen(b.id)]];
+  if (ed) {
+    it.push('-');
+    if (b.post) it.push(['<b>Nach-Einsatz-Kontrolle</b>', () => vpCheckDlg(b), 'acc'], ['Alles da, vollständig', () => vpAllOk([b])], ['Von der Kontrollliste nehmen', () => { b.post = null; put('boxes', b, 0); render(); }]);
+    else it.push(['<b>War im Einsatz</b><small>kommt auf die Kontrollliste</small>', () => vpPostDlg([b.id]), 'acc']);
+    it.push(['Box kontrollieren', () => vpCheckDlg(b)], ['Verbrauch eintragen', () => vpUseDlg(b)], ['Alles aufgefüllt', () => { b.lines.forEach(l => l.n = ''); put('boxes', b, 0); toast(`Box ${b.nr} wieder auf Soll.`); render(); }]);
+  }
+  it.push('-', ['Zettel drucken', () => labelPdf([b])]);
+  if (ed) it.push(['Mehrere auswählen', () => { vpSelMode = true; vpSel.clear(); vpSel.add(b.id); vVp(); }]);
+  vpMenu(x, y, `<span class="bdot" style="background:${rgb(boxCol(b))}"></span>Box ${esc(b.nr)}${b.title ? ' · ' + esc(b.title) : ''}`, it);
+}
+function vpOrtMenu(g, x, y) {
+  const ids = g.boxes.map(b => b.id), ed = can('vp'), it = [];
+  if (ed) it.push([`<b>Ganzer ${/rollwagen/i.test(g.o) ? 'Rollwagen' : 'Standort'} war im Einsatz</b><small>${ids.length} Boxen auf die Kontrollliste</small>`, () => vpPostDlg(ids), 'acc'], ['Boxen einzeln auswählen', () => { vpSelMode = true; vpSel.clear(); vVp(); }]);
+  it.push(['Zettel aller Boxen drucken', () => labelPdf(g.boxes)]);
+  vpMenu(x, y, esc(g.n || g.o), it);
+}
+/* Rechtsklick, langes Drücken am Handy, ⋮-Knopf */
+function vpPress(el, fn) {
+  el.addEventListener('contextmenu', e => { e.preventDefault(); el._lp = Date.now(); fn(e.clientX, e.clientY); });
+  let t = null, sx = 0, sy = 0;
+  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; sx = e.clientX; sy = e.clientY; t = setTimeout(() => { if (Date.now() - (el._lp || 0) > 800) { el._lp = Date.now(); fn(sx, sy); navigator.vibrate?.(15); } }, 520); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => el.addEventListener(k, () => clearTimeout(t)));
+  el.addEventListener('pointermove', e => { if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 12) clearTimeout(t); });
+}
+const vpJustPressed = el => Date.now() - (el._lp || 0) < 900;
+function vpOpen(id) { curBox = id; vpTab = 'box'; vpSelMode = false; vVp(); scrollTo(0, 0); }
+/* ---------- Dialog: War im Einsatz ---------- */
+function vpPostDlg(pre, goList) {
+  const d = $('dlg'); d.onclose = null; const sel = new Set(pre || []), G = vpOrte(), names = vpMisNames();
+  const draw = () => {
+    $('dlgIn').innerHTML = `<div class="hd"><h3>War im Einsatz</h3><button class="s" id="poX">Schließen</button></div>
+      <div class="bd"><p class="hint" style="margin-top:0">Die gewählten Boxen kommen auf die Kontrollliste „Nach Einsatz“. Bei der Kontrolle trägst du ein, was fehlt. Das landet dann automatisch auf der Einkaufsliste.</p>
+        <div class="g3"><div><label for="poW">Einsatz / Dienst</label><input type="text" id="poW" list="poL" value="${esc(names[0] || '')}" placeholder="z. B. Hochwasser Ermstal"><datalist id="poL">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
+          <div><label for="poD">Datum</label><input type="date" id="poD" value="${today()}"></div><div><label for="poB">Eingetragen von</label><input type="text" id="poB" list="people" value="${esc(settings.inspector)}"></div></div>
+        <div class="vlb">Welche Boxen waren draußen?</div>
+        <div class="popk">${G.map((g, gi) => { const all = g.boxes.every(b => sel.has(b.id)); return `<div class="pog"><label class="pogh"><input type="checkbox" class="chk" data-pg="${gi}" ${all ? 'checked' : ''}><b>${esc(g.n || g.o)}</b><span class="hint">${g.boxes.length} Boxen</span></label>
+          <div class="pob">${g.boxes.map(b => `<button type="button" class="${sel.has(b.id) ? 'on' : ''}" data-pb="${esc(b.id)}" style="--c:${rgb(boxCol(b))}"><b>${esc(b.nr)}</b> ${esc(b.title)}</button>`).join('')}</div></div>`; }).join('') || '<p class="hint">Noch keine Boxen angelegt.</p>'}</div></div>
+      <div class="ft"><span class="hint" id="poN"></span><span class="sp"></span><button id="poNo">Abbrechen</button><button class="p" id="poOk">Auf Kontrollliste setzen</button></div>`;
+    const cnt = () => { $('poN').textContent = `${sel.size} ${sel.size === 1 ? 'Box' : 'Boxen'} gewählt`; $('poOk').disabled = !sel.size; };
+    $('poX').onclick = $('poNo').onclick = () => d.close();
+    d.querySelectorAll('[data-pb]').forEach(x => x.onclick = () => { const id = x.dataset.pb; sel.has(id) ? sel.delete(id) : sel.add(id); x.classList.toggle('on'); const g = x.closest('.pog'); g.querySelector('[data-pg]').checked = [...g.querySelectorAll('[data-pb]')].every(y => sel.has(y.dataset.pb)); cnt(); });
+    d.querySelectorAll('[data-pg]').forEach(x => x.onchange = () => { G[+x.dataset.pg].boxes.forEach(b => x.checked ? sel.add(b.id) : sel.delete(b.id)); x.closest('.pog').querySelectorAll('[data-pb]').forEach(y => y.classList.toggle('on', x.checked)); cnt(); });
+    $('poOk').onclick = () => {
+      const why = $('poW').value.trim(), dd = $('poD').value || today(), by = $('poB').value.trim();
+      if (!why) { $('poW').focus(); toast('Bitte kurz den Einsatz oder Dienst eintragen.'); return; }
+      const L = vpBoxes().filter(b => sel.has(b.id));
+      L.forEach(b => { b.post = { why, d: dd, by }; vpEv(b, 'Im Einsatz: ' + why, by); b.ev.at(-1).why = why; put('boxes', b, 0); });
+      d.close(); vpSel.clear(); vpSelMode = false;
+      toast(`${L.length} ${L.length === 1 ? 'Box steht' : 'Boxen stehen'} auf der Kontrollliste „Nach Einsatz“.`);
+      if (goList) vpTab = 'nach'; render();
+    };
+    cnt();
+  };
+  draw(); d.showModal();
+}
+function vpAllOk(L) {
+  const by = settings.inspector || '';
+  L.forEach(b => { b.lines.forEach(l => { if (l.i.trim()) l.n = ''; }); const w = b.post?.why; b.chk = today(); b.chkBy = by; vpEv(b, 'Nach Einsatz kontrolliert: vollständig' + (w ? ' · ' + w : ''), by); b.post = null; put('boxes', b, 0); });
+  toast(L.length === 1 ? `Box ${L[0].nr} ist vollständig und wieder einsatzbereit.` : `${L.length} Boxen vollständig und wieder einsatzbereit.`); render();
+}
+/* ---------- Dialog: Verbrauch einer Box ---------- */
+function vpUseDlg(b) {
+  const d = $('dlg'); d.onclose = null; const q = {};
+  $('dlgIn').innerHTML = `<div class="hd"><h3>Verbrauch · Box ${esc(b.nr)}${b.title ? ' · ' + esc(b.title) : ''}</h3><button class="s" id="ugX">Schließen</button></div>
+    <div class="bd"><div class="g2"><div><label for="ugW">Einsatz / Dienst</label><input type="text" id="ugW" list="ugL" value="${esc(b.post?.why || vpMisNames()[0] || '')}"><datalist id="ugL">${vpMisNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist></div><div><label for="ugB">Eingetragen von</label><input type="text" id="ugB" list="people" value="${esc(settings.inspector)}"></div></div>
+      <div class="ugl">${b.lines.map((l, i) => l.i.trim() ? `<div class="urow"><span>${esc(l.i)} <span class="hint">(da: ${esc(l.n !== '' ? l.n : l.q)})</span></span><span class="qty"><button class="s" data-ug="${i}|-1" aria-label="einen weniger">−</button><input type="text" inputmode="numeric" data-ugi="${i}" placeholder="0" aria-label="verbraucht ${esc(l.i)}"><button class="s" data-ug="${i}|1" aria-label="einen mehr">+</button></span></div>` : '').join('')}</div></div>
+    <div class="ft"><span class="sp"></span><button id="ugNo">Abbrechen</button><button class="p" id="ugOk">Verbrauch buchen</button></div>`;
+  $('ugX').onclick = $('ugNo').onclick = () => d.close();
+  d.querySelectorAll('[data-ug]').forEach(x => x.onclick = () => { const [i, n] = x.dataset.ug.split('|'), inp = d.querySelector(`[data-ugi="${i}"]`); const v = Math.max(0, (Number(inp.value) || 0) + Number(n)); inp.value = v ? String(v) : ''; });
+  $('ugOk').onclick = () => {
+    const why = $('ugW').value.trim(), by = $('ugB').value.trim(), ts = new Date().toISOString(); let n = 0;
+    d.querySelectorAll('[data-ugi]').forEach(x => { const v = Number(x.value) || 0; if (v <= 0) return; const l = b.lines[+x.dataset.ugi], have = l.n === '' ? Number(l.q) || 0 : Number(l.n) || 0; l.n = String(Math.max(0, have - v)); b.use = [...(b.use || []), { d: today(), why, by, i: l.i, q: String(v), ts }].slice(-200); n++; });
+    if (!n) { toast('Bitte bei mindestens einer Position eine Menge eintragen.'); return; }
+    put('boxes', b, 0); d.close(); toast(`${n} ${n === 1 ? 'Position' : 'Positionen'} gebucht und auf die Einkaufsliste gesetzt.`); render();
+  };
+  d.showModal();
+}
+function vpDaysDlg() {
+  const d = $('dlg'); d.onclose = null;
+  $('dlgIn').innerHTML = `<div class="hd"><h3>Vorwarnzeit MHD</h3><button class="s" id="vdX">Schließen</button></div><div class="bd"><p class="hint" style="margin-top:0">So viele Tage vor Ablauf wird ein MHD gelb markiert und kommt auf die Einkaufsliste.</p>
+    <select id="vdS">${[...new Set([7, 14, 30, 60, 90, Number(settings.vpDays) || 30])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === Number(settings.vpDays) ? 'selected' : ''}>${n} Tage</option>`).join('')}</select></div>
+    <div class="ft"><span class="sp"></span><button class="p" id="vdOk">Übernehmen</button></div>`;
+  $('vdX').onclick = () => d.close();
+  $('vdOk').onclick = () => { settings.vpDays = Number($('vdS').value); saveSettings(); d.close(); render(); toast(`Vorwarnzeit für MHD: ${settings.vpDays} Tage.`); };
+  d.showModal();
+}
+/* ---------- Seite ---------- */
+function vVp() {
+  vpMenuClose();
+  const boxes = vpBoxes(), ed = can('vp');
+  const post = boxes.filter(b => b.post), need = vpLines().map(x => ({ ...x, need: needOf(x.l) })).filter(x => x.need);
+  const over = vpLines().filter(x => lineSt(x.l) === 'over'), soon = vpLines().filter(x => lineSt(x.l) === 'soon'), chk = boxes.filter(b => chkDue(b) && !b.post);
+  const refill = need.filter(x => x.need.why === 'auffüllen');
+  if (vpTab === 'box' && !boxes.some(b => b.id === curBox)) vpTab = 'boxen';
+  const TABS = [['boxen', 'Boxen', boxes.length], ['nach', 'Nach Einsatz', post.length], ['einkauf', 'Einkaufsliste', need.length], ['bestand', 'Bestand', 0], ['mhd', 'MHD', over.length + soon.length], ['rezepte', 'Rezepte', 0], ['konzept', 'Konzept EGB', 0]];
+  const tabOn = k => vpTab === k || (k === 'boxen' && vpTab === 'box') || (k === 'nach' && vpTab === 'verbrauch');
+  const seg = (k, n, t, tab, f) => `<button class="vseg ${n ? k : 'zero'}" data-vgo="${tab}" ${f ? `data-vpf="${f}"` : ''}><b>${n}</b><span>${t}</span></button>`;
+  const allOk = boxes.length && !post.length && !need.length && !chk.length;
+  $('main').innerHTML = `
+    <div class="head"><h2>Verpflegung</h2>
+      ${ed ? `<button id="vpEin">War im Einsatz …</button><button class="p" id="vpNew">+ Neue Box</button>` : ''}<button id="vpMore" aria-label="Weitere Funktionen" title="Weitere Funktionen">⋯</button></div>
+    ${boxes.length ? `<div class="card vstat ${allOk ? 'ok' : ''}">
+      <div class="vsum">${allOk ? '<b>✓ Alles einsatzbereit</b><span>Alle Boxen voll, kein MHD läuft ab.</span>' : `<b>${post.length ? 'Nach dem Einsatz: Boxen prüfen' : 'Offene Punkte'}</b><span>${boxes.length - boxes.filter(b => vpBoxSt(b).length).length} von ${boxes.length} Boxen ohne offene Punkte</span>`}</div>
+      ${seg('post', post.length, 'nach Einsatz', 'nach')}${seg('over', over.length, 'MHD abgelaufen', 'mhd', 'over')}${seg('need', refill.length, 'auffüllen', 'einkauf')}${seg('soon', soon.length, 'MHD bald', 'mhd', 'soon')}${seg('due', chk.length, 'Kontrolle fällig', 'boxen')}
+    </div>` : ''}
+    <div class="subnav">${TABS.map(([k, t, n]) => `<button data-vpt="${k}" class="${tabOn(k) ? 'on' : ''}">${t}${n && k !== 'boxen' ? ` <span class="vtn ${k === 'nach' ? 'r' : ''}">${n}</span>` : ''}</button>`).join('')}</div>
+    <div id="vpbody"></div>`;
+  const tabs = () => document.querySelectorAll('[data-vpt]').forEach(b => b.onclick = () => { vpTab = b.dataset.vpt; vpSelMode = false; vVp(); });
+  document.querySelectorAll('[data-vgo]').forEach(b => b.onclick = () => { vpTab = b.dataset.vgo; if (b.dataset.vpf) F.vp.f = b.dataset.vpf; F.vp.bf = vpTab === 'boxen' && b.classList.contains('due') ? 'chk' : ''; vVp(); });
+  $('vpEin') && ($('vpEin').onclick = () => vpPostDlg([], true));
+  $('vpNew') && ($('vpNew').onclick = vpNewDlg);
+  $('vpMore').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); vpMenu(r.right - 240, r.bottom + 4, 'Verpflegung', [['MHD-Liste als PDF', () => mhdPdf()], ['Einkaufsliste als PDF', () => shopPdf()], ['Zettel aller Boxen drucken', () => labelPdf(vpBoxes())], '-', ...(ed ? [['Verbrauch für mehrere Boxen', () => { vpTab = 'verbrauch'; vVp(); }]] : []), [`Vorwarnzeit MHD: ${settings.vpDays} Tage`, vpDaysDlg]]); };
+  const el = $('vpbody');
+  if (vpTab === 'boxen') { vpOverInto(el); tabs(); return; }
+  if (vpTab === 'box') { vpDetailInto(el, boxes.find(b => b.id === curBox)); tabs(); return; }
+  if (vpTab === 'nach') { vpNachInto(el); tabs(); return; }
+  if (vpTab === 'konzept') { egbInto(el); tabs(); return; }
+  if (vpTab === 'rezepte') { rcpInto(el); tabs(); return; }
+  if (vpTab === 'verbrauch') { vpUseInto(el); el.insertAdjacentHTML('afterbegin', '<button class="s" id="vpBk2" style="margin-bottom:10px">← Zurück zu „Nach Einsatz“</button>'); $('vpBk2').onclick = () => { vpTab = 'nach'; vVp(); }; tabs(); return; }
+  VP_EMBED = true; try { vVpOld(); } finally { VP_EMBED = false; }
+  tabs();
+}
+function vpOverInto(el) {
+  const f = F.vp, q = lkey(f.bq || ''), G = vpOrte(), ed = can('vp');
+  const match = b => (!q || lkey(b.nr + ' ' + b.title + ' ' + b.frn + ' ' + b.lines.map(l => l.i).join(' ')).includes(q)) && (f.bf !== 'chk' || vpBoxSt(b).length);
+  if (!vpBoxes().length) {
+    el.innerHTML = `<div class="card pad vempty"><h3 style="margin-top:0">Noch keine Boxen</h3><p>Leg die Boxen aus dem Verpflegungskonzept mit einem Klick an, oder starte mit einer eigenen Box.</p>
+      <div class="row">${ed ? '<button class="p" id="veEgb">Boxen aus Konzept EGB anlegen</button><button id="veNew">+ Eigene Box</button>' : ''}</div></div>`;
+    $('veEgb') && ($('veEgb').onclick = () => { vpTab = 'konzept'; vVp(); }); $('veNew') && ($('veNew').onclick = vpNewDlg); return;
+  }
+  el.innerHTML = `<div class="vtool"><input type="search" id="vbQ" placeholder="Box oder Inhalt suchen …" value="${esc(f.bq || '')}" aria-label="Box oder Inhalt suchen">
+      <div class="filters" style="margin:0"><button class="chip ${f.bf !== 'chk' ? 'on' : ''}" data-bf="">Alle</button><button class="chip ${f.bf === 'chk' ? 'on' : ''}" data-bf="chk">Nur mit offenen Punkten</button></div>
+      <span class="hint vtip">${matchMedia('(pointer:coarse)').matches ? 'Tippen öffnet, lange drücken zeigt das Menü.' : 'Klick öffnet die Box, Rechtsklick zeigt das Menü.'}</span></div>
+    ${vpSelMode ? `<div class="vselbar card"><b id="vsN"></b><span class="sp"></span><button class="p" id="vsPost">War im Einsatz</button><button id="vsPdf">Zettel drucken</button><button id="vsX">Abbrechen</button></div>` : ''}
+    <div class="vgrid">${G.map((g, gi) => { const L = g.boxes.filter(match); if (!L.length) return ''; const open = g.boxes.filter(b => vpBoxSt(b).length).length, pst = g.boxes.filter(b => b.post).length;
+      return `<section class="card vort" data-gi="${gi}"><div class="voh"><div><h3>${esc(g.n || g.o)}</h3><span class="hint">${g.n ? esc(g.o) + ' · ' : ''}${g.boxes.length} ${g.boxes.length === 1 ? 'Box' : 'Boxen'}</span></div>
+          ${pst ? `<span class="vps post">${pst} nach Einsatz</span>` : open ? `<span class="vps need">${open} offen</span>` : '<span class="vps ok">bereit</span>'}<button class="s vdots" data-gm="${gi}" aria-label="Menü für ${esc(g.n || g.o)}">⋮</button></div>
+        <div class="vboxes">${L.map(b => { const st = vpBoxSt(b), sel = vpSel.has(b.id);
+          return `<div class="vbx ${st[0] ? 'st-' + st[0][0] : 'st-ok'} ${sel ? 'sel' : ''}" data-vb="${esc(b.id)}" tabindex="0" role="button" style="--c:${rgb(boxCol(b))}" aria-label="Box ${esc(b.nr)} ${esc(b.title)}">
+            ${vpSelMode ? `<span class="vck">${sel ? '✓' : ''}</span>` : ''}<div class="vbt"><b>${esc(b.nr) || '–'}</b><span>${esc(b.title) || 'ohne Bezeichnung'}</span></div>
+            <div class="vbs">${st.length ? st.slice(0, 2).map(vpPill).join('') : '<span class="vps ok">✓ bereit</span>'}</div>
+            ${vpSelMode ? '' : `<button class="vdots s" data-bm="${esc(b.id)}" aria-label="Menü Box ${esc(b.nr)}">⋮</button>`}</div>`; }).join('')}</div></section>`; }).join('') || '<div class="card pad"><p class="hint" style="margin:0">Keine Box passt zur Suche.</p></div>'}</div>`;
+  const B = id => S.boxes.find(x => x.id === id);
+  $('vbQ').oninput = e => { f.bq = e.target.value; const pos = e.target.selectionStart; vpOverInto(el); const n = $('vbQ'); n.focus(); n.setSelectionRange(pos, pos); };
+  el.querySelectorAll('[data-bf]').forEach(x => x.onclick = () => { f.bf = x.dataset.bf; vpOverInto(el); });
+  el.querySelectorAll('[data-vb]').forEach(x => {
+    const b = B(x.dataset.vb);
+    x.onclick = e => { if (e.target.closest('[data-bm]') || vpJustPressed(x)) return; if (vpSelMode) { vpSel.has(b.id) ? vpSel.delete(b.id) : vpSel.add(b.id); vpOverInto(el); return; } vpOpen(b.id); };
+    x.onkeydown = e => { if (e.key === 'Enter') x.click(); if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { e.preventDefault(); const r = x.getBoundingClientRect(); vpBoxMenu(b, r.left + 20, r.bottom); } };
+    if (!vpSelMode) vpPress(x, (cx, cy) => vpBoxMenu(b, cx, cy));
+  });
+  el.querySelectorAll('[data-bm]').forEach(x => x.onclick = e => { e.stopPropagation(); const r = x.getBoundingClientRect(); vpBoxMenu(B(x.dataset.bm), r.right - 230, r.bottom + 2); });
+  el.querySelectorAll('[data-gm]').forEach(x => x.onclick = e => { const r = x.getBoundingClientRect(); vpOrtMenu(G[+x.dataset.gm], r.right - 260, r.bottom + 2); });
+  el.querySelectorAll('.voh').forEach(h => vpPress(h, (cx, cy) => vpOrtMenu(G[+h.closest('[data-gi]').dataset.gi], cx, cy)));
+  if (vpSelMode) {
+    $('vsN').textContent = `${vpSel.size} ${vpSel.size === 1 ? 'Box' : 'Boxen'} ausgewählt`; $('vsPost').disabled = $('vsPdf').disabled = !vpSel.size;
+    $('vsPost').onclick = () => vpPostDlg([...vpSel]); $('vsPdf').onclick = () => labelPdf(vpBoxes().filter(b => vpSel.has(b.id)));
+    $('vsX').onclick = () => { vpSelMode = false; vpSel.clear(); vpOverInto(el); };
+  }
+}
+function vpDetailInto(el, b) {
+  boxVp = true; boxVeh = null; const st = vpBoxSt(b), ed = can('vp');
+  const hist = [...(b.ev || []).map(e => ({ ts: e.ts || e.d, d: e.d, t: e.t, by: e.by })), ...(b.use || []).map(u => ({ ts: u.ts || u.d, d: u.d, t: `Verbrauch: ${u.q} × ${u.i}${u.why ? ' · ' + u.why : ''}`, by: u.by }))].sort((a, c) => (c.ts || '').localeCompare(a.ts || ''));
+  el.innerHTML = `<button class="s" id="vdBack" style="margin-bottom:12px">← Alle Boxen</button>
+    <div class="card vdh" style="--c:${rgb(boxCol(b))}"><div class="vdt"><span class="vdn">${esc(b.nr) || '–'}</span><div><h3>${esc(b.title) || 'ohne Bezeichnung'}</h3><span class="hint">${esc(b.frn) || 'ohne Standort'}</span></div></div>
+      <div class="vbs">${st.length ? st.map(vpPill).join('') : '<span class="vps ok">✓ einsatzbereit</span>'}</div>
+      ${ed ? `<div class="row vda">${b.post ? '<button class="p" id="vdChk">Nach-Einsatz-Kontrolle</button><button id="vdOk">Alles da</button>' : '<button class="p" id="vdChk">Box kontrollieren</button><button id="vdPost">War im Einsatz</button>'}<button id="vdUse">Verbrauch eintragen</button><button id="vdPdf">Zettel drucken</button></div>` : ''}</div>
+    ${b.post ? `<div class="vpost"><b>War im Einsatz: ${esc(b.post.why)}</b> · ${fmt(b.post.d)}${b.post.by ? ' · ' + esc(b.post.by) : ''}<br><span>Bitte kontrollieren und Fehlendes eintragen. Es landet dann auf der Einkaufsliste.</span></div>` : ''}
+    <div class="vdgrid"><section class="card pad" id="bed"></section>
+      <aside class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Verlauf</h3></div>${hist.length ? hist.slice(0, 25).map(h => `<div class="li"><div class="t" style="white-space:normal"><b style="font-weight:normal">${esc(h.t)}</b><small>${fmt(h.d)}${h.by ? ' · ' + esc(h.by) : ''}</small></div></div>`).join('') : '<p class="hint pad" style="margin:0">Noch keine Einträge. Einsätze, Kontrollen und Verbrauch erscheinen hier.</p>'}</aside></div>`;
+  $('vdBack').onclick = () => { vpTab = 'boxen'; vVp(); };
+  if (ed) {
+    $('vdChk').onclick = () => vpCheckDlg(b); $('vdOk') && ($('vdOk').onclick = () => vpAllOk([b])); $('vdPost') && ($('vdPost').onclick = () => vpPostDlg([b.id]));
+    $('vdUse').onclick = () => vpUseDlg(b); $('vdPdf').onclick = () => labelPdf([b]);
+  }
+  renderVpEd(b);
+}
+function vpNachInto(el) {
+  const ed = can('vp'), P = vpBoxes().filter(b => b.post), groups = [];
+  P.forEach(b => { const k = b.post.why + '|' + b.post.d; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, why: b.post.why, d: b.post.d, by: b.post.by, boxes: [] }); g.boxes.push(b); });
+  groups.sort((a, b) => b.d.localeCompare(a.d));
+  const done = vpBoxes().flatMap(b => (b.ev || []).filter(e => /^Nach Einsatz kontrolliert/.test(e.t)).map(e => ({ ...e, b }))).sort((a, c) => (c.ts || c.d).localeCompare(a.ts || a.d)).slice(0, 12);
+  el.innerHTML = `${ed ? `<div class="row" style="margin-bottom:12px"><span class="hint" style="flex:1">Nach jedem Einsatz kommen die Boxen, die draußen waren, hierher. Jede Box kurz prüfen: „Alles da“ oder „Kontrollieren“ und eintragen, was fehlt.</span><button class="p" id="vnAdd">+ Boxen vom Einsatz erfassen</button></div>` : ''}
+    ${groups.length ? groups.map((g, gi) => `<section class="card vnach"><div class="vnh"><div><h3>${esc(g.why)}</h3><span class="hint">${fmt(g.d)}${g.by ? ' · ' + esc(g.by) : ''} · noch ${g.boxes.length} ${g.boxes.length === 1 ? 'Box' : 'Boxen'} offen</span></div>
+        ${ed ? `<button class="s" data-vnu="${gi}">Verbrauch für mehrere Boxen</button><button class="s" data-vnall="${gi}">Alle vollständig</button>` : ''}</div>
+      ${g.boxes.map(b => `<div class="vnr" style="--c:${rgb(boxCol(b))}"><div class="vnt" data-vo="${esc(b.id)}"><b>${esc(b.nr)}</b><span>${esc(b.title)}<small>${esc(b.frn)}</small></span></div>
+        ${ed ? `<button class="s" data-vnok="${esc(b.id)}">Alles da</button><button class="s p" data-vnchk="${esc(b.id)}">Kontrollieren</button><button class="s vdots" data-vnm="${esc(b.id)}" aria-label="Menü">⋮</button>` : ''}</div>`).join('')}</section>`).join('')
+      : `<div class="card pad vempty"><h3 style="margin-top:0">✓ Nichts offen</h3><p style="margin-bottom:0">Nach einem Einsatz: oben „+ Boxen vom Einsatz erfassen“, ganzen Rollwagen über sein Menü ⋮ oder eine Box mit Rechtsklick (am Handy lange drücken) → „War im Einsatz“.</p></div>`}
+    ${done.length ? `<div class="card" style="margin-top:16px"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Zuletzt kontrolliert</h3></div>${done.map(e => `<div class="li click" data-vo="${esc(e.b.id)}"><div class="t" style="white-space:normal"><b>${boxTag(e.b)}</b><small>${esc(e.t.replace(/^Nach Einsatz kontrolliert:?\s*/, '') || 'kontrolliert')} · ${fmt(e.d)}${e.by ? ' · ' + esc(e.by) : ''}</small></div></div>`).join('')}</div>` : ''}`;
+  const B = id => S.boxes.find(x => x.id === id);
+  $('vnAdd') && ($('vnAdd').onclick = () => vpPostDlg([], true));
+  el.querySelectorAll('[data-vo]').forEach(x => x.onclick = () => vpOpen(x.dataset.vo));
+  el.querySelectorAll('[data-vnok]').forEach(x => x.onclick = () => vpAllOk([B(x.dataset.vnok)]));
+  el.querySelectorAll('[data-vnchk]').forEach(x => x.onclick = () => vpCheckDlg(B(x.dataset.vnchk)));
+  el.querySelectorAll('[data-vnm]').forEach(x => x.onclick = () => { const r = x.getBoundingClientRect(); vpBoxMenu(B(x.dataset.vnm), r.right - 230, r.bottom + 2); });
+  el.querySelectorAll('[data-vnall]').forEach(x => x.onclick = async () => { const g = groups[+x.dataset.vnall]; if (await ask(`Alle ${g.boxes.length} Boxen von „${g.why}“ als vollständig markieren? Nur machen, wenn wirklich nichts verbraucht wurde.`)) vpAllOk(g.boxes); });
+  el.querySelectorAll('[data-vnu]').forEach(x => x.onclick = () => { vpTab = 'verbrauch'; vVp(); });
 }
 
 /* ================= Lagebild (Fernseher) ================= */
@@ -1526,7 +1815,7 @@ const addMonths = (d, m) => { const x = pd(d); x.setMonth(x.getMonth() + Number(
 const chkNext = b => b.chk ? addMonths(b.chk, b.every || 3) : '';
 const chkDue = b => !b.chk || status(chkNext(b), 7) !== 'ok';
 function vpAlerts() { return vpLines().filter(x => lineSt(x.l) === 'over' || lineSt(x.l) === 'soon').sort((a, b) => a.l.m.localeCompare(b.l.m)); }
-function vpNav() { const a = document.querySelector('#nav a[data-v=verpflegung]'), nv = vpAlerts().length + vpBoxes().filter(b => chkDue(b) && b.chk).length; if (a) a.innerHTML = 'Verpflegung' + (nv ? `<span class="c">${nv}</span>` : ''); }
+function vpNav() { const a = document.querySelector('#nav a[data-v=verpflegung]'), nv = vpBoxes().filter(b => b.post).length + vpAlerts().length + vpBoxes().filter(b => chkDue(b) && b.chk).length; if (a) a.innerHTML = 'Verpflegung' + (nv ? `<span class="c">${nv}</span>` : ''); }
 const boxTag = b => `<span class="bdot" style="background:${rgb(boxCol(b))}"></span>Box ${esc(b.nr)}${b.title ? ' · ' + esc(b.title) : ''}`;
 const lkey = s => s.trim().toLowerCase();
 function vpStock() {
@@ -1549,7 +1838,7 @@ function vpCheckDlg(b) {
     d.querySelectorAll('[data-k0]').forEach(x => x.onclick = () => { const i = +x.dataset.k0; L[i].n = '0'; d.querySelector(`[data-kn="${i}"]`).value = '0'; });
     $('kcOk').onclick = () => {
       const by = $('kcBy').value.trim();
-      b.lines = L.map(l => ({ ...l, n: l.n !== '' && Number(l.n) >= Number(l.q) ? '' : l.n })); b.chk = today(); b.chkBy = by;
+      b.lines = L.map(l => ({ ...l, n: l.n !== '' && Number(l.n) >= Number(l.q) ? '' : l.n })); b.chk = today(); b.chkBy = by; if (b.post) { vpEv(b, 'Nach Einsatz kontrolliert' + (b.lines.some(l => l.i.trim() && needOf(l)) ? ', Fehlendes auf Einkaufsliste' : ': vollständig') + ' · ' + b.post.why, by); b.post = null; } else vpEv(b, 'Kontrolle', by);
       put('boxes', b, 0); d.close(); const n = b.lines.filter(l => l.i.trim() && needOf(l)).length;
       toast(n ? `Kontrolle gespeichert. ${n} ${n === 1 ? 'Position steht' : 'Positionen stehen'} auf der Einkaufsliste.` : 'Kontrolle gespeichert. Alles vollständig.'); render();
     };
@@ -1597,7 +1886,7 @@ function vpNewDlg() {
   d.querySelectorAll('[data-tn]').forEach(x => x.onclick = () => {
     const t = VP_TPL[+x.dataset.tn], last = vpBoxes().at(-1);
     const b = normBox({ nr: nextNr(true), vp: true, frn: last?.frn || '', col: t ? t.col : 'rot', title: t ? t.t : '', every: 3, chk: today(), chkBy: settings.inspector || '', lines: t ? t.l.map(([i, q]) => ({ i, q, n: '', m: '' })) : [] });
-    S.boxes.push(b); sortBoxes(); curBox = b.id; put('boxes', b); d.close(); vpTab = 'boxen'; render();
+    S.boxes.push(b); sortBoxes(); curBox = b.id; put('boxes', b); d.close(); vpTab = 'box'; render();
     setTimeout(() => $(t ? 'eFrn' : 'eTitle')?.focus(), 0);
   });
   d.showModal();
@@ -1641,13 +1930,13 @@ function renderVpEd(b) {
   $('eDel').onclick = async () => { if (!await ask(`Box ${b.nr} „${b.title}“ löschen?`)) return; await del('boxes', b.id); curBox = null; render(); };
   renderPv(b);
 }
-function vVp() {
+function vVpOld() {
   const boxes = vpBoxes(), al = vpAlerts(), over = al.filter(x => lineSt(x.l) === 'over'), soon = al.filter(x => lineSt(x.l) === 'soon');
   const need = vpLines().map(x => ({ ...x, need: needOf(x.l) })).filter(x => x.need), refill = need.filter(x => x.need.why === 'auffüllen'), chk = boxes.filter(chkDue);
   const mh = vpLines().filter(x => x.l.m);
   const stock = vpStock();
   const TABS = [['konzept', 'Konzept EGB'], ['boxen', `Boxen (${boxes.length})`], ['bestand', `Materialbestand (${stock.length})`], ['verbrauch', 'Verbrauch eintragen'], ['mhd', `MHD-Übersicht (${mh.length})`], ['einkauf', `Einkaufsliste (${need.length})`], ['rezepte', `Rezepte (${S.recipes.length})`]];
-  $('main').innerHTML = `
+  (VP_EMBED ? document.createElement('div') : $('main')).innerHTML = `
     <div class="head"><h2>Verpflegung</h2><label class="inl" for="vpDays" style="font-weight:bold">Vorwarnzeit MHD</label><select id="vpDays" style="width:auto">${[...new Set([7, 14, 30, 60, 90, Number(settings.vpDays) || 30])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === Number(settings.vpDays) ? 'selected' : ''}>${n} Tage</option>`).join('')}</select><button id="vpPdf">MHD-Liste</button><button id="vpShop">Einkaufsliste</button><button id="vpRcp">Rezepte</button><button class="p" id="vpNew">+ Neue Box</button></div>
     <div class="tiles">
       <button class="card tile ${over.length ? 'alert' : ''}" data-vpt="mhd" data-vpf="over"><b>${over.length}</b><span>MHD abgelaufen</span></button>
@@ -1658,10 +1947,10 @@ function vVp() {
     <div class="subnav">${TABS.map(([k, t]) => `<button data-vpt="${k}" class="${vpTab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div id="vpbody"></div>`;
   document.querySelectorAll('[data-vpt]').forEach(b => b.onclick = () => { vpTab = b.dataset.vpt; if (b.dataset.vpf) F.vp.f = b.dataset.vpf; vVp(); });
-  $('vpPdf').onclick = () => mhdPdf(); $('vpShop').onclick = () => shopPdf(); $('vpNew').onclick = vpNewDlg; $('vpRcp').onclick = () => { vpTab = 'rezepte'; vVp(); };
-  $('vpDays').onchange = e => { settings.vpDays = Number(e.target.value); saveSettings(); render(); toast(`Vorwarnzeit für MHD: ${settings.vpDays} Tage.`); };
+  if (!VP_EMBED) { $('vpPdf').onclick = () => mhdPdf(); $('vpShop').onclick = () => shopPdf(); $('vpNew').onclick = vpNewDlg; $('vpRcp').onclick = () => { vpTab = 'rezepte'; vVp(); }; }
+  if (!VP_EMBED) $('vpDays').onchange = e => { settings.vpDays = Number(e.target.value); saveSettings(); render(); toast(`Vorwarnzeit für MHD: ${settings.vpDays} Tage.`); };
   const el = $('vpbody'), f = F.vp;
-  const open = id => { curBox = id; vpTab = 'boxen'; vVp(); };
+  const open = id => vpOpen(id);
   if (vpTab === 'verbrauch') { vpUseInto(el); return; }
   if (vpTab === 'rezepte') { rcpInto(el); return; }
   if (vpTab === 'konzept') { egbInto(el); return; }
