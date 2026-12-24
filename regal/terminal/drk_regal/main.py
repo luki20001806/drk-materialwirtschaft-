@@ -1,5 +1,6 @@
 """DRK Regal-Terminal: Empfänger, Abgleich und Anzeige in einem Programm."""
 import asyncio
+import hashlib
 import json
 import logging
 import os
@@ -12,9 +13,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import funk, nfc
 from .hw import Hw
 from .logik import Logik
+from .probe import Probe
 from .server import Server, load_json, save_json
 
-VERSION = '1.0'
+VERSION = '1.1'
+TAKE_S = 900            # so lange nach "Boxen mitnehmen" zählen verschwindende Boxen zu dieser Person
+TAKE_BOX_S = 3600       # gescannte Boxen: großzügiger, weil eindeutig
+USER_S = 600            # spätestens dann wird abgemeldet (der Bildschirm meldet nach 2 Minuten Ruhe ab)
+FORGET_S = 90           # so lange nach der letzten Abfahrt warten, bevor eine vergessene Box gemeldet wird
 WWW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'www')
 log = logging.getLogger('regal')
 
@@ -23,7 +29,7 @@ class Terminal:
     def __init__(self, cfg, folder):
         os.makedirs(folder, exist_ok=True)
         self.folder, self.stop, self.lock = folder, threading.Event(), threading.RLock()
-        self.srv = Server(cfg, folder)
+        self.srv = Probe(folder) if cfg.get('probe') else Server(cfg, folder)
         self.sfile = os.path.join(folder, 'tags.json')
         self.saved = load_json(self.sfile, {})
         # Die Logik rechnet mit der Laufzeituhr: Stellt sich die Uhrzeit nach dem Start um, gibt es keinen Fehlalarm.
@@ -32,6 +38,12 @@ class Terminal:
         self.scan_n = 0
         self.hw = Hw(self.button)
         self.last_status, self.last_sent = 0, None
+        self.user, self.user_t = None, 0                # angemeldete Person {id, name}
+        self.wrong = {}                                 # Person -> (Fehlversuche, Zeit) für die Anmeldung ohne Netz
+        self.take = None                                # laufendes "Boxen mitnehmen"
+        self.tfile = os.path.join(folder, 'fahrten.json')
+        self.trips = load_json(self.tfile, {})          # Tag -> {uid, wer, zweck, still}: wer hat die Box
+        self.told, self.seen_ok = set(), set()          # vergessene Boxen: schon gepiept / weggetippt
         self.take_tags()
 
     @staticmethod
@@ -67,7 +79,7 @@ class Terminal:
             ev = self.logik.tick(time.monotonic())
             for typ, tag, ts in ev:
                 log.info('%s %s', typ, tag)
-                self.srv.add(typ, self.wall(ts), tag=tag)
+                self.report(typ, tag, self.wall(ts))
             st = self.logik.state()
             if ev or st.keys() != self.saved.keys() or any((v['base'], v['cal']) != (self.saved[k]['base'], self.saved[k]['cal']) for k, v in st.items()):
                 self.saved = {k: {**v, 'since': self.wall(v['since'])} for k, v in st.items()}
@@ -76,8 +88,64 @@ class Terminal:
             self.hw.beep(2)
         elif any(e[0] == 'in' for e in ev):
             self.hw.beep(1)
+        for f in self.forgotten():
+            if f['key'] not in self.told:
+                self.told.add(f['key'])
+                self.hw.beep(4, .25)
         s = self.summary()
         self.hw.lamp('r' if self.logik.fault or s['post'] else 'y' if s['out'] or not self.srv.online else 'g')
+
+    def report(self, typ, tag, ts):
+        """Bewegung melden und, wenn bekannt, der Person zuordnen, die die Box mitgenommen hat."""
+        trip = self.trips.get(tag) or {}
+        if typ == 'out':
+            k, box = self.take, next((t['box'] for t in self.srv.data['tags'] if t['tag'] == tag), None)
+            hit = k and (k['start'] - 120 <= ts <= k['start'] + TAKE_S or box in k['boxes'] and ts <= k['start'] + TAKE_BOX_S)
+            trip = {x: k[x] for x in ('uid', 'wer', 'zweck', 'still')} if hit else {}
+            self.trips[tag] = trip
+        elif typ == 'used' and trip.get('still'):
+            return                                      # nur aufgefüllt oder umgeräumt: keine Prüfung nötig
+        elif typ == 'in':
+            self.trips.pop(tag, None)
+            trip = {}
+        save_json(self.tfile, self.trips)
+        self.srv.add(typ, ts, tag=tag, **({'uid': trip['uid'], 'zweck': trip['zweck']} if trip else {}))
+
+    def forgotten(self):
+        """Rollwagen ist weg, aber einzelne Boxen davon stehen noch im Regal."""
+        now, groups, out = time.time(), {}, []
+        for b in self.boxes():
+            if b['tag'] and re.search('rollwagen', b.get('frn') or '', re.I):
+                groups.setdefault(b['frn'], []).append(b)
+        for frn, bs in groups.items():
+            gone, rest = [b for b in bs if b['in'] is False], [b for b in bs if b['in']]
+            if len(gone) < 2 or not rest or len(gone) < .6 * len(bs) or any(b['still'] for b in gone):
+                continue
+            last = max(b['since'] for b in gone)
+            key = f"{frn}|{int(max(gone, key=lambda b: b['since'])['since'])}|{','.join(sorted(b['nr'] for b in rest))}"
+            if FORGET_S <= now - last <= 3600 and key not in self.seen_ok:
+                out.append({'key': key, 'frn': frn, 'nrs': [b['nr'] for b in rest]})
+        return out
+
+    # ---- Anmeldung ----
+    def login(self, uid, pin):
+        n, t = self.wrong.get(uid, (0, 0))
+        if n >= 5 and time.monotonic() - t < 300:
+            return {'error': 'Zu viele falsche Versuche. Bitte 5 Minuten warten.'}
+        r = self.srv.login(uid, pin)                    # kann einige Sekunden dauern, deshalb ohne Sperre
+        if 'error' in r:
+            if r.get('falsch'):
+                self.wrong[uid] = ((0 if n >= 5 else n) + 1, time.monotonic())
+            return {'error': r['error']}
+        self.wrong.pop(uid, None)
+        self.user, self.user_t = {'id': r['id'], 'name': r['name']}, time.monotonic()
+        self.hw.beep()
+        return {'ok': True}
+
+    def who(self):
+        if self.user and time.monotonic() - self.user_t > USER_S:
+            self.user = None
+        return self.user
 
     # ---- Abgleich ----
     def status(self):
@@ -110,8 +178,10 @@ class Terminal:
             out = []
             for b in self.srv.data['boxes']:
                 t = by.get(b['id']); s = self.logik.tags.get(t['tag']) if t else None
+                trip = (self.trips.get(t['tag']) or {}) if t else {}
                 out.append({**b, 'tag': t['tag'] if t else '', 'in': s.inside if s else None, 'since': self.wall(s.since) if s else 0,
-                            'cal': bool(s and s.base is None), 'bat': s.bat if s else None, 'pending': any(e['t'] == 'check' and e['box'] == b['id'] for e in self.srv.queue)})
+                            'cal': bool(s and s.base is None), 'bat': s.bat if s else None,
+                            'wer': trip.get('wer') or (t or {}).get('wer') or '', 'zweck': trip.get('zweck') or (t or {}).get('zweck') or '', 'still': bool(trip.get('still')), 'pending': any(e['t'] == 'check' and e['box'] == b['id'] for e in self.srv.queue)})
             return out
 
     def summary(self):
@@ -121,11 +191,22 @@ class Terminal:
     def state(self):
         with self.lock:
             return {'name': self.srv.data.get('name') or 'Lagerregal', 'online': self.srv.online, 'error': self.srv.error, 'fault': self.logik.fault,
-                    'queue': len(self.srv.queue), 'boxes': self.boxes(), 'people': self.srv.data['people'], 'now': time.time(),
+                    'queue': len(self.srv.queue), 'boxes': self.boxes(), 'now': time.time(),
+                    'people': [{'id': p['id'], 'name': p['name'], 'pin': p.get('pin'), 'karte': bool(p.get('karte'))} for p in self.srv.data['people']],
+                    'user': self.who(), 'einsatz': self.srv.data.get('einsatz') or '', 'verlauf': self.srv.data.get('verlauf') or [] if self.user else [],
+                    'take': {**self.take, 'boxes': sorted(self.take['boxes'])} if self.take and time.time() - self.take['start'] < TAKE_S else None, 'vergessen': self.forgotten(),
                     'nfc': {t['tag']: t['box'] for t in self.srv.data['tags'] if t.get('art') == 'nfc'},
                     'neu': self.status()['neu'], 'scan': self.scan, 'scanN': self.scan_n}
 
+    @staticmethod
+    def card(uid):
+        return hashlib.sha256(('drk-regal:' + uid.upper()).encode()).hexdigest()
+
     def on_uid(self, uid):
+        p = next((p for p in self.srv.data['people'] if p.get('karte') == self.card(uid)), None)
+        if p:                                           # Karte einer Person: anmelden, geht auch ohne Netz
+            self.user, self.user_t = {'id': p['id'], 'name': p['name']}, time.monotonic()
+            return self.hw.beep(2)
         self.scan, self.scan_n = uid, self.scan_n + 1
         self.hw.beep()
 
@@ -133,11 +214,42 @@ class Terminal:
         self.scan, self.scan_n = 'HOME', self.scan_n + 1
 
     def action(self, path, d):
+        if path == '/api/login':
+            return self.login(str(d.get('uid') or ''), str(d.get('pin') or '')[:12])
+        if path == '/api/logout':
+            self.user = None
+            return {'ok': True}
+        if path == '/api/gesehen':
+            self.seen_ok.add(str(d.get('key') or '')[:400])
+            return {'ok': True}
+        user, now = self.who(), time.time()
+        if not user:
+            return {'error': 'Bitte zuerst anmelden', 'login': True}
+        self.user_t = time.monotonic()
+        by = {'uid': user['id']}
+        if path == '/api/take':
+            self.take = {'uid': user['id'], 'wer': user['name'], 'zweck': str(d.get('zweck') or '')[:80], 'still': bool(d.get('still')), 'start': now, 'boxes': set()}
+            return {'ok': True}
+        if path == '/api/takeend':
+            self.take = None
+            return {'ok': True}
+        if path == '/api/karte':
+            uid = str(d.get('karte') or '')[:40]
+            if not uid or any(t['tag'] == uid for t in self.srv.data['tags']):
+                return {'error': 'Dieser Aufkleber gehört zu einer Box'}
+            self.srv.add('karte', now, karte=self.card(uid), **by)
+            return {'ok': True}
         box = next((b for b in self.srv.data['boxes'] if b['id'] == d.get('box')), None)
         if box is None:
             return {'error': 'Box nicht gefunden'}
-        now = time.time()
-        with self.srv.lock:
+        if path == '/api/takebox':
+            if not self.take:
+                return {'error': 'Zeit abgelaufen. Bitte neu beginnen.'}
+            self.take['boxes'] ^= {box['id']}
+            self.hw.beep()
+            return {'ok': True}
+        with self.lock, self.srv.lock:
+            tag = next((t['tag'] for t in self.srv.data['tags'] if t.get('art') == 'tag' and t['box'] == box['id']), None)
             if path == '/api/check':
                 ist = {str(int(k)): max(0, int(v)) for k, v in (d.get('ist') or {}).items()}
                 names = {k: box['lines'][int(k)]['i'] for k in ist if int(k) < len(box['lines'])}
@@ -146,12 +258,21 @@ class Terminal:
                         q = (re.search(r'(?:^|\s)(\d+)', str(box['lines'][int(k)].get('q') or '')) or [0, 0])[1]
                         box['lines'][int(k)]['n'] = '' if v >= int(q) else str(v)
                 box['post'] = None
-                self.srv.add('check', now, box=box['id'], ist=ist, names=names, by=str(d.get('by') or '')[:60])
+                self.srv.add('check', now, box=box['id'], ist=ist, names=names, **by)
+            elif path == '/api/claim':
+                if not tag or self.logik.tags.get(tag) is None or self.logik.tags[tag].inside is not False:
+                    return {'error': 'Die Box steht im Regal'}
+                if (self.trips.get(tag) or {}).get('uid'):
+                    return {'error': 'Die Box ist schon jemandem zugeordnet'}
+                zweck = str(d.get('zweck') or '')[:80]
+                self.trips[tag] = {'uid': user['id'], 'wer': user['name'], 'zweck': zweck, 'still': bool(d.get('still'))}
+                save_json(self.tfile, self.trips)
+                self.srv.add('claim', now, box=box['id'], zweck=zweck, **by)
             elif path == '/api/assign':
-                tag = str(d.get('tag') or '')[:40]
-                if not tag:
+                new = str(d.get('tag') or '')[:40]
+                if not new:
                     return {'error': 'Kein Tag'}
-                self.srv.add('assign', now, box=box['id'], tag=tag, art='nfc' if d.get('art') == 'nfc' else 'tag')
+                self.srv.add('assign', now, box=box['id'], tag=new, art='nfc' if d.get('art') == 'nfc' else 'tag', **by)
             else:
                 return {'error': 'unbekannt'}
         self.hw.beep()
@@ -207,9 +328,9 @@ def main():
     logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s: %(message)s')
     path = os.environ.get('DRK_REGAL_CONFIG', '/etc/drk-regal.json')
     cfg = load_json(path, None)
-    if not cfg or not all(cfg.get(k) for k in ('url', 'key', 'token')):
+    if not cfg or not (cfg.get('probe') or all(cfg.get(k) for k in ('url', 'key', 'token'))):
         sys.exit(f'{path} fehlt oder ist unvollständig. Datei in der App unter Verpflegung > Regal herunterladen.')
-    Terminal(cfg, os.environ.get('DRK_REGAL_DATA', '/var/lib/drk-regal')).run()
+    Terminal(cfg, os.environ.get('DRK_REGAL_DATA', '/var/lib/drk-regal' + ('/probe' if cfg.get('probe') else ''))).run()
 
 
 if __name__ == '__main__':

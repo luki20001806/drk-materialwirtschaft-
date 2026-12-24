@@ -96,17 +96,50 @@ def nfc():
     return b
 
 
-def post():
-    """Regalhalter: Platte am VESA-Bild, hinten zwei Rinnen für Schlauchschellen oder Kabelbinder um den Regalpfosten."""
-    b = rbox(-46, -46, 0, 92, 92, 7, 5)
+# Halterung: Am Terminal sitzt eine Platte mit Schwalbenschwanz, am Regalpfosten der angewinkelte Halter mit der Nut.
+# Koordinaten: x nach rechts, y nach oben, z vom Regal weg.
+NEIGUNG = 20                           # Grad
+TIEFE = 48                             # Abstand Regal bis Mitte der Halterfläche, damit die Gehäusekante nicht anstößt
+RAIL, RAIL_T, RAIL_L = 44, 8, 74       # Schwalbenschwanz: Breite an der Platte, Höhe, Länge
+
+
+def tail(w, t, y0, y1):
+    """Schwalbenschwanz, von z = 0 nach -t breiter werdend (45 Grad)."""
+    return cq.Workplane('XZ', origin=(0, y1, 0)).polyline([(-w / 2, 0), (w / 2, 0), (w / 2 + t, -t), (-w / 2 - t, -t)]).close().extrude(y1 - y0)
+
+
+def hang_plate():
+    """Einhängeplatte für die Rückseite des Terminals (VESA 75)."""
+    b = rbox(-46, -46, 0, 92, 92, 6, 5).union(tail(RAIL, RAIL_T, -RAIL_L / 2, RAIL_L / 2)).union(rbox(-RAIL / 2, -RAIL_L / 2, -.01, RAIL, RAIL_L, .02))
     for x in (-37.5, 37.5):
-        for y in (-37.5, 37.5):
-            b = b.cut(cyl(x, y, -1, 4.5, 9)).cut(cq.Workplane('XY', origin=(x, y, 7.01)).circle(4.6).workplane(offset=-2.5).circle(2.25).loft())
-    for y in (-22, 22):                # waagerechtes Band, läuft vorne in einer Nut
-        b = b.cut(rbox(-30, y - 7, -1, 60, 14, 3.2))
-        for x in (-30, 26): b = b.cut(rbox(x, y - 7, -1, 4, 14, 9))
-    # flache V-Rinne, damit der Halter auch an runden Pfosten gerade sitzt
-    return b.cut(cq.Workplane('XZ', origin=(0, 50, 0)).polyline([(-12, 7.01), (12, 7.01), (0, 4.2)]).close().extrude(100))
+        for y in (-37.5, 37.5):        # M4 Senkkopf, Kopf auf der Regalseite
+            b = b.cut(cyl(x, y, -1, 4.5, 9)).cut(cq.Workplane('XY', origin=(x, y, -.01)).circle(4.6).workplane(offset=2.5).circle(2.25).loft())
+    return b.cut(cq.Workplane('XZ', origin=(0, -RAIL_L / 2 + 8, -4)).circle(2.0).extrude(9))   # Einpressmutter M3 für die Sicherungsschraube
+
+
+def tilt(p, kind, back=False):
+    """Dreht die Halterfläche: oben = Bildschirm schaut nach oben, links = Bildschirm schaut (von vorne gesehen) nach links."""
+    ax, g = {'oben': ((1, 0, 0), -NEIGUNG), 'unten': ((1, 0, 0), NEIGUNG), 'links': ((0, 1, 0), -NEIGUNG), 'rechts': ((0, 1, 0), NEIGUNG)}[kind]
+    return p.rotate((0, 0, 0), ax, g).translate((0, 0, TIEFE))
+
+
+def holder(kind):
+    """Angewinkelter Regalhalter. Zwei Bänder (Schlauchschellen bis 14 mm) laufen durch den Körper um den Pfosten, oder 4 Schrauben M5."""
+    h = 50
+    base = rbox(-58, -h, 0, 116, 2 * h, 7, 4)
+    head = tilt(rbox(-37, -80, -16, 74, 160, 16), kind)
+    wire = lambda pts: cq.Face.makeFromWires(cq.Wire.makePolygon([cq.Vector(*p) for p in pts], close=True))
+    lo = [(-37, -80, 6), (37, -80, 6), (37, 80, 6), (-37, 80, 6)]
+    hi = [tilt(cq.Workplane(cq.Vertex.makeVertex(*p)), kind).val().toTuple() for p in ((-37, -80, -8), (37, -80, -8), (37, 80, -8), (-37, 80, -8))]
+    body = cq.Workplane(cq.Solid.makeSolid(cq.Shell.makeShell([wire(lo), wire(hi)] + [wire([lo[i], lo[(i + 1) % 4], hi[(i + 1) % 4], hi[i]]) for i in range(4)])))
+    b = base.union(body).union(head).intersect(rbox(-99, -h, 0, 198, 2 * h, 199))
+    b = b.cut(tilt(tail(RAIL + .6, RAIL_T + .5, -RAIL_L / 2, 99).union(rbox(-RAIL / 2 - .3, -RAIL_L / 2, -.1, RAIL + .6, 140, 5)), kind))
+    b = b.cut(tilt(cq.Workplane('XZ', origin=(0, -RAIL_L / 2 + 1, -4)).circle(1.7).extrude(40), kind)).cut(tilt(cq.Workplane('XZ', origin=(0, -RAIL_L / 2 - 5, -4)).circle(3.4).extrude(40), kind))
+    for y in (-30, 30): b = b.cut(rbox(-99, y - 7.5, 7, 198, 15, 4))
+    b = b.cut(cq.Workplane('XZ', origin=(0, 99, 0)).polyline([(-14, -.01), (14, -.01), (0, 3.5)]).close().extrude(198))     # Rinne für runde Pfosten
+    for x in (-48, 48):
+        for y in (-12, 12): b = b.cut(cyl(x, y, -1, 5.5, 9))
+    return b
 
 
 # ---------- Kisten-Tag ----------
@@ -155,7 +188,8 @@ def parts():
         'terminal-rueckteil': (flip(shell()).translate((0, 0, BACK)), 1),
         'terminal-haltebuegel': (bar(), 2),
         'terminal-nfc-klammer': (nfc(), 1),
-        'terminal-regalhalter': (post(), 1),
+        'terminal-einhaengeplatte': (hang_plate().rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, 6)), 1),
+        **{f'regalhalter-{k}': (holder(k).rotate((0, 0, 0), (1, 0, 0), 90).translate((0, 0, 50)), 1) for k in ('oben', 'unten', 'links', 'rechts')},
         'tag-unterteil': (tag_base(), 1),
         'tag-deckel': (tag_lid(), 1),
     }

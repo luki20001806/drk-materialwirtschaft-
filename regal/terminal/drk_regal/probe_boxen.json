@@ -1,0 +1,1166 @@
+[
+{
+"id": "probe00",
+"nr": "V1.1",
+"title": "Instant-Kaffee",
+"frn": "Rollwagen EGB 1 Verpflegung",
+"col": "braun",
+"post": null,
+"lines": [
+{
+"i": "Instant-Kaffee (Glas/Dose)",
+"q": "5",
+"n": "",
+"m": ""
+},
+{
+"i": "Rezeptkarte Instant-Kaffee",
+"q": "1",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe01",
+"nr": "V1.2",
+"title": "Zitronentee",
+"frn": "Rollwagen EGB 1 Verpflegung",
+"col": "braun",
+"post": null,
+"lines": [
+{
+"i": "Zitronentee-Granulat 400 g",
+"q": "3 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Zitronentee-Granulat",
+"q": "6 Dosen",
+"n": "",
+"m": ""
+},
+{
+"i": "Rezeptkarte Zitronentee",
+"q": "1",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe02",
+"nr": "V1.3",
+"title": "Zucker & Tee",
+"frn": "Rollwagen EGB 1 Verpflegung",
+"col": "braun",
+"post": null,
+"lines": [
+{
+"i": "Zucker",
+"q": "4 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Zuckerwürfel",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Süßstoff einzeln",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Kaffeeweißer-Sticks",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Früchtetee (Apfel, Kirsche, Waldbeere, Pfirsich)",
+"q": "16 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Rezeptkarten Früchtetee",
+"q": "1",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe03",
+"nr": "V2.1",
+"title": "Snacks salzig",
+"frn": "Rollwagen EGB 1 Verpflegung",
+"col": "orange",
+"post": null,
+"lines": [
+{
+"i": "Brezeln 40 g",
+"q": "20 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Erdnüsse geröstet 50 g",
+"q": "ca. 30 Pkg",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe04",
+"nr": "V2.2",
+"title": "Snacks süß",
+"frn": "Rollwagen EGB 1 Verpflegung",
+"col": "orange",
+"post": null,
+"lines": [
+{
+"i": "Schokoriegel",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Müsliriegel",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Haselnussschnitten",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Traubenzucker",
+"q": "+ 4 Pkg aus K22",
+"n": "",
+"m": ""
+},
+{
+"i": "Hustenbonbons",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe05",
+"nr": "V3.1",
+"title": "Ausgabe Heißgetränke",
+"frn": "Rollwagen EGB 1 Verpflegung",
+"col": "grau",
+"post": null,
+"lines": [
+{
+"i": "To-go-Becher",
+"q": "mind. 100",
+"n": "",
+"m": ""
+},
+{
+"i": "Deckel",
+"q": "passend",
+"n": "",
+"m": ""
+},
+{
+"i": "Rührstäbchen",
+"q": "1 Box",
+"n": "",
+"m": ""
+},
+{
+"i": "Zucker",
+"q": "1 Box",
+"n": "",
+"m": ""
+},
+{
+"i": "Süßstoff",
+"q": "1 Box",
+"n": "",
+"m": ""
+},
+{
+"i": "Kaffeeweißer",
+"q": "1 Box",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe06",
+"nr": "V3.2",
+"title": "Becherhalter & Müll",
+"frn": "Rollwagen EGB 1 Verpflegung",
+"col": "grau",
+"post": null,
+"lines": [
+{
+"i": "Becherhalter To-go",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Müllsäcke groß",
+"q": "1 Pkg (aus K8)",
+"n": "",
+"m": ""
+},
+{
+"i": "Kreppband",
+"q": "1 (aus K1)",
+"n": "",
+"m": ""
+},
+{
+"i": "Edding",
+"q": "nachkaufen",
+"n": "",
+"m": ""
+},
+{
+"i": "Kannenschilder",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Faltbarer Mülleimer groß / klein",
+"q": "je 1 (Bestand)",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe07",
+"nr": "V4.1",
+"title": "Hygiene Hände",
+"frn": "Rollwagen EGB 1 Technik",
+"col": "blau",
+"post": null,
+"lines": [
+{
+"i": "Handseife",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Desinfektionsmittel",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Handcreme",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Papier-Handtücher",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Hand-Desinfektionstücher",
+"q": "5 Pkg (aus K10)",
+"n": "",
+"m": ""
+},
+{
+"i": "Einweghandschuhe (OP)",
+"q": "aus K4",
+"n": "",
+"m": ""
+},
+{
+"i": "Taschentücher",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe08",
+"nr": "V4.2",
+"title": "Spülen & Reinigen",
+"frn": "Rollwagen EGB 1 Technik",
+"col": "blau",
+"post": null,
+"lines": [
+{
+"i": "Spülmittel",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Geschirrspülmittel",
+"q": "1",
+"n": "",
+"m": ""
+},
+{
+"i": "Schwämme",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Schwammtücher",
+"q": "2 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Edelstahlschwämme",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Haushaltshandschuhe",
+"q": "2 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Küchenrolle",
+"q": "2 (aus K4)",
+"n": "",
+"m": ""
+},
+{
+"i": "Eimer, ineinander",
+"q": "2",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe09",
+"nr": "V4.3",
+"title": "Technik & Absicherung",
+"frn": "Rollwagen EGB 1 Technik",
+"col": "blau",
+"post": null,
+"lines": [
+{
+"i": "Reflektorschnur 15 m",
+"q": "2 (aus K1)",
+"n": "",
+"m": ""
+},
+{
+"i": "Rettungsdecken",
+"q": "6 (K4, K13, K15)",
+"n": "",
+"m": ""
+},
+{
+"i": "Verlängerungskabel 10 m",
+"q": "vorhanden",
+"n": "",
+"m": ""
+},
+{
+"i": "Mehrfachsteckdose",
+"q": "vorhanden",
+"n": "",
+"m": ""
+},
+{
+"i": "Arbeitsleuchte Akku",
+"q": "vorhanden",
+"n": "",
+"m": ""
+},
+{
+"i": "Wasserkocher",
+"q": "1",
+"n": "",
+"m": ""
+},
+{
+"i": "Gewebeband + Kabelbinder",
+"q": "neu",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe10",
+"nr": "E1",
+"title": "Kaffee gemahlen",
+"frn": "Rollwagen EGB 2",
+"col": "braun",
+"post": null,
+"lines": [
+{
+"i": "Kaffee gemahlen 500 g",
+"q": "10 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Kaffeefilter passend",
+"q": "vorhanden",
+"n": "",
+"m": ""
+},
+{
+"i": "Rezeptkarte Filterkaffee",
+"q": "1",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe11",
+"nr": "E2.1",
+"title": "Snacks salzig",
+"frn": "Rollwagen EGB 2",
+"col": "orange",
+"post": null,
+"lines": [
+{
+"i": "Brezeln 40 g",
+"q": "wie V2.1",
+"n": "",
+"m": ""
+},
+{
+"i": "Erdnüsse geröstet 50 g",
+"q": "wie V2.1",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe12",
+"nr": "E2.2",
+"title": "Snacks süß",
+"frn": "Rollwagen EGB 2",
+"col": "orange",
+"post": null,
+"lines": [
+{
+"i": "Schokoriegel, Müsliriegel",
+"q": "wie V2.2",
+"n": "",
+"m": ""
+},
+{
+"i": "Traubenzucker, Hustenbonbons",
+"q": "wie V2.2",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe13",
+"nr": "E3.1",
+"title": "Ausgabe Heißgetränke",
+"frn": "Rollwagen EGB 2",
+"col": "grau",
+"post": null,
+"lines": [
+{
+"i": "To-go-Becher",
+"q": "mind. 100",
+"n": "",
+"m": ""
+},
+{
+"i": "Deckel",
+"q": "passend",
+"n": "",
+"m": ""
+},
+{
+"i": "Rührstäbchen, Zucker, Süßstoff, Weißer",
+"q": "je 1 Box",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe14",
+"nr": "E3.2",
+"title": "Becher & Deckel",
+"frn": "Rollwagen EGB 2",
+"col": "grau",
+"post": null,
+"lines": [
+{
+"i": "To-go-Becher",
+"q": "4 Stangen",
+"n": "",
+"m": ""
+},
+{
+"i": "Deckel",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe15",
+"nr": "E5",
+"title": "Kaffeemaschinen",
+"frn": "Rollwagen EGB 2",
+"col": "blau",
+"post": null,
+"lines": [
+{
+"i": "Schnellbrüh-Kaffeemaschine",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Kanne zur Maschine",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Entkalker",
+"q": "1 Pkg",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe16",
+"nr": "W1",
+"title": "Kochgeschirr",
+"frn": "Rollwagen Kalt/Warm 2",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Edelstahleimer 10 l",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Schneebesen groß",
+"q": "1",
+"n": "",
+"m": ""
+},
+{
+"i": "Schöpfkelle groß",
+"q": "1",
+"n": "",
+"m": ""
+},
+{
+"i": "Thermometer",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Messbecher 3 l / 2 l",
+"q": "je 1",
+"n": "",
+"m": ""
+},
+{
+"i": "Dosenöffner",
+"q": "1",
+"n": "",
+"m": ""
+},
+{
+"i": "Topflappen",
+"q": "6 (aus K4)",
+"n": "",
+"m": ""
+},
+{
+"i": "Messer pink / türkis",
+"q": "je 2 (aus K4)",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe17",
+"nr": "W2",
+"title": "Menü 1 · Nudeln mit Champignons",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Nudeln 2,5 kg",
+"q": "2 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Champignons geschnitten 2,5 kg",
+"q": "3 Dosen",
+"n": "",
+"m": ""
+},
+{
+"i": "Rinderbrühe",
+"q": "2 (aus K26)",
+"n": "",
+"m": ""
+},
+{
+"i": "Speisestärke",
+"q": "1 Pkg (aus K33)",
+"n": "",
+"m": ""
+},
+{
+"i": "Salz 500 g",
+"q": "4 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Pfeffer weiß",
+"q": "2 Gläser",
+"n": "",
+"m": ""
+},
+{
+"i": "Paprika edelsüß",
+"q": "2 Gläser",
+"n": "",
+"m": ""
+},
+{
+"i": "Knoblauch, Schnittlauch",
+"q": "je 1",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe18",
+"nr": "W3",
+"title": "Menü 1 · zweiter Satz",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Nudeln 2,5 kg",
+"q": "2 Pkg (aus K31)",
+"n": "",
+"m": ""
+},
+{
+"i": "Champignons geschnitten 2,5 kg",
+"q": "3 Dosen (aus K32)",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe19",
+"nr": "W4",
+"title": "Menü 2 · Würstchen mit Püree",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Wiener Würstchen, Glas à 5",
+"q": "30 Gläser",
+"n": "",
+"m": ""
+},
+{
+"i": "Kartoffelpüree",
+"q": "12 Pkg (aus K31)",
+"n": "",
+"m": ""
+},
+{
+"i": "Senf (Tube)",
+"q": "neu kaufen",
+"n": "",
+"m": ""
+},
+{
+"i": "Salz 500 g",
+"q": "3 Pkg (aus K26)",
+"n": "",
+"m": ""
+},
+{
+"i": "Pfeffer weiß",
+"q": "2 Gläser",
+"n": "",
+"m": ""
+},
+{
+"i": "Paprika edelsüß",
+"q": "2 Gläser",
+"n": "",
+"m": ""
+},
+{
+"i": "Knoblauch, Schnittlauch",
+"q": "je 1",
+"n": "",
+"m": ""
+},
+{
+"i": "Rinderbrühe",
+"q": "1",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe20",
+"nr": "W5",
+"title": "Besteck",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Einweg-Besteckset Holz (Gabel + Messer)",
+"q": "Kiste voll",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe21",
+"nr": "W6",
+"title": "Imbissteller",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Imbissteller 13 × 20 cm",
+"q": "Kiste voll",
+"n": "",
+"m": ""
+},
+{
+"i": "Müllbeutel",
+"q": "2",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe22",
+"nr": "W7",
+"title": "Bag-in-Box & Tabletts",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Bag-in-Box Halterung",
+"q": "1",
+"n": "",
+"m": ""
+},
+{
+"i": "Trichter",
+"q": "1",
+"n": "",
+"m": ""
+},
+{
+"i": "Beutel + Kartons",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Kantinentabletts",
+"q": "5",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe23",
+"nr": "W8",
+"title": "Eimer",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Eimer 10 l mit Deckel",
+"q": "4",
+"n": "",
+"m": ""
+},
+{
+"i": "Eimer 5 l mit Deckel",
+"q": "7",
+"n": "",
+"m": ""
+},
+{
+"i": "Putzeimer",
+"q": "4 (aus K11, K13)",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe24",
+"nr": "R1",
+"title": "Müll- & Frühstücksbeutel",
+"frn": "Lager Reserve",
+"col": "tuerkis",
+"post": null,
+"lines": [
+{
+"i": "Müllbeutel mit Tragegriff",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Frühstücksbeutel",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Müllsäcke groß / mittel / klein",
+"q": "aus K1, K4, K5, K6, K8, K11",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe25",
+"nr": "R2",
+"title": "Gefrier- & Verpackungsbeutel",
+"frn": "Lager Reserve",
+"col": "tuerkis",
+"post": null,
+"lines": [
+{
+"i": "Verpackungsbeutel (Obst)",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Gefrierbeutel 25 × 32, 75 Stück",
+"q": "8 Pkg",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe26",
+"nr": "R3",
+"title": "Hygiene Nachfüllung",
+"frn": "Lager Reserve",
+"col": "tuerkis",
+"post": null,
+"lines": [
+{
+"i": "Hand-Desinfektionstücher à 15",
+"q": "35 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Seife",
+"q": "ca. 10",
+"n": "",
+"m": ""
+},
+{
+"i": "Handwaschpaste",
+"q": "2",
+"n": "",
+"m": ""
+},
+{
+"i": "Handcreme",
+"q": "Rest",
+"n": "",
+"m": ""
+},
+{
+"i": "Desinfektionsmittel",
+"q": "Rest",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe27",
+"nr": "W9",
+"title": "Eintopfschalen",
+"frn": "Rollwagen Kalt/Warm 1",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Eintopfschalen Einweg",
+"q": "Kiste voll",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe28",
+"nr": "W10",
+"title": "Deckel & Servietten",
+"frn": "Rollwagen Kalt/Warm 2",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Deckel für Eintopfschalen",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Servietten",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe29",
+"nr": "W11",
+"title": "Thermobecher groß",
+"frn": "Rollwagen Kalt/Warm 2",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "To-go-Thermobecher groß",
+"q": "Kiste voll",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe30",
+"nr": "W12",
+"title": "Schalen & Löffel 1",
+"frn": "Rollwagen Kalt/Warm 2",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Einwegschalen",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Plastiklöffel",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe31",
+"nr": "W13",
+"title": "Schalen & Löffel 2",
+"frn": "Rollwagen Kalt/Warm 2",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Einwegschalen",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Plastiklöffel",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe32",
+"nr": "W14",
+"title": "Teller & Besteck",
+"frn": "Rollwagen Kalt/Warm 2",
+"col": "gruen",
+"post": null,
+"lines": [
+{
+"i": "Einwegteller flach",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Einwegmesser",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Einweggabeln",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe33",
+"nr": "R4",
+"title": "Reinigung Nachfüllung",
+"frn": "Lager Reserve",
+"col": "tuerkis",
+"post": null,
+"lines": [
+{
+"i": "Spülmittel",
+"q": "ca. 8",
+"n": "",
+"m": ""
+},
+{
+"i": "Schwämme, Schwammtücher",
+"q": "Rest",
+"n": "",
+"m": ""
+},
+{
+"i": "Edelstahlschwämme",
+"q": "ca. 6 Pkg",
+"n": "",
+"m": ""
+},
+{
+"i": "Bodentücher, Bodenreiniger",
+"q": "Rest",
+"n": "",
+"m": ""
+},
+{
+"i": "Haushaltshandschuhe",
+"q": "Rest",
+"n": "",
+"m": ""
+},
+{
+"i": "Küchenrolle",
+"q": "Rest",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe34",
+"nr": "R5",
+"title": "Küchenrolle & Einwegbesteck",
+"frn": "Lager Reserve",
+"col": "tuerkis",
+"post": null,
+"lines": [
+{
+"i": "Küchenrolle",
+"q": "Kiste voll",
+"n": "",
+"m": ""
+},
+{
+"i": "Einwegbesteck",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+},
+{
+"id": "probe35",
+"nr": "R6",
+"title": "Schalen & Löffel",
+"frn": "Lager Reserve",
+"col": "tuerkis",
+"post": null,
+"lines": [
+{
+"i": "Einwegschalen",
+"q": "Bestand",
+"n": "",
+"m": ""
+},
+{
+"i": "Plastiklöffel",
+"q": "Bestand",
+"n": "",
+"m": ""
+}
+]
+}
+]

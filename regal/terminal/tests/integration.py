@@ -55,28 +55,60 @@ def http(p, d=None, ct='application/json'):
     except urllib.error.HTTPError as e: return {'code': e.code}
 box = lambda i: one("select data from docs where col='boxes' and id=%s", f'mkbox{i:02d}ab')
 tag = lambda i: one("select data from docs where col='regal' and id=%s", f't-A1B2C3{i:02X}')
-wait(lambda: len(T.srv.data['boxes']) == len(boxes), what='Boxen geladen'); assert T.srv.data['people'] == ['Anna Beispiel', 'Ben Muster', 'Cem Test']
+wait(lambda: len(T.srv.data['boxes']) == len(boxes), what='Boxen geladen'); assert [p['name'] for p in T.srv.data['people']] == ['Anna Beispiel', 'Ben Muster', 'Cem Test'] and not T.srv.data['people'][0]['pin']
+U = {p['name'].split()[0]: p['id'] for p in T.srv.data['people']}
+assert http('/api/assign', dict(box='mkbox00ab', tag='A1B2C300'))['code'] == 400, 'ohne Anmeldung geht nichts'
+for bad in ('123', '1234', '7777', '9876', 'abcd', "1' or"): assert denied(lambda: rpc(U['Ben'], "select regal_pin(%s)", bad)), bad
+assert denied(lambda: rpc(None, "select regal_pin('4711')")) and denied(lambda: rpc(U['Ben'], "select 1 from regal_personen")) and denied(lambda: rpc(U['Ben'], "insert into regal_log(ts, was) values(now(), 'x') returning 1")) and denied(lambda: rpc(U['Ben'], "select regal_person_weg(%s)", U['Cem']))
+rpc(U['Anna'], "select regal_pin('4711')"); rpc(U['Ben'], "select regal_pin('80215')"); T.srv.wake.set(); wait(lambda: sum(bool(p['pin']) for p in T.srv.data['people']) == 2, 20, 'PIN am Terminal bekannt')
+LOGIN = lambda n, p: http('/api/login', dict(uid=U[n], pin=p)); OUT = lambda: http('/api/logout', {})
+assert LOGIN('Cem', '1111')['code'] == 400 and LOGIN('Ben', '80216')['code'] == 400 and not http('/api/state')['user']
+for _ in range(4): LOGIN('Ben', '0000')
+assert LOGIN('Ben', '80215')['code'] == 400, 'gesperrt nach 5 Fehlversuchen'; q.execute("update regal_personen set gesperrt_bis = null")
+assert denied(lambda: rpc(None, "select regal_login('falsch', %s, '4711')", U['Anna']))
+assert LOGIN('Ben', '80215')['ok'] and http('/api/state')['user']['name'] == 'Ben Muster'; OUT(); assert LOGIN('Anna', '4711')['ok']; print('Anmeldung ok')
 assert http('/api/assign', dict(box='mkbox00ab', tag='A1B2C300'), ct='text/plain') == {'code': 400}
 for n in range(len(boxes)): assert http('/api/assign', dict(box=f'mkbox{n:02d}ab', tag=f'A1B2C3{n:02X}'))['ok']
 wait(lambda: tag(len(boxes) - 1) and tag(len(boxes) - 1).get('in') is True and tag(0)['in'] is True, 40, 'eingelernt'); print('Zuordnen und Einlernen ok')
 wait(lambda: any(n['tag'] == f'A1B2C3{len(boxes):02X}' for n in (one("select data->'neu' from docs where id like 'g-%%'") or [])), 20, 'neuer Tag in App')
 q.execute("update docs set data = data || '{\"karenz\":0.05}' where id like 'g-%%'")
 q.execute("insert into docs(col,id,data) values('missions','m1','{\"active\":true,\"name\":\"Hochwasser Ermstal\"}')")
+# Anna nimmt die Boxen 3, 4, 5 mit, Box 3 davon gescannt
+assert http('/api/take', dict(zweck='Dienst oder Übung'))['ok'] and http('/api/takebox', dict(box='mkbox03ab'))['ok']; OUT()
 back = [sig[f'A1B2C3{n:02X}'][0] for n in (3, 4, 5)]
 for n in (3, 4, 5): sig[f'A1B2C3{n:02X}'][:2] = [None, 1]
 time.sleep(1); wait(lambda: all(box(n)['post'] for n in (3, 4, 5)), 40, 'post'); b = box(3)
-assert b['post']['why'] == 'Hochwasser Ermstal' and b['ev'][-1]['by'] == 'Regal' and tag(3)['in'] is False and not box(6)['post']; print('Verlassen -> automatisch prüfen ok')
+assert b['post']['why'] == 'Hochwasser Ermstal' and b['ev'][-1]['by'] == 'Anna Beispiel' and b['post']['by'] == 'Anna Beispiel (Regal)' and tag(3)['wer'] == 'Anna Beispiel' and tag(3)['in'] is False and not box(6)['post']; print('Verlassen -> automatisch prüfen, mit Name ok')
+# Ohne Anmeldung mitgenommen, danach nachgetragen. Auffüllen löst keine Prüfung aus.
+T.take = None; sig['A1B2C307'][0], b7 = None, sig['A1B2C307'][0]; wait(lambda: tag(7)['in'] is False, 20, 'Box 7 weg'); assert tag(7)['wer'] == '' and LOGIN('Ben', '80215')['ok']
+assert http('/api/claim', dict(box='mkbox07ab', zweck='Einsatz'))['ok'] and http('/api/claim', dict(box='mkbox07ab', zweck='x'))['code'] == 400; wait(lambda: tag(7)['wer'] == 'Ben Muster', 15, 'nachgetragen')
+sig['A1B2C307'][0] = b7
+assert http('/api/take', dict(zweck='Auffüllen oder umräumen', still=True))['ok']; sig['A1B2C308'][0], b8 = None, sig['A1B2C308'][0]; wait(lambda: tag(8)['in'] is False, 20, 'Box 8 weg'); time.sleep(6); assert not box(8)['post'], 'Auffüllen darf keine Prüfung auslösen'; sig['A1B2C308'][0] = b8; T.take = None
+wait(lambda: tag(8)['in'] is True and tag(7)['in'] is True, 20, 'zurück'); print('Nachtragen und Auffüllen ok')
+# NFC-Karte: anlernen, abmelden, mit Karte anmelden
+assert http('/api/karte', dict(karte='04AABBCC'))['ok']; wait(lambda: any(p.get('karte') for p in T.srv.data['people']), 15, 'Karte'); OUT(); n0 = T.scan_n; T.on_uid('04AABBCC'); assert T.scan_n == n0 and http('/api/state')['user']['name'] == 'Ben Muster'; print('NFC-Karte ok')
+# Vergessene Box: ganzer Rollwagen weg bis auf eine
+main.FORGET_S = 1; W = [n for n, x in enumerate(boxes) if x['k'].startswith('E')]; bw = {n: sig[f'A1B2C3{n:02X}'][0] for n in W}
+for n in W[1:]: sig[f'A1B2C3{n:02X}'][0] = None
+wait(lambda: http('/api/state')['vergessen'], 25, 'vergessene Box'); v = http('/api/state')['vergessen']; assert v[0]['frn'] == 'Rollwagen EGB 2' and v[0]['nrs'] == [boxes[W[0]]['k']], v
+http('/api/gesehen', dict(key=v[0]['key'])); assert not http('/api/state')['vergessen']
+for n in W: sig[f'A1B2C3{n:02X}'][0] = bw[n]
+print('Vergessene Box ok')
 sig['A1B2C303'][0] = back[0]; wait(lambda: tag(3)['in'] is True, 20, 'zurück'); assert box(3)['post'], 'bleibt nach Rückkehr auf der Liste'
 stub.kill(); stub.wait()
-assert http('/api/check', dict(box='mkbox03ab', ist={'0': 0}, by='Ben Muster'))['ok']; T.srv.wake.set(); wait(lambda: not T.srv.online, 10, 'offline'); assert len(T.srv.queue) == 1 and box(3)['post']
+assert LOGIN('Anna', '4712')['code'] == 400 and LOGIN('Anna', '4711')['ok'] and LOGIN('Ben', '80215')['ok'], 'Anmeldung ohne Netz'
+assert http('/api/check', dict(box='mkbox03ab', ist={'0': 0}))['ok']; T.srv.wake.set(); wait(lambda: not T.srv.online, 10, 'offline'); assert sum(e['t'] == 'check' for e in T.srv.queue) == 1 and box(3)['post']
 assert not next(x for x in http('/api/state')['boxes'] if x['id'] == 'mkbox03ab')['post']
 stub = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), 'server_stub.py'), DSN, '8099'])
 time.sleep(1); T.srv.wake.set(); wait(lambda: not box(3)['post'], 25, 'nachgeliefert'); b = box(3)
 assert b['lines'][0]['n'] == '0' and b['chkBy'] == 'Ben Muster' and b['ev'][-1]['t'] == 'Nach Einsatz kontrolliert, Fehlendes auf Einkaufsliste · Hochwasser Ermstal', b; print('Offline-Kontrolle nachgeliefert ok')
-n = len(box(3)['ev']); ev = {'eid': '11111111-1111-1111-1111-111111111111', 't': 'check', 'ts': '2026-12-24T00:00:00Z', 'box': 'mkbox04ab', 'ist': {}, 'names': {}, 'by': 'x'}
-for _ in range(2): rpc(None, "select regal_sync(%s, %s)", dev['token'], json.dumps([ev, {'eid': '22222222-2222-2222-2222-222222222222', 't': 'check', 'ts': 'kaputt'}]))
-assert sum(e['by'] == 'x' for e in box(4)['ev']) == 1; print('Doppelte und kaputte Ereignisse ok')
+n = len(box(3)['ev']); ev = {'eid': '11111111-1111-1111-1111-111111111111', 't': 'check', 'ts': '2026-12-24T00:00:00Z', 'box': 'mkbox04ab', 'ist': {}, 'names': {}, 'uid': U['Cem'], 'by': 'gelogen'}
+fake = {**ev, 'eid': '33333333-3333-3333-3333-333333333333', 'uid': None, 'by': 'Anna Beispiel'}
+for _ in range(2): rpc(None, "select regal_sync(%s, %s)", dev['token'], json.dumps([ev, fake, {'eid': '22222222-2222-2222-2222-222222222222', 't': 'check', 'ts': 'kaputt'}]))
+assert [e['by'] for e in box(4)['ev']].count('Cem Test') == 1 and not any(e['by'] in ('gelogen',) for e in box(4)['ev']) and len([e for e in box(4)['ev'] if 'ontrolliert' in e['t']]) == 1, box(4)['ev']
+L = rpc(U['Cem'], "select jsonb_agg(l order by id) from regal_log l"); assert {'out', 'in', 'check', 'assign', 'claim'} <= {x['was'] for x in L} and any(x['was'] == 'check' and x['wer'] == 'Ben Muster' and '0 statt' in x['txt'] for x in L); print('Doppelte und kaputte Ereignisse ok')
 rev = T.srv.data['rev']; assert 'boxes' not in rpc(None, "select regal_sync(%s,'[]',null,%s)", dev['token'], rpc(None, "select regal_sync(%s)", dev['token'])['rev']); print('Sparsamer Abgleich ok')
-print('ALLES OK', flush=True)
+q.execute("insert into auth.users(email, raw_user_meta_data) values('n@x', '{\"name\":\"Neu\"}') returning id"); neu = q.fetchone()[0]; assert rpc(neu, "select count(*) from regal_log") == 0 and denied(lambda: rpc(neu, "select regal_pin('4711')")); print('Verlauf und Rechte ok')
+OUT(); print('ALLES OK', flush=True)
 if len(sys.argv) > 3: time.sleep(float(sys.argv[3]))
 stub.kill()

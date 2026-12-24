@@ -1,6 +1,7 @@
 #!/bin/bash
 # Richtet das Regal-Terminal auf einem Raspberry Pi mit Raspberry Pi OS (64-bit, mit Desktop) ein.
 # Aufruf im entpackten Ordner:  sudo bash install.sh
+# Probebetrieb ohne App und ohne Internet-Datenbank:  sudo bash install.sh probe
 # Kann beliebig oft wiederholt werden, zum Beispiel für ein Update.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
@@ -18,9 +19,18 @@ echo "2/5 I2C (NFC-Leser) einschalten, automatische Anmeldung am Desktop"
 raspi-config nonint do_i2c 0
 raspi-config nonint do_boot_behaviour B4
 raspi-config nonint do_blanking 1 || true
+timedatectl set-timezone Europe/Berlin
 rfkill unblock bluetooth || true
 
 echo "3/5 Zugangsdatei"
+if [ "${1:-}" = probe ]; then
+  [ -f /etc/drk-regal.json ] && ! grep -q '"probe"' /etc/drk-regal.json && mv /etc/drk-regal.json /etc/drk-regal.json.echt
+  echo '{"probe": true}' > /etc/drk-regal.json
+  echo "   Probebetrieb: Alles bleibt auf diesem Gerät."
+elif grep -qs '"probe"' /etc/drk-regal.json; then
+  rm -f /etc/drk-regal.json                    # Probebetrieb beenden
+  [ -f /etc/drk-regal.json.echt ] && mv /etc/drk-regal.json.echt /etc/drk-regal.json
+fi
 if [ ! -f /etc/drk-regal.json ]; then
   for f in /boot/firmware/drk-regal.json "$HEIM/Downloads/drk-regal.json" "$HEIM/drk-regal.json" ./drk-regal.json; do
     [ -f "$f" ] && { cp "$f" /etc/drk-regal.json; rm -f "$f"; echo "   übernommen aus $f"; break; }
@@ -28,9 +38,9 @@ if [ ! -f /etc/drk-regal.json ]; then
 fi
 id drk-regal >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin drk-regal
 if [ -f /etc/drk-regal.json ]; then
-  python3 -c 'import json; d = json.load(open("/etc/drk-regal.json")); assert all(d.get(k) for k in ("url", "key", "token"))' \
+  python3 -c 'import json; d = json.load(open("/etc/drk-regal.json")); assert d.get("probe") or all(d.get(k) for k in ("url", "key", "token"))' \
     || { echo "   /etc/drk-regal.json ist beschädigt. Bitte in der App ein neues Terminal anlegen."; exit 1; }
-  chown root:drk-regal /etc/drk-regal.json; chmod 640 /etc/drk-regal.json
+  chown root:drk-regal /etc/drk-regal.json*; chmod 640 /etc/drk-regal.json*
 else
   echo "   FEHLT: drk-regal.json in der App anlegen (Verpflegung, Lagerregal), in den Ordner Downloads legen und install.sh noch einmal starten."
 fi

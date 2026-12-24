@@ -949,7 +949,7 @@ function lockMain() {
   const main = $('main'), ro = VIEW_EDIT[view] && !can(VIEW_EDIT[view]);
   if (ro) main.querySelectorAll('button,input,select,textarea,label.btn').forEach(e => {
     if (ACT.some(([sel, k]) => e.matches(sel) && can(k))) return;
-    if (e.id === 'simEnd' || e.closest('.optabs,.subnav,.mzc,.msrch,.pinbar,#rolesCard,.robar') || e.matches('#rgQr,[data-ro],[data-varea],[data-bmode],.v3scene,.v3scene *,[data-w3],.v3chip,#v3x,#vhEdit,[data-st],[data-go2],.vpin input,.vpin button,#ppPdf,.vdots,#vpMore,[data-bf],[data-vgo],#vdBack,#vpBk2,[data-vt],[data-vt2],[data-vpt],[data-otab],[data-go],.tile,[role=tab],input[type=search]') || /pdf|vorschau|csv|drucken|checkliste|filter|alle|suche/i.test((e.id || '') + ' ' + (e.textContent || '') + ' ' + (e.placeholder || '') + ' ' + Object.keys(e.dataset).join(' '))) return;
+    if (e.id === 'simEnd' || e.closest('.optabs,.subnav,.mzc,.msrch,.pinbar,#rolesCard,.robar') || e.matches('#rgQr,#rgPin,#rgLog,[data-ro],[data-varea],[data-bmode],.v3scene,.v3scene *,[data-w3],.v3chip,#v3x,#vhEdit,[data-st],[data-go2],.vpin input,.vpin button,#ppPdf,.vdots,#vpMore,[data-bf],[data-vgo],#vdBack,#vpBk2,[data-vt],[data-vt2],[data-vpt],[data-otab],[data-go],.tile,[role=tab],input[type=search]') || /pdf|vorschau|csv|drucken|checkliste|filter|alle|suche/i.test((e.id || '') + ' ' + (e.textContent || '') + ' ' + (e.placeholder || '') + ' ' + Object.keys(e.dataset).join(' '))) return;
     if (e.tagName === 'LABEL') e.style.display = 'none'; else e.disabled = true; });
   ACT.forEach(([sel, k]) => { if (!can(k)) main.querySelectorAll(sel).forEach(e => { e.disabled = true; }); });
   if (view === 'einstellungen' && !can('set') && can('users')) main.querySelectorAll('.dash>.card:not(#rolesCard) input,.dash>.card:not(#rolesCard) select,.dash>.card:not(#rolesCard) button,.dash>.card:not(#rolesCard) textarea').forEach(e => e.disabled = true);
@@ -1991,8 +1991,8 @@ function rgInto(el) {
     ${D.map(d => `<div class="card pad rgd"><div><h3 style="margin:0">${ampDot(!rgOn(d) ? 'n' : d.ok === false ? 'r' : 'g')} ${esc(d.name)}</h3><span class="hint">${!d.seen ? 'wartet auf die erste Verbindung' : rgOn(d) ? (d.ok === false ? 'verbunden, Empfang gestört' : 'verbunden') : 'keine Verbindung seit ' + rgTime(d.seen) + '. Der Regalstatus kann veraltet sein.'}</span></div>
       <label class="inl">Als benutzt melden nach <select data-rk="${esc(d.id)}" ${ed ? '' : 'disabled'}>${[...new Set([5, 10, 20, 30, 60, Number(d.karenz) || 10])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === (Number(d.karenz) || 10) ? 'selected' : ''}>${n} min</option>`).join('')}</select></label>
       ${adm ? `<button class="s" data-rx="${esc(d.id)}">Entfernen</button>` : ''}</div>`).join('')}
-    <div class="row" style="margin:0 0 16px">${adm ? `<button class="${D.length ? '' : 'p'}" id="rgNew">Terminal anlegen</button>` : ''}<button id="rgQr" ${boxes.length ? '' : 'disabled'}>QR-Etiketten für alle Boxen drucken</button></div>
-    <div class="rgg"><section class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Draußen (${out.length})</h3></div>${out.sort((a, b) => rgTag(a).since < rgTag(b).since ? 1 : -1).map(b => `<div class="li click" data-ro="${esc(b.id)}"><div class="t" style="white-space:normal"><b>${boxTag(b)}</b><small>seit ${rgTime(rgTag(b).since)}${b.post ? ' · nach Einsatz prüfen' : ''}</small></div></div>`).join('') || `<p class="hint pad" style="margin:0">${rgTags().length ? 'Alle Boxen mit Tag stehen im Regal.' : 'Noch keiner Box ist ein Tag zugeordnet.'}</p>`}</section>
+    <div class="row" style="margin:0 0 16px">${adm ? `<button class="${D.length ? '' : 'p'}" id="rgNew">Terminal anlegen</button>` : ''}<button id="rgQr" ${boxes.length ? '' : 'disabled'}>QR-Etiketten für alle Boxen drucken</button>${window.APPAUTH?.role && !['neu', 'lesen'].includes(APPAUTH.role) ? '<button id="rgPin">Meine PIN fürs Terminal</button>' : ''}<button id="rgLog">Verlauf</button></div>
+    <div class="rgg"><section class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Draußen (${out.length})</h3></div>${out.sort((a, b) => rgTag(a).since < rgTag(b).since ? 1 : -1).map(b => `<div class="li click" data-ro="${esc(b.id)}"><div class="t" style="white-space:normal"><b>${boxTag(b)}</b><small>seit ${rgTime(rgTag(b).since)} · ${rgTag(b).wer ? esc(rgTag(b).wer) + (rgTag(b).zweck ? ', ' + esc(rgTag(b).zweck) : '') : 'ohne Anmeldung mitgenommen'}${b.post ? ' · nach Einsatz prüfen' : ''}</small></div></div>`).join('') || `<p class="hint pad" style="margin:0">${rgTags().length ? 'Alle Boxen mit Tag stehen im Regal.' : 'Noch keiner Box ist ein Tag zugeordnet.'}</p>`}</section>
       <section class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Funk-Tags</h3><p class="hint" style="margin:4px 0 0">${boxes.length - no.length} von ${boxes.length} Boxen haben einen Tag.${weak.length ? ` <b style="color:var(--red)">Batterie wechseln: ${weak.map(b => esc(b.nr)).join(', ')}</b>` : ''}</p></div>
         ${neu.map(n => `<div class="li"><div class="t" style="white-space:normal"><b>Neuer Tag ${esc(n.tag)}</b><small>${n.mv ? 'wird gerade bewegt · ' : ''}Signal ${Math.round(n.db)} dBm</small></div>${ed ? `<select data-rn="${esc(n.tag)}" aria-label="Box für Tag ${esc(n.tag)}">${opt}</select>` : ''}</div>`).join('')}
         ${rgTags().map(t => ({ t, b: boxes.find(b => b.id === t.box) })).sort((a, b) => (a.b?.nr || '').localeCompare(b.b?.nr || '', 'de', { numeric: true })).map(({ t, b }) => `<div class="li"><div class="t"><b>${b ? esc(b.nr) + ' · ' + esc(b.title) : 'Box gelöscht'}</b><small>Tag ${esc(t.tag)}${t.bat ? ` · ${String(t.bat).replace('.', ',')} V` : ''}${t.in == null ? ' · wartet auf Einlernen' : ''}</small></div>${ed ? `${b ? `<button class="s" data-rc="${esc(t.id)}">Neu einlernen</button>` : ''}<button class="s" data-rd="${esc(t.id)}">Lösen</button>` : ''}</div>`).join('') || (neu.length ? '' : '<p class="hint pad" style="margin:0">Batterie in den Tag einlegen und kurz schütteln. Er erscheint dann hier und am Terminal.</p>')}</section></div>`;
@@ -2004,7 +2004,35 @@ function rgInto(el) {
   el.querySelectorAll('[data-rx]').forEach(x => x.onclick = async () => { if (!await ask('Terminal entfernen? Sein Schlüssel wird sofort ungültig. Die Zuordnung der Tags bleibt.')) return;
     const { error } = await APPAUTH.sb.rpc('regal_weg', { p_id: x.dataset.rx.slice(2) }); if (error) { toast('Entfernen fehlgeschlagen: ' + error.message); return; } S.regal = S.regal.filter(r => r.id !== x.dataset.rx); local(); render(); });
   $('rgQr').onclick = () => rgQrPdf(boxes);
+  $('rgPin') && ($('rgPin').onclick = rgPinDlg); $('rgLog').onclick = rgLogDlg;
   $('rgNew') && ($('rgNew').onclick = rgNewDlg);
+}
+const rgErr = e => /PGRST20[25]|find the (function|table)/i.test((e.code || '') + e.message) ? 'Bitte zuerst schema_regal.sql in Supabase ausführen.' : e.message;
+async function rgPinDlg() {
+  const d = $('dlg'), adm = APPAUTH.role === 'admin'; d.onclose = null;
+  const M = adm ? (await APPAUTH.sb.from('members').select('user_id,name').order('name')).data || [] : [];
+  $('dlgIn').innerHTML = `<div class="hd"><h3>Meine PIN fürs Regal-Terminal</h3><button class="s" id="rpX">Schließen</button></div>
+    <div class="bd"><p style="margin-top:0">Mit dieser PIN meldest du dich am Terminal an. So steht im Verlauf, wer welche Box mitgenommen oder geprüft hat.</p>
+      <label for="rpA">PIN (4 bis 8 Ziffern)</label><input type="password" id="rpA" style="width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" inputmode="numeric" maxlength="8" autocomplete="off"><label for="rpB">PIN wiederholen</label><input type="password" id="rpB" style="width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" inputmode="numeric" maxlength="8" autocomplete="off">
+      <p class="hint" id="rpE">Nimm nicht die PIN deiner Bankkarte oder deines Handys.</p>
+      ${adm ? `<h3>PIN und NFC-Karte einer Person löschen</h3><div class="row"><select id="rpM"><option value="">Person wählen …</option>${M.map(m => `<option value="${esc(m.user_id)}">${esc(m.name)}</option>`).join('')}</select><button id="rpD">Löschen</button></div>` : ''}</div>
+    <div class="ft"><span class="sp"></span><button class="p" id="rpOk">PIN speichern</button></div>`;
+  $('rpX').onclick = () => d.close();
+  const err = t => { $('rpE').textContent = t; $('rpE').style.color = 'var(--red)'; };
+  $('rpOk').onclick = async () => {
+    const a = $('rpA').value; if (!/^\d{4,8}$/.test(a)) return err('Die PIN braucht 4 bis 8 Ziffern.'); if (a !== $('rpB').value) return err('Die beiden Eingaben sind verschieden.');
+    const { error } = await APPAUTH.sb.rpc('regal_pin', { p_pin: a }); if (error) return err(rgErr(error)); d.close(); toast('PIN gespeichert. Sie gilt am Terminal in etwa einer Minute.');
+  };
+  $('rpD') && ($('rpD').onclick = async () => { const u = $('rpM').value; if (!u) return; const { error } = await APPAUTH.sb.rpc('regal_person_weg', { p_uid: u }); error ? err(rgErr(error)) : toast('PIN und Karte gelöscht.'); });
+  d.showModal();
+}
+const RGWAS = { out: 'mitgenommen', in: 'wieder im Regal', check: 'geprüft', assign: 'Tag zugeordnet', claim: 'nachgetragen: mitgenommen' };
+async function rgLogDlg() {
+  const { data, error } = await APPAUTH.sb.from('regal_log').select('ts,wer,was,nr,txt').order('ts', { ascending: false }).limit(300); if (error) { toast(rgErr(error)); return; }
+  const d = $('dlg'); d.onclose = null;
+  $('dlgIn').innerHTML = `<div class="hd"><h3>Verlauf Lagerregal</h3><button class="s" id="rlX">Schließen</button></div><div class="bd"><input type="search" id="rlQ" placeholder="Nach Box oder Person suchen" aria-label="Suchen"><div id="rlL" style="margin-top:10px"></div></div>`;
+  const show = () => { const q = $('rlQ').value.toLowerCase(); $('rlL').innerHTML = data.filter(l => (l.nr + ' ' + l.wer + ' ' + l.txt).toLowerCase().includes(q)).map(l => `<div class="li"><div class="t" style="white-space:normal"><b>Box ${esc(l.nr)} ${RGWAS[l.was] || esc(l.was)}</b><small>${rgTime(l.ts)}${l.wer ? ' · ' + esc(l.wer) : l.was === 'out' ? ' · ohne Anmeldung' : ''}${l.txt ? ' · ' + esc(l.txt) : l.was === 'check' ? ' · vollständig' : ''}</small></div></div>`).join('') || '<p class="hint">Keine Einträge.</p>'; };
+  $('rlQ').oninput = show; $('rlX').onclick = () => d.close(); show(); d.showModal();
 }
 function rgNewDlg() {
   const d = $('dlg'); d.onclose = null;

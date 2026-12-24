@@ -12,6 +12,6 @@ Funk-Tags in den Verpflegungsboxen, ein Terminal am Regal und der Reiter „Lage
 | `gehaeuse` | STL zum Drucken, STEP zum Ändern, erzeugt mit `bau.py` (CadQuery) |
 | `../schema_regal.sql` | Tabellen und Funktionen, einmal im Supabase SQL Editor ausführen |
 
-Tests: `cd terminal && python3 -m pytest tests/test_logik.py`. Der Durchlauf bis zur Datenbank braucht ein lokales Postgres, siehe `tests/integration.py`.
+Probebetrieb ohne App und Datenbank: `sudo bash install.sh probe`. Tests: `cd terminal && python3 -m pytest tests/test_logik.py tests/test_probe.py`. Der Durchlauf bis zur Datenbank braucht ein lokales Postgres, siehe `tests/integration.py`.
 
 Noch nicht an echter Hardware getestet: Funkreichweite, Batterielaufzeit, Platinen und Druckteile sind bisher nur gerechnet oder simuliert.
