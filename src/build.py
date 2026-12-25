@@ -290,6 +290,8 @@ css = '''
 R('</style>\n</head>', css + '</style>\n</head>')
 print('3d ok')
 
+# Lange Überfälligkeit lesbar: "seit 8 Mon. fällig" statt "seit 245 T. fällig"
+R("${d < 0 ? `seit ${-d} T. fällig` :", "${d < 0 ? `seit ${-d < 60 ? -d + ' T.' : -d < 730 ? Math.round(-d / 30.4) + ' Mon.' : Math.round(-d / 365) + ' J.'} fällig` :")
 # Erscheinungsbild zuletzt, damit es die älteren Regeln überschreibt
 R('</style>\n</head>', mod('design.css') + '</style>\n</head>')
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf8').write(src); print('fertig:', len(src), 'Zeichen')

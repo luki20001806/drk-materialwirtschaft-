@@ -36,7 +36,7 @@ main{padding:24px 22px 40px}
 .card{border:0;border-radius:var(--r);box-shadow:var(--sh),0 0 0 1px var(--line)}
 .pad{padding:18px 20px}
 .li,.item,.month{border-top-color:var(--line)}
-.li.click:hover,.item:hover{background:var(--fill)}
+.li.click:hover,.item:hover,tbody tr[data-it]:hover{background:var(--fill)}
 .item.on{background:var(--fill);box-shadow:inset 3px 0 var(--red)}
 .month{background:transparent;font-size:13px;font-weight:600;letter-spacing:.01em}
 .tile{border-radius:var(--r)}

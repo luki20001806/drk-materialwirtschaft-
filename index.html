@@ -536,7 +536,7 @@ main{padding:24px 22px 40px}
 .card{border:0;border-radius:var(--r);box-shadow:var(--sh),0 0 0 1px var(--line)}
 .pad{padding:18px 20px}
 .li,.item,.month{border-top-color:var(--line)}
-.li.click:hover,.item:hover{background:var(--fill)}
+.li.click:hover,.item:hover,tbody tr[data-it]:hover{background:var(--fill)}
 .item.on{background:var(--fill);box-shadow:inset 3px 0 var(--red)}
 .month{background:transparent;font-size:13px;font-weight:600;letter-spacing:.01em}
 .tile{border-radius:var(--r)}
@@ -802,7 +802,7 @@ function status(date, warn) { if (!date) return 'over'; const d = days(date); re
 function pillFor(date, warn, never) {
   if (!date) return `<span class="pill over">${never || 'noch nie'}</span>`;
   const d = days(date), s = status(date, warn);
-  return `<span class="pill ${s}">${d < 0 ? `seit ${-d} T. fällig` : d === 0 ? 'heute fällig' : d <= warn ? `in ${d} T.` : fmt(date)}</span>`;
+  return `<span class="pill ${s}">${d < 0 ? `seit ${-d < 60 ? -d + ' T.' : -d < 730 ? Math.round(-d / 30.4) + ' Mon.' : Math.round(-d / 365) + ' J.'} fällig` : d === 0 ? 'heute fällig' : d <= warn ? `in ${d} T.` : fmt(date)}</span>`;
 }
 function dues() {
   const out = [];
