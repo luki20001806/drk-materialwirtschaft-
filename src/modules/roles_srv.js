@@ -23,7 +23,7 @@ async function rolesInto(el) {
   $('simSel').onchange = e => { simRole = e.target.value; try { simRole ? sessionStorage.setItem('kv_simRole', simRole) : sessionStorage.removeItem('kv_simRole'); } catch (_) {} toast(simRole ? `Testansicht: ${roleName(simRole)}` : 'Testansicht beendet'); render(); };
   $('uOut').onclick = () => A.signOut();
   $('uIdle').onchange = e => { A.setIdleMin?.(Number(e.target.value)); toast(Number(e.target.value) ? 'Automatische Abmeldung für dieses Gerät eingeschaltet.' : 'Automatische Abmeldung aus.'); };
-  $('uName').onclick = async () => { const n = prompt('Dein Name, wie ihn die anderen sehen:', A.member?.name || ''); if (n && n.trim()) { try { await A.setMyName(n.trim()); toast('Name gespeichert.'); rolesInto(el); } catch (_) { toast('Speichern fehlgeschlagen.'); } } };
+  $('uName').onclick = async () => { const n = prompt('Dein Name, wie ihn die anderen sehen:', A.member?.name || ''); if (n && n.trim().length > 60) { toast('Bitte höchstens 60 Zeichen.'); return; } if (n && n.trim()) { try { await A.setMyName(n.trim()); toast('Name gespeichert.'); rolesInto(el); } catch (_) { toast('Speichern fehlgeschlagen.'); } } };
   $('uPw').onclick = () => myPw();
   A.onMembers = () => { if (document.body.contains(el)) rolesInto(el); };
   if (!ok) return;

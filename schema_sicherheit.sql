@@ -9,6 +9,7 @@
 --   5. Bei jeder Änderung wird gespeichert, wer sie gemacht hat (updated_by).
 --   6. Wichtige Einstellungen (Name, Logo, QR-Formular-Link, App-Adresse, Rechte je Rolle) ändern nur Admin und Bereitschaftsleitung.
 --      Helfer können zusätzlich E-Mail-Empfänger, Bezugsquellen und Fristen nicht verstellen.
+--   7. Der eigene Name darf 1 bis 60 Zeichen lang sein.
 
 -- 1. Löschen nur für leitende Rollen ------------------------------------------------------------
 drop policy if exists docs_delete on public.docs;
@@ -128,3 +129,14 @@ begin
 end $$;
 drop trigger if exists keep_admin on public.members;
 create trigger keep_admin before update or delete on public.members for each row execute function public.keep_admin();
+
+-- 7. Eigenen Namen ändern: nur sinnvolle Länge (1 bis 60 Zeichen), Leerzeichen am Rand weg ---------------
+create or replace function public.set_my_name(n text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  n := btrim(coalesce(n, ''));
+  if length(n) < 1 or length(n) > 60 then raise exception 'Name bitte mit 1 bis 60 Zeichen'; end if;
+  update public.members set name = n where user_id = auth.uid();
+end $$;
+revoke all on function public.set_my_name(text) from public, anon;
+grant execute on function public.set_my_name(text) to authenticated;

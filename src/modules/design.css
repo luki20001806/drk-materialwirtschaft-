@@ -99,3 +99,4 @@ dialog .hd,dialog .ft{border-color:var(--line)}
 /* In Listen nur getönte Aktionsknöpfe, damit nicht jede Zeile rot leuchtet */
 .li button.p,.item button.p,tbody button.p,.urow button.p{background:light-dark(#fdeced,#3a1517);color:var(--redt)}
 .li button.p:hover,.item button.p:hover,tbody button.p:hover,.urow button.p:hover{background:light-dark(#fbdcde,#4a1a1d)}
+main>.lb{background:var(--bg)}
