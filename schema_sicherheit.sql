@@ -7,6 +7,8 @@
 --   3. E-Mail-Adressen der Mitglieder sehen nur noch Admins (Datenschutz). Alle anderen sehen Name und Rolle.
 --   4. Der letzte Admin kann sich nicht selbst die Admin-Rolle nehmen oder gelöscht werden.
 --   5. Bei jeder Änderung wird gespeichert, wer sie gemacht hat (updated_by).
+--   6. Wichtige Einstellungen (Name, Logo, QR-Formular-Link, App-Adresse, Rechte je Rolle) ändern nur Admin und Bereitschaftsleitung.
+--      Helfer können zusätzlich E-Mail-Empfänger, Bezugsquellen und Fristen nicht verstellen.
 
 -- 1. Löschen nur für leitende Rollen ------------------------------------------------------------
 drop policy if exists docs_delete on public.docs;
@@ -20,6 +22,23 @@ begin
   new.updated_by := coalesce(auth.uid(), new.updated_by);
   return new;
 end $$;
+-- 6. Wichtige Einstellungen schützen: Wer nicht darf, dessen Änderung an diesen Feldern wird still auf den alten Wert zurückgesetzt.
+--    Alles andere (z. B. Prüfername) speichert weiter ganz normal.
+create or replace function public.docs_guard_settings() returns trigger
+language plpgsql set search_path = public as $$
+declare r text := public.my_role(); k text;
+  keep text[] := array['org','unit','cross','rolePerms','members','defRole','appUrl','formUrl','formUrlUse'];
+begin
+  if new.col <> 'settings' or r in ('admin','bl') or auth.uid() is null then return new; end if;
+  if r = 'helfer' then keep := keep || array['mailTo','vpSrc','warnDays','expDays','vpDays','labelFmt','vpCart','opsMap']; end if;
+  foreach k in array keep loop
+    if tg_op = 'UPDATE' and old.data ? k then new.data := jsonb_set(new.data, array[k], old.data -> k, true);
+    else new.data := new.data - k; end if;
+  end loop;
+  return new;
+end $$;
+drop trigger if exists docs_guard_settings on public.docs;
+create trigger docs_guard_settings before insert or update on public.docs for each row execute function public.docs_guard_settings();
 drop trigger if exists docs_stamp on public.docs;
 create trigger docs_stamp before insert or update on public.docs for each row execute function public.docs_stamp();
 
