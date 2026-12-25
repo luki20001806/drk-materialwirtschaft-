@@ -89,7 +89,7 @@ dialog .hd,dialog .ft{border-color:var(--line)}
   h2{font-size:28px;margin:4px 0 14px}
   .brand .org{font-size:20px}
   #bnav{background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)!important;box-shadow:none!important}
-  #bnav a,#bnav button{font-weight:500!important}
+  #bnav a,#bnav button{font-weight:500!important;font-size:10.5px!important;letter-spacing:-.01em;min-width:0;white-space:nowrap}
   #bnav a.ops.on{background:transparent!important}
   #bsheet .bs{border-radius:18px 18px 0 0}
   #bsheet a{font-weight:500}

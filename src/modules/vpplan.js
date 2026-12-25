@@ -72,17 +72,22 @@ function vppCalc(o, w) {
   if (H >= 12) wagons.push(...EGB_WAGEN.filter(w => w.st === 'Nachschub'));
   if (o.bt === 'ja') wagons.push(...EGB_WAGEN.filter(w => w.st === 'optional'));
   const hints = [];
+  const kocher = Math.ceil(lh / 20);   // Richtwert aus dem Konzept: 1 Wasserkocher ≈ 20 l heißes Wasser pro Stunde
+  hints.push(`Heißes Wasser: ca. ${Math.ceil(lh)} l insgesamt. Ein Wasserkocher schafft ca. 20 l pro Stunde, also früh anfangen. Nur Trinkwasser verwenden, nur ein Heizgerät pro Stromkreis, Kabeltrommel ganz abrollen.`);
+  if (H > 4) hints.push('Kaffee nach etwa 4 Stunden frisch ansetzen, Reste nicht stundenlang warmhalten.');
+  if (P > 50) hints.push('Über 50 Personen: EGB 2 mitnehmen. Die Getränke aus der Garage reichen für 50, den Rest zukaufen (Getränkehandel, Großmarkt).');
   if (tk === 'hitze' || tk === 'warm') hints.push('Viel trinken lassen: Wasser früh kühl stellen, Ausgabe im Schatten, Durstlöscher bevorzugen.', 'Lebensmittel nicht in der Sonne stehen lassen. Wurst und Milchprodukte kühlen.');
   if (tk === 'kalt' || tk === 'frost') hints.push('Heißgetränke zuerst: Thermobehälter mit heißem Wasser vorwärmen, Zitronentee und Brühe anbieten.', 'Becher mit Deckel nutzen, damit Getränke warm bleiben.');
   if (tk === 'frost') hints.push('Getränke frostfrei transportieren und lagern. Wasserkocher und Kabeltrommel prüfen.');
   if (w && w.rain >= 50) hints.push(`Regen wahrscheinlich (${w.rain} %): Ausgabe unter Dach oder Pavillon planen, Pappbecher und Servietten trocken halten.`);
   if (w && w.wind >= 40) hints.push(`Wind bis ${Math.round(w.wind)} km/h: leichtes Material (Becher, Servietten, Tischdecke) sichern.`);
+  if (meal) hints.push('Menükiste W4 wiegt ca. 27 kg: zu zweit heben, bleibt unten auf dem Wagen.');
   if (meal) hints.push(`Essen in der Regel beschaffen (Metzger, Bäcker, Großmarkt), Vorlauf einplanen${meals.length ? ': ' + meals.join(', ') : ''}. Die Menükisten sind die harte Reserve.`);
   if (night) hints.push('Einsatz geht in die Nacht: Leuchten und Kabeltrommel aus der Technikbox einplanen, nachts warme Getränke.');
   if (P > 100) hints.push(`Mehr als 100 Personen: Das Modul ist auf 100 ausgelegt. ${P - 100} Personen über Nachkauf oder Nachbar-Bereitschaft abdecken.`);
   if (o.bt === 'ja') hints.push('Betreuung: Hygienesets und Sofortbekleidung reichen für etwa 20 Betroffene. Größen vorher abfragen, wenn möglich.');
   if (H >= 12) hints.push('Langer Einsatz: Nachschub aus der Reserve im Lager einplanen und Ablösung für die Verpflegung organisieren.');
-  return { P, H, T, tk, L, lh, lc, cups: Math.ceil(lh / 0.2), bottles: Math.ceil(lc / 0.5), thermo: Math.ceil(lh / 10), snacks: Math.ceil(P * Math.max(1, Math.round(H / 3))), meal, meals, night, st, wagons, hints };
+  return { P, H, T, tk, L, lh, lc, cups: Math.ceil(lh / 0.2), bottles: Math.ceil(lc / 0.5), thermo: Math.ceil(lh / 10), snacks: Math.ceil(P * Math.max(1, Math.round(H / 3))), kocher, meal, meals, night, st, wagons, hints };
 }
 /* ---------- Oberfläche ---------- */
 function vpPlanInto(el) {

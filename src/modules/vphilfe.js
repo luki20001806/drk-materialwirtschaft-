@@ -29,10 +29,11 @@ const vdayOf = (d, t) => { const x = pd(d); x.setDate(x.getDate() + Math.floor(t
 function vpTimeline(o, R) {
   const [hh, mm] = (o.t || '10:00').split(':').map(Number), s = hh + (mm || 0) / 60, e = s + R.H, out = [];
   const at = (t, k, h, txt, extra = {}) => out.push({ t, k, h, txt, ...extra });
-  at(s, 'start', 'Alarmierung: Rollwagen laden', `Laut Einsatz-Planer ${R.wagons.map(w => w.n).join(', ')}. Dazu Getränke und Thermobehälter aus der Garage. Ziel: in 20 Minuten abfahrbereit.${R.tk === 'kalt' || R.tk === 'frost' ? ' Wasserkocher anwerfen, Thermobehälter mit heißem Wasser vorwärmen.' : ''}`, { go: 'plan' });
-  at(s + 0.5, 'start', 'Ausgabestelle aufbauen', `Tisch, Ausgabe getrennt von Müll. ${R.tk === 'hitze' || R.tk === 'warm' ? 'Im Schatten aufbauen.' : 'Windgeschützt und möglichst unter Dach.'} Hände waschen oder desinfizieren, Handschuhe an. Heißgetränke ansetzen (Rezeptkarten liegen in den Boxen).`);
+  at(s, 'start', 'Alarmierung: Rollwagen laden', `Laut Einsatz-Planer ${R.wagons.map(w => w.n).join(', ')}. Dazu Getränke und Thermobehälter aus der Garage. Wagen im Fahrzeug mit Gurt sichern. Ziel: in 20 Minuten abfahrbereit.${R.tk === 'kalt' || R.tk === 'frost' ? ' Wasserkocher anwerfen, Thermobehälter mit heißem Wasser vorwärmen.' : ''}`, { go: 'plan' });
+  at(s + 0.5, 'start', 'Ausgabestelle aufbauen', `Tisch, Ausgabe getrennt von Müll. ${R.tk === 'hitze' || R.tk === 'warm' ? 'Im Schatten aufbauen.' : 'Windgeschützt und möglichst unter Dach.'} Hände waschen oder desinfizieren, Handschuhe an. Heißgetränke ansetzen (Rezeptkarten liegen in den Boxen). Nur Trinkwasser, je Stromkreis nur ein Heizgerät, Kabeltrommel ganz abrollen. Ein Wasserkocher schafft ca. 20 l pro Stunde.`);
   at(s + 0.75, 'info', 'Lage melden', 'Kurz an die Einsatzleitung: Verpflegung steht, wie viele Personen, wo die Ausgabe ist.');
   for (let t = s + 2; t < e - 0.5; t += 2) at(t, 'loop', 'Runde machen', 'Getränke nachfüllen, Thermobehälter prüfen (heiß halten), Müll leeren, Bestand im Blick: was geht zur Neige?');
+  for (let t = s + 4.5; t < e - 0.5; t += 4) at(t, 'loop', 'Kaffee frisch ansetzen', 'Kaffee steht seit etwa 4 Stunden: Reste weggießen, Thermobehälter ausspülen, frisch ansetzen.');
   const meals = []; for (let day = 0; day * 24 < e; day++) [[7.5, 'Frühstück'], [12.5, 'Mittag'], [18.5, 'Abend'], [2, 'Nacht']].forEach(([t0, n]) => { const t = t0 + day * 24; if (t > s + 1.5 && t < e - 0.25 && (n !== 'Nacht' || R.H >= 8)) meals.push([t, n]); });
   meals.forEach(([t, n]) => {
     const opts = vpMealOpts(n, R.tk), typ = opts[0]?.[1]?.[0]?.[3], src = vpSrc().filter(x => x.typ === typ), vl = src.length ? Math.min(...src.map(x => Number(x.vl) || 0)) : 0;
