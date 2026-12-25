@@ -4,10 +4,24 @@ import hmac
 import json
 import os
 import threading
+import time
 import urllib.error
 import urllib.request
 import uuid
 from datetime import datetime, timezone
+
+
+with open('/proc/sys/kernel/random/boot_id') as _f:
+    BOOT = _f.read().strip()
+
+
+def real_ts(e):
+    """Ereignis zum Senden vorbereiten. Der Pi hat keine Uhr mit Batterie: Stimmte die Uhrzeit beim Ereignis noch nicht,
+    wird sie aus der Laufzeit nachgerechnet, solange der Pi nicht neu gestartet wurde."""
+    out = {k: v for k, v in e.items() if k not in ('boot', 'lauf')}
+    if e.get('boot') == BOOT:
+        out['ts'] = iso(time.time() - time.monotonic() + e['lauf'])
+    return out
 
 
 def iso(ts):
@@ -45,7 +59,7 @@ class Server:
 
     def add(self, typ, ts, **kw):
         with self.lock:
-            self.queue.append({'eid': str(uuid.uuid4()), 't': typ, 'ts': iso(ts), **kw})
+            self.queue.append({'eid': str(uuid.uuid4()), 't': typ, 'ts': iso(ts), 'boot': BOOT, 'lauf': ts - time.time() + time.monotonic(), **kw})
             save_json(self.qfile, self.queue)
         self.wake.set()
 
@@ -65,9 +79,9 @@ class Server:
             return {'error': 'Diese Person ist nicht freigeschaltet.'}
         try:
             r = self.call('regal_login', {'p_token': self.token, 'p_uid': uid, 'p_pin': pin})
-        except urllib.error.HTTPError:
-            return {'error': 'Der Server lehnt die Anmeldung ab.'}
-        except (OSError, ValueError):
+        except (OSError, ValueError) as e:              # Netz weg oder Server gestört (5xx)
+            if isinstance(e, urllib.error.HTTPError) and e.code < 500:
+                return {'error': 'Der Server lehnt die Anmeldung ab.'}
             c = self.pins.get(uid)
             if not c or c['stand'] != p.get('stand'):
                 return {'error': 'Kein Netz. Ohne Netz geht nur, wer sich hier schon einmal angemeldet hat.'}
@@ -82,7 +96,7 @@ class Server:
 
     def sync(self, status=None):
         with self.lock:
-            batch = self.queue[:200]
+            batch = [real_ts(e) for e in self.queue[:200]]
         try:
             res = self.call('regal_sync', {'p_token': self.token, 'p_events': batch, 'p_status': status, 'p_rev': self.data['rev']})
         except urllib.error.HTTPError as e:

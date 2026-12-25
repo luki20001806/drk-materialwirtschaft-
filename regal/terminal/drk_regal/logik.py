@@ -46,6 +46,7 @@ class Logik:
         self.heard = start              # letztes Signal von irgendeinem Gerät
         self.unknown = {}               # tag -> (zuletzt, dBm, in Bewegung)
         self.fault, self.deaf = '', False
+        self.alive = None               # Empfänger zuletzt erfolgreich (neu) gestartet
 
     def assign(self, tag, cal, state=None):
         """Zugeordneten Tag übernehmen. Neuer cal-Zeitstempel = neu einlernen."""
@@ -84,9 +85,13 @@ class Logik:
         for k in [k for k, v in self.unknown.items() if now - v[0] > 60]:
             del self.unknown[k]
         if now - self.heard > DEAF_S:
-            self.fault, self.deaf = 'Empfänger hört nichts', True
-            return ev
-        if self.deaf:                                           # nach einer Störung allen Tags wieder volle Zeit geben
+            # Startet der Empfänger immer wieder sauber und bleibt es trotzdem still, sind die letzten Boxen wirklich weg.
+            # Das gilt nur bei wenigen Boxen (zum Beispiel in der Probe). Ein ganzes volles Regal verschwindet nicht lautlos.
+            quiet = self.alive is not None and self.alive - self.heard > MASS_S and sum(bool(t.inside) for t in self.tags.values()) < MASS_MIN
+            if not quiet:
+                self.fault, self.deaf = 'Empfänger hört nichts', True
+                return ev
+        elif self.deaf:                                         # nach einer Störung allen Tags wieder volle Zeit geben
             self.deaf, self.start = False, now
         lost = {t.tag for t in self.tags.values() if now - max(t.last or 0, self.start) > LOST_S}
         inside = [t for t in self.tags.values() if t.inside]

@@ -13,7 +13,7 @@ HEIM=$(getent passwd "$NUTZER" | cut -d: -f6)
 
 echo "1/5 Programme installieren"
 apt-get update -q
-apt-get install -y -q python3 python3-bleak python3-gpiozero python3-lgpio bluez openocd chromium
+apt-get install -y -q python3 python3-bleak python3-gpiozero python3-lgpio bluez openocd chromium curl
 
 echo "2/5 I2C (NFC-Leser) einschalten, automatische Anmeldung am Desktop"
 raspi-config nonint do_i2c 0
@@ -63,7 +63,7 @@ cat > /opt/drk-regal/anzeige.sh <<'X'
 # Wartet auf das Terminal-Programm und zeigt es im Vollbild. Startet die Anzeige neu, falls sie abstürzt.
 until curl -s -o /dev/null http://127.0.0.1:8080/; do sleep 1; done
 while true; do
-  chromium http://127.0.0.1:8080/ --kiosk --noerrdialogs --disable-infobars --no-first-run --password-store=basic --disable-pinch --overscroll-history-navigation=0 --user-data-dir="$HOME/.config/drk-regal-anzeige"
+  chromium http://127.0.0.1:8080/ --kiosk --noerrdialogs --disable-infobars --no-first-run --password-store=basic --disable-pinch --lang=de --disable-features=Translate --overscroll-history-navigation=0 --user-data-dir="$HOME/.config/drk-regal-anzeige"
   sleep 3
 done
 X

@@ -17,7 +17,7 @@ def decode(mfr):
     return None
 
 
-async def run(on_signal, stop, is_deaf):
+async def run(on_signal, stop, is_deaf, on_start):
     """Dauerhaft lauschen. Hört der Empfänger nichts mehr, wird er neu gestartet."""
     from bleak import BleakScanner
 
@@ -27,9 +27,10 @@ async def run(on_signal, stop, is_deaf):
     while not stop.is_set():
         try:
             async with BleakScanner(cb, bluez={'filters': {'DuplicateData': True, 'Transport': 'le'}}):
-                for _ in range(1800):                   # nach 30 Minuten vorsorglich neu starten
+                on_start()
+                for n in range(1800):                   # nach 30 Minuten vorsorglich neu starten
                     await asyncio.sleep(1)
-                    if stop.is_set() or is_deaf():
+                    if stop.is_set() or n > 30 and is_deaf():      # nach jedem Neustart erst eine halbe Minute lauschen
                         break
         except Exception as e:                          # z. B. Bluetooth noch nicht bereit
             log.warning('Bluetooth: %s', e)

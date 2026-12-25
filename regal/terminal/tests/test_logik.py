@@ -84,3 +84,14 @@ def test_nfc_rahmen():
     body = bytes.fromhex('D54B0101004400 07 04A1B2C3D4E5F6'.replace(' ', '')); f = b'\0\0\xff' + bytes([len(body), -len(body) & 255]) + body + bytes([-sum(body) & 255, 0])
     p = nfc.parse(f + b'\0' * 8); assert p[7:7 + p[6]].hex().upper() == '04A1B2C3D4E5F6'
     assert nfc.parse(f[:-3] + b'\x01\x02\x03') is None
+
+def test_alle_drei_boxen_der_probe_weg_und_kein_fremdes_signal():
+    s = Sim(3); s.run(120); s.db = dict.fromkeys(s.db); s.l.alive = 0
+    assert s.run(600, foreign=False) == []; assert s.l.fault          # könnte auch der Empfänger sein
+    for _ in range(12): s.l.alive = s.t; s.run(30, foreign=False)
+    assert s.l.fault == '' and all(t.inside is False for t in s.l.tags.values())
+
+def test_volles_regal_verschwindet_nicht_lautlos():
+    s = Sim(); s.run(120); s.db = dict.fromkeys(s.db)
+    for _ in range(60): s.l.alive = s.t; assert s.run(30, foreign=False) == []
+    assert s.l.fault

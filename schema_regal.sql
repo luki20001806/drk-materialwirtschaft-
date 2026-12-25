@@ -150,7 +150,7 @@ begin
     -- 'used': länger als die Karenzzeit draußen -> Box auf die Kontrollliste "Nach Einsatz"
     select data into b from docs where col = 'boxes' and id = t->>'box' for update;
     if b is null or jsonb_typeof(b->'post') = 'object' then return; end if;
-    select left(data->>'name', 80) into why from docs where col = 'missions' and (data->>'active') = 'true' limit 1;
+    select left(data->>'name', 80) into why from docs where col = 'missions' and (data->>'active') = 'true' order by updated_at desc limit 1;
     why := coalesce(nullif(why, ''), nullif(zweck, ''), nullif(t->>'zweck', ''), 'Regal verlassen');
     who := coalesce(who, nullif(t->>'wer', ''));
     update docs set updated_at = clock_timestamp(), data = b || jsonb_build_object(
@@ -171,8 +171,9 @@ begin
         l := l || jsonb_build_object('n', case when ist >= soll then '' else ist::text end);
         b := jsonb_set(b, array['lines', i::text], l);
       end if;
-      if coalesce(l->>'n', '') <> '' and (l->>'n')::numeric < soll then
-        missing := true; fehlt := fehlt || case when fehlt = '' then '' else ', ' end || (l->>'i') || ' ' || (l->>'n') || ' statt ' || soll; end if;
+      ist := substring(l->>'n' from '(?:^|\s)(\d+)')::numeric;                -- leer = vollständig
+      if ist < soll then
+        missing := true; fehlt := fehlt || case when fehlt = '' then '' else ', ' end || (l->>'i') || ' ' || ist || ' statt ' || soll; end if;
     end loop;
     txt := case when jsonb_typeof(b->'post') = 'object'
       then 'Nach Einsatz kontrolliert' || case when missing then ', Fehlendes auf Einkaufsliste' else ': vollständig' end || ' · ' || coalesce(b->'post'->>'why', '')
@@ -255,7 +256,7 @@ begin
                   'chk', data->'chk', 'post', data->'post', 'lines', data->'lines')), '[]') from docs where col = 'boxes' and data->>'vp' = 'true'),
       'tags', (select coalesce(jsonb_agg(data), '[]') from docs where col = 'regal' and data->>'art' in ('tag', 'nfc')),
       'people', v_leute,
-      'einsatz', (select left(data->>'name', 80) from docs where col = 'missions' and (data->>'active') = 'true' limit 1),
+      'einsatz', (select left(data->>'name', 80) from docs where col = 'missions' and (data->>'active') = 'true' order by updated_at desc limit 1),
       'verlauf', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from (select ts, wer, was, nr, txt from regal_log order by ts desc, id desc limit 60) x));
   end if;
   return r;

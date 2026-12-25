@@ -519,6 +519,7 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
   .v3scene{height:420px}.v3w{flex-wrap:nowrap!important;overflow-x:auto}.v3w .chip{flex:none}.v3facts{grid-template-columns:repeat(2,minmax(0,1fr))}.v3facts>div:nth-child(2){border-right:0}.v3tip{display:none}
   .vstep{grid-template-columns:22px 56px minmax(0,1fr);padding:10px 12px;gap:8px}}
 
+#rpA,#rpB{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .vps.rgo{background:#fff1d6;color:#8a4b00}.vps.rgi{background:var(--okb,#e3f3e8);color:var(--ok)}
 .rgd{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rgd>div{flex:1 1 240px}.rgd select{width:auto}.rgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.rgg .li select{width:auto;max-width:60%}
 @media(max-width:800px){.rgg{grid-template-columns:minmax(0,1fr)}}
@@ -2002,7 +2003,7 @@ function rgInto(el) {
   el.querySelectorAll('[data-rc]').forEach(x => x.onclick = () => { const t = S.regal.find(r => r.id === x.dataset.rc); Object.assign(t, { cal: new Date().toISOString(), in: null }); put('regal', t, 0); toast('Box 1 Minute am Platz stehen lassen, dann ist sie eingelernt.'); render(); });
   el.querySelectorAll('[data-rd]').forEach(x => x.onclick = async () => { if (await ask('Tag von der Box lösen? Er kann danach neu zugeordnet werden.')) { await del('regal', x.dataset.rd); render(); } });
   el.querySelectorAll('[data-rx]').forEach(x => x.onclick = async () => { if (!await ask('Terminal entfernen? Sein Schlüssel wird sofort ungültig. Die Zuordnung der Tags bleibt.')) return;
-    const { error } = await APPAUTH.sb.rpc('regal_weg', { p_id: x.dataset.rx.slice(2) }); if (error) { toast('Entfernen fehlgeschlagen: ' + error.message); return; } S.regal = S.regal.filter(r => r.id !== x.dataset.rx); local(); render(); });
+    const { error } = await APPAUTH.sb.rpc('regal_weg', { p_id: x.dataset.rx.slice(2) }); if (error) { toast('Entfernen fehlgeschlagen: ' + rgErr(error)); return; } S.regal = S.regal.filter(r => r.id !== x.dataset.rx); local(); render(); });
   $('rgQr').onclick = () => rgQrPdf(boxes);
   $('rgPin') && ($('rgPin').onclick = rgPinDlg); $('rgLog').onclick = rgLogDlg;
   $('rgNew') && ($('rgNew').onclick = rgNewDlg);
@@ -2013,7 +2014,7 @@ async function rgPinDlg() {
   const M = adm ? (await APPAUTH.sb.from('members').select('user_id,name').order('name')).data || [] : [];
   $('dlgIn').innerHTML = `<div class="hd"><h3>Meine PIN fürs Regal-Terminal</h3><button class="s" id="rpX">Schließen</button></div>
     <div class="bd"><p style="margin-top:0">Mit dieser PIN meldest du dich am Terminal an. So steht im Verlauf, wer welche Box mitgenommen oder geprüft hat.</p>
-      <label for="rpA">PIN (4 bis 8 Ziffern)</label><input type="password" id="rpA" style="width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" inputmode="numeric" maxlength="8" autocomplete="off"><label for="rpB">PIN wiederholen</label><input type="password" id="rpB" style="width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" inputmode="numeric" maxlength="8" autocomplete="off">
+      <label for="rpA">PIN (4 bis 8 Ziffern)</label><input type="password" id="rpA" inputmode="numeric" maxlength="8" autocomplete="off"><label for="rpB">PIN wiederholen</label><input type="password" id="rpB" inputmode="numeric" maxlength="8" autocomplete="off">
       <p class="hint" id="rpE">Nimm nicht die PIN deiner Bankkarte oder deines Handys.</p>
       ${adm ? `<h3>PIN und NFC-Karte einer Person löschen</h3><div class="row"><select id="rpM"><option value="">Person wählen …</option>${M.map(m => `<option value="${esc(m.user_id)}">${esc(m.name)}</option>`).join('')}</select><button id="rpD">Löschen</button></div>` : ''}</div>
     <div class="ft"><span class="sp"></span><button class="p" id="rpOk">PIN speichern</button></div>`;
@@ -2037,13 +2038,13 @@ async function rgLogDlg() {
 function rgNewDlg() {
   const d = $('dlg'); d.onclose = null;
   $('dlgIn').innerHTML = `<div class="hd"><h3>Regal-Terminal anlegen</h3><button class="s" id="rnX">Schließen</button></div>
-    <div class="bd"><label for="rnN">Name</label><input type="text" id="rnN" value="Lagerregal" maxlength="60"><p class="hint">Danach wird die Datei <b>drk-regal.json</b> heruntergeladen. Sie enthält den Schlüssel des Terminals und gehört auf dessen Speicherkarte (siehe Bauanleitung). Nicht weitergeben. Geht sie verloren, einfach ein neues Terminal anlegen.</p></div>
+    <div class="bd"><label for="rnN">Name</label><input type="text" id="rnN" value="Lagerregal" maxlength="60"><p class="hint">Danach wird die Datei <b>drk-regal.json</b> heruntergeladen. Sie enthält den Schlüssel des Terminals und gehört auf dessen Speicherkarte (siehe Bauanleitung). Nicht weitergeben. Geht sie verloren, einfach ein neues Terminal anlegen.</p>${rgDevs().length ? '<p><b>Es gibt schon ein Terminal.</b> Es darf immer nur eines laufen, sonst melden beide dieselben Boxen. Bitte das alte danach entfernen.</p>' : ''}</div>
     <div class="ft"><span class="sp"></span><button id="rnNo">Abbrechen</button><button class="p" id="rnOk">Anlegen und Datei laden</button></div>`;
   $('rnX').onclick = $('rnNo').onclick = () => d.close();
   $('rnOk').onclick = async () => {
     $('rnOk').disabled = true;
     const { data, error } = await APPAUTH.sb.rpc('regal_neu', { p_name: $('rnN').value });
-    if (error) { $('rnOk').disabled = false; toast(/PGRST202|find the function/i.test((error.code || '') + error.message) ? 'Bitte zuerst schema_regal.sql in Supabase ausführen.' : 'Anlegen fehlgeschlagen: ' + error.message); return; }
+    if (error) { $('rnOk').disabled = false; toast(rgErr(error)); return; }
     const C = window.APP_CONFIG, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ url: C.supabaseUrl, key: C.supabaseKey, token: data.token }, null, 2)], { type: 'application/json' })); a.download = 'drk-regal.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     d.close(); toast('Terminal angelegt. Die Datei drk-regal.json liegt in deinen Downloads.');
   };

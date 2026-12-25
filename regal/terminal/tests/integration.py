@@ -80,10 +80,10 @@ for n in (3, 4, 5): sig[f'A1B2C3{n:02X}'][:2] = [None, 1]
 time.sleep(1); wait(lambda: all(box(n)['post'] for n in (3, 4, 5)), 40, 'post'); b = box(3)
 assert b['post']['why'] == 'Hochwasser Ermstal' and b['ev'][-1]['by'] == 'Anna Beispiel' and b['post']['by'] == 'Anna Beispiel (Regal)' and tag(3)['wer'] == 'Anna Beispiel' and tag(3)['in'] is False and not box(6)['post']; print('Verlassen -> automatisch prüfen, mit Name ok')
 # Ohne Anmeldung mitgenommen, danach nachgetragen. Auffüllen löst keine Prüfung aus.
-T.take = None; sig['A1B2C307'][0], b7 = None, sig['A1B2C307'][0]; wait(lambda: tag(7)['in'] is False, 20, 'Box 7 weg'); assert tag(7)['wer'] == '' and LOGIN('Ben', '80215')['ok']
+T.takes = []; sig['A1B2C307'][0], b7 = None, sig['A1B2C307'][0]; wait(lambda: tag(7)['in'] is False, 20, 'Box 7 weg'); assert tag(7)['wer'] == '' and LOGIN('Ben', '80215')['ok']
 assert http('/api/claim', dict(box='mkbox07ab', zweck='Einsatz'))['ok'] and http('/api/claim', dict(box='mkbox07ab', zweck='x'))['code'] == 400; wait(lambda: tag(7)['wer'] == 'Ben Muster', 15, 'nachgetragen')
 sig['A1B2C307'][0] = b7
-assert http('/api/take', dict(zweck='Auffüllen oder umräumen', still=True))['ok']; sig['A1B2C308'][0], b8 = None, sig['A1B2C308'][0]; wait(lambda: tag(8)['in'] is False, 20, 'Box 8 weg'); time.sleep(6); assert not box(8)['post'], 'Auffüllen darf keine Prüfung auslösen'; sig['A1B2C308'][0] = b8; T.take = None
+assert http('/api/take', dict(zweck='Auffüllen oder umräumen', still=True))['ok']; sig['A1B2C308'][0], b8 = None, sig['A1B2C308'][0]; wait(lambda: tag(8)['in'] is False, 20, 'Box 8 weg'); time.sleep(6); assert not box(8)['post'], 'Auffüllen darf keine Prüfung auslösen'; sig['A1B2C308'][0] = b8; T.takes = []
 wait(lambda: tag(8)['in'] is True and tag(7)['in'] is True, 20, 'zurück'); print('Nachtragen und Auffüllen ok')
 # NFC-Karte: anlernen, abmelden, mit Karte anmelden
 assert http('/api/karte', dict(karte='04AABBCC'))['ok']; wait(lambda: any(p.get('karte') for p in T.srv.data['people']), 15, 'Karte'); OUT(); n0 = T.scan_n; T.on_uid('04AABBCC'); assert T.scan_n == n0 and http('/api/state')['user']['name'] == 'Ben Muster'; print('NFC-Karte ok')
@@ -102,6 +102,8 @@ assert not next(x for x in http('/api/state')['boxes'] if x['id'] == 'mkbox03ab'
 stub = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), 'server_stub.py'), DSN, '8099'])
 time.sleep(1); T.srv.wake.set(); wait(lambda: not box(3)['post'], 25, 'nachgeliefert'); b = box(3)
 assert b['lines'][0]['n'] == '0' and b['chkBy'] == 'Ben Muster' and b['ev'][-1]['t'] == 'Nach Einsatz kontrolliert, Fehlendes auf Einkaufsliste · Hochwasser Ermstal', b; print('Offline-Kontrolle nachgeliefert ok')
+q.execute("update docs set data = jsonb_set(data, '{lines,1,n}', '\"0 Pkg\"') where id='mkbox05ab'")          # alter Eintrag mit Text darf die Kontrolle nicht verhindern
+rpc(None, "select regal_sync(%s, %s)", dev['token'], json.dumps([{'eid': '44444444-4444-4444-4444-444444444444', 't': 'check', 'ts': '2026-12-24T00:00:00Z', 'box': 'mkbox05ab', 'ist': {}, 'names': {}, 'uid': U['Cem']}])); assert box(5)['chkBy'] == 'Cem Test'
 n = len(box(3)['ev']); ev = {'eid': '11111111-1111-1111-1111-111111111111', 't': 'check', 'ts': '2026-12-24T00:00:00Z', 'box': 'mkbox04ab', 'ist': {}, 'names': {}, 'uid': U['Cem'], 'by': 'gelogen'}
 fake = {**ev, 'eid': '33333333-3333-3333-3333-333333333333', 'uid': None, 'by': 'Anna Beispiel'}
 for _ in range(2): rpc(None, "select regal_sync(%s, %s)", dev['token'], json.dumps([ev, fake, {'eid': '22222222-2222-2222-2222-222222222222', 't': 'check', 'ts': 'kaputt'}]))
