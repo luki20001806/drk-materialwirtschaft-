@@ -66,7 +66,7 @@ function draw(force) {
   const L = S.boxes.filter(b => !filt || (filt === 'post' ? b.post : b.in === (filt === 'in'))), G = {};
   L.sort((a, b) => a.nr.localeCompare(b.nr, 'de', { numeric: true })).forEach(b => (G[b.frn || 'Ohne Standort'] ||= []).push(b));
   $('act').innerHTML = '';
-  $('m').innerHTML = Object.keys(G).sort((a, b) => a.localeCompare(b, 'de')).map(g => `<h2>${esc(g)}</h2><div class="g">${G[g].map(b => `<button class="b ${b.post ? 'post' : b.in === false ? 'out' : ''}" style="--c:${COL[b.col] || COL.grau}" data-b="${esc(b.id)}"><b>${esc(b.nr)}</b><span>${esc(b.title)}</span><div>${pills(b)}</div></button>`).join('')}</div>`).join('')
+  $('m').innerHTML = Object.keys(G).sort((a, b) => /rollwagen/i.test(b) - /rollwagen/i.test(a) || a.localeCompare(b, 'de', { numeric: true })).map(g => `<h2>${esc(g)}</h2><div class="g">${G[g].map(b => `<button class="b ${b.post ? 'post' : b.in === false ? 'out' : ''}" style="--c:${COL[b.col] || COL.grau}" data-b="${esc(b.id)}"><b>${esc(b.nr)}</b><span>${esc(b.title)}</span><div>${pills(b)}</div></button>`).join('')}</div>`).join('')
     || `<p class="hint">${S.boxes.length ? (filt === 'post' ? 'Nichts zu prüfen.' : 'Keine Box in dieser Auswahl.') : 'Noch keine Boxen geladen.'}</p>`;
 }
 function drawBox() {

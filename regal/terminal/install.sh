@@ -61,9 +61,10 @@ echo "5/5 Vollbild-Anzeige beim Start"
 cat > /opt/drk-regal/anzeige.sh <<'X'
 #!/bin/bash
 # Wartet auf das Terminal-Programm und zeigt es im Vollbild. Startet die Anzeige neu, falls sie abstürzt.
+# Mit einer Tastatur beendet Alt+F4 die Anzeige, dann kommt der Desktop.
 until curl -s -o /dev/null http://127.0.0.1:8080/; do sleep 1; done
 while true; do
-  chromium http://127.0.0.1:8080/ --kiosk --noerrdialogs --disable-infobars --no-first-run --password-store=basic --disable-pinch --lang=de --disable-features=Translate --overscroll-history-navigation=0 --user-data-dir="$HOME/.config/drk-regal-anzeige"
+  chromium http://127.0.0.1:8080/ --kiosk --noerrdialogs --disable-infobars --no-first-run --password-store=basic --disable-pinch --lang=de --disable-features=Translate --overscroll-history-navigation=0 --user-data-dir="$HOME/.config/drk-regal-anzeige" && break
   sleep 3
 done
 X

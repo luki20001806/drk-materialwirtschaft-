@@ -80,7 +80,9 @@ def shell():
 
 def bar():
     """Haltebügel: sitzt quer hinter dem Display und klemmt es gegen die Frontplatte. 2 Stück."""
-    foot, t = 9.4 - PLATE - .4, 5      # 0,4 mm Luft für ein Stück Moosgummi oder Filz
+    # Glas 0,7 mm dick in der 1,4 mm tiefen Vertiefung: Laschen des Displays enden bei z = 0,7 + 14,92 - 8,5 + 3,0 = 10,12.
+    # 0,3 mm mehr, damit zuerst die Füße aufsitzen und das Display geklemmt wird.
+    foot, t = 10.12 - PLATE + .3, 5
     b = rbox(-59, -6, 0, 118, 12, t, 2)
     for x in (-59, 52.2): b = b.union(rbox(x, -6, t - .01, 6.8, 12, foot, 1.5))
     for x in (-35.355, 35.355): b = b.cut(cq.Workplane('XY', origin=(x, 0, -1)).slot2D(8, 3.4).extrude(9))
