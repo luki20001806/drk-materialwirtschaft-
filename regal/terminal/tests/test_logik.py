@@ -95,3 +95,12 @@ def test_volles_regal_verschwindet_nicht_lautlos():
     s = Sim(); s.run(120); s.db = dict.fromkeys(s.db)
     for _ in range(60): s.l.alive = s.t; assert s.run(30, foreign=False) == []
     assert s.l.fault
+
+def test_langsame_aenderung_wird_mitgelernt():
+    s = Sim(4); s.run(120); b = s.l.tags['T1'].base0
+    for _ in range(40): s.db['T1'] -= .3; assert s.run(7200) == []          # 12 dB schwächer über gut 3 Tage
+    assert b - 6 <= s.l.tags['T1'].base < b - 5
+    s.moves['T1'] += 1; s.db['T1'] = None; assert ('out', 'T1') in s.run(300)
+
+def test_alter_speicherstand_ohne_base0():
+    l = Logik(600, 0); l.assign('A', 'c', dict(base=-60, inside=True, since=0, used=False, cal='c')); assert l.tags['A'].base0 == -60

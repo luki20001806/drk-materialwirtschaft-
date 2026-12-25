@@ -68,6 +68,8 @@ assert LOGIN('Ben', '80215')['code'] == 400, 'gesperrt nach 5 Fehlversuchen'; q.
 assert denied(lambda: rpc(None, "select regal_login('falsch', %s, '4711')", U['Anna']))
 assert LOGIN('Ben', '80215')['ok'] and http('/api/state')['user']['name'] == 'Ben Muster'; OUT(); assert LOGIN('Anna', '4711')['ok']; print('Anmeldung ok')
 assert http('/api/assign', dict(box='mkbox00ab', tag='A1B2C300'), ct='text/plain') == {'code': 400}
+try: urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8080/api/state', headers={'Host': 'fremd.example'})); raise SystemExit('FEHLT: fremder Hostname abgewiesen')
+except urllib.error.HTTPError as e: assert e.code == 403
 for n in range(len(boxes)): assert http('/api/assign', dict(box=f'mkbox{n:02d}ab', tag=f'A1B2C3{n:02X}'))['ok']
 wait(lambda: tag(len(boxes) - 1) and tag(len(boxes) - 1).get('in') is True and tag(0)['in'] is True, 40, 'eingelernt'); print('Zuordnen und Einlernen ok')
 wait(lambda: any(n['tag'] == f'A1B2C3{len(boxes):02X}' for n in (one("select data->'neu' from docs where id like 'g-%%'") or [])), 20, 'neuer Tag in App')

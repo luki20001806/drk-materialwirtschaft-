@@ -10,6 +10,8 @@ WorkingDirectory=/opt/drk-regal
 Environment=LG_WD=/var/lib/drk-regal
 ExecStart=/usr/bin/python3 -m drk_regal.main
 StateDirectory=drk-regal
+StateDirectoryMode=0700
+UMask=0077
 Restart=always
 RestartSec=5
 NoNewPrivileges=true

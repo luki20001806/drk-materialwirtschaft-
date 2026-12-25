@@ -19,12 +19,15 @@ MOVED_S = 900         # Bewegung gilt so lange als Anlass
 CAL_S = 60            # Dauer des Einlernens
 DEAF_S = 120          # gar kein Bluetooth-Signal von irgendwem = Empfänger gestört
 MASS_MIN = 4          # verschwinden mindestens so viele Boxen, und zwar alle gleichzeitig, ist eher der Funk gestört ...
+DRIFT_S = 86400       # so träge folgt der eingelernte Wert langsamen Änderungen (Batterie, Kälte, umgestellte Nachbarboxen) ...
+DRIFT_DB = 6          # ... und höchstens so weit
 MASS_S = 900          # ... dann erst nach dieser Zeit melden
 
 
 class Tag:
-    def __init__(self, tag, base=None, inside=None, since=0.0, used=False, cal=''):
+    def __init__(self, tag, base=None, inside=None, since=0.0, used=False, cal='', base0=None):
         self.tag, self.base, self.inside, self.since, self.used, self.cal = tag, base, inside, since, used, cal
+        self.base0 = base if base0 is None else base0       # Wert vom Einlernen
         self.rx = deque(maxlen=400)     # (Zeit, dBm)
         self.last = None                # zuletzt gehört
         self.moves = None
@@ -46,6 +49,7 @@ class Logik:
         self.heard = start              # letztes Signal von irgendeinem Gerät
         self.unknown = {}               # tag -> (zuletzt, dBm, in Bewegung)
         self.fault, self.deaf = '', False
+        self.last_tick = None
         self.alive = None               # Empfänger zuletzt erfolgreich (neu) gestartet
 
     def assign(self, tag, cal, state=None):
@@ -82,6 +86,7 @@ class Logik:
     def tick(self, now):
         """Liefert Ereignisse: ('in'|'out'|'used', tag, Zeitpunkt)."""
         ev = []
+        dt, self.last_tick = min(5, now - (self.last_tick or now)), now
         for k in [k for k, v in self.unknown.items() if now - v[0] > 60]:
             del self.unknown[k]
         if now - self.heard > DEAF_S:
@@ -103,7 +108,7 @@ class Logik:
                     t.cal_from = t.cal_from or now
                     lv = t.level(now, CAL_S)
                     if now - t.cal_from >= CAL_S and lv is not None:
-                        t.base = lv; self._set(t, True, now, ev)
+                        t.base = t.base0 = lv; self._set(t, True, now, ev)
                 else:
                     t.cal_from = None
                 continue
@@ -112,6 +117,9 @@ class Logik:
             weak = lv is not None and lv < t.base - WEAK_DB
             t.near_from = (t.near_from or now) if near else None
             t.weak_from = (t.weak_from or now) if weak else None
+            if t.inside and near:
+                b = t.base + (lv - t.base) * dt / DRIFT_S
+                t.base = min(max(b, t.base0 - DRIFT_DB), t.base0 + DRIFT_DB)
             if t.inside is not False:
                 gone = t.tag in lost and (not mass or now - max(t.last or 0, self.start) > MASS_S)
                 moved = t.moved is not None and now - t.moved < MOVED_S
@@ -136,4 +144,4 @@ class Logik:
         ev.append(('in' if inside else 'out', t.tag, ts))
 
     def state(self):
-        return {k: dict(base=t.base, inside=t.inside, since=t.since, used=t.used, cal=t.cal) for k, t in self.tags.items()}
+        return {k: dict(base=t.base, base0=t.base0, inside=t.inside, since=t.since, used=t.used, cal=t.cal) for k, t in self.tags.items()}

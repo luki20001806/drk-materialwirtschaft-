@@ -76,7 +76,7 @@ function drawBox() {
   $('m').innerHTML = `<div class="top" style="--c:${COL[b.col] || COL.grau}"><b>${esc(b.nr)}</b><div>${esc(b.title)}<small>${esc(b.frn || '')}${b.bat && b.bat < 2.6 ? ' · Batterie im Tag wechseln' : ''}</small>${pills(b)}</div></div>
     ${b.post ? `<p class="hint">War draußen: <b>${esc(b.post.why)}</b>. Kurz prüfen, was fehlt, mit − abziehen. Auf die Zahl tippen = leer.</p>` : ''}
     ${L.map(l => { const h = have(b, l.i2); return `<div class="row ${h < num(l.q) ? 'low' : ''}"><div>${esc(l.i)}<small>Soll ${esc(l.q || '–')}${l.m ? ' · MHD ' + esc(l.m.split('-').reverse().join('.')) : ''}</small></div>${num(l.q) ? `<div class="q"><button data-d="${l.i2}|-1">−</button><button class="n" data-z="${l.i2}">${h}</button><button data-d="${l.i2}|1">+</button></div>` : ''}</div>`; }).join('') || '<p class="hint">Für diese Box ist noch kein Inhalt eingetragen.</p>'}
-    ${b.in === false ? `<p class="hint">${b.wer ? `Mitgenommen von <b>${esc(b.wer)}</b>${b.zweck ? ' · ' + esc(b.zweck) : ''}` : 'Ohne Anmeldung mitgenommen.'}</p>` : ''}
+    ${b.in === false ? `<p class="hint">${b.wer ? `Mitgenommen von <b>${esc(b.wer)}</b>${b.zweck ? ' · ' + esc(b.zweck) : ''}` : 'Ohne Anmeldung mitgenommen.'} Steht die Box doch im Regal, ist wahrscheinlich die Batterie im Funk-Tag leer.</p>` : ''}
     <div class="lnk">${b.in === false && !b.wer ? '<button data-claim>Ich habe sie mitgenommen</button>' : ''}<button data-tag>${b.tag ? 'Funk-Tag tauschen oder neu einlernen' : 'Funk-Tag zuordnen'}</button></div>`;
   $('m').scrollTop = y;
   $('act').innerHTML = `<div class="act"><button data-home>Zurück</button><button class="p" data-save>${low ? `Speichern, ${low} ${low === 1 ? 'fehlt' : 'fehlen'}` : 'Alles da'}</button></div>`;

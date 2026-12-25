@@ -100,7 +100,7 @@ class Terminal:
                 log.info('%s %s', typ, tag)
                 self.report(typ, tag, self.wall(ts))
             st = self.logik.state()
-            if ev or st.keys() != self.saved.keys() or any((v['base'], v['cal']) != (self.saved[k]['base'], self.saved[k]['cal']) for k, v in st.items()):
+            if ev or st.keys() != self.saved.keys() or any(v['cal'] != self.saved[k]['cal'] or v['base0'] != self.saved[k].get('base0') or abs((v['base'] or 0) - (self.saved[k]['base'] or 0)) > 1 for k, v in st.items()):
                 self.saved = {k: {**v, 'since': self.wall(v['since'])} for k, v in st.items()}
                 save_json(self.sfile, self.saved)
         if any(e[0] == 'out' for e in ev):
@@ -317,7 +317,13 @@ class Terminal:
                 self.send_header('Cache-Control', 'no-store'); self.send_header('Content-Length', str(len(body)))
                 self.end_headers(); self.wfile.write(body)
 
+            def own(self):
+                """Nur Aufrufe direkt auf diesem Gerät: Eine fremde Webseite kommt sonst über einen umgebogenen Namen an Namen und Boxen."""
+                return (self.headers.get('Host') or '').split(':')[0] in ('127.0.0.1', 'localhost')
+
             def do_GET(self):
+                if not self.own():
+                    return self.send(403, b'{}')
                 if self.path == '/api/state':
                     return self.send(200, json.dumps(term.state(), ensure_ascii=False).encode())
                 if self.path.split('?')[0] == '/':
@@ -327,7 +333,7 @@ class Terminal:
 
             def do_POST(self):
                 # Nur JSON von der eigenen Seite annehmen, damit keine fremde Webseite hier etwas auslösen kann
-                if self.headers.get('Content-Type') != 'application/json' or int(self.headers.get('Content-Length') or 0) > 20000:
+                if not self.own() or self.headers.get('Content-Type') != 'application/json' or int(self.headers.get('Content-Length') or 0) > 20000:
                     return self.send(400, b'{}')
                 try:
                     r = term.action(self.path, json.loads(self.rfile.read(int(self.headers['Content-Length']))))
