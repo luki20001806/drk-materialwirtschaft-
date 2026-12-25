@@ -18,7 +18,16 @@ src = re.sub(r'<meta name="claude:search"[^>]*>\n', '', src)
 rep('<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>\n',
     '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-180.png">\n<meta name="theme-color" content="#e60005">\n<meta name="apple-mobile-web-app-title" content="DRK Material">\n')
 rep('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>',
-    '<script src="vendor/supabase.js"></script>\n<script src="config.js"></script>\n<script src="shim.js"></script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>')
+    '<script src="vendor/supabase.js"></script>\n<script src="config.js"></script>\n<script src="shim.js"></script>\n<script src="vendor/jspdf.umd.min.js"></script>')
+# Bibliotheken liegen im Repo (vendor/): kein fremder Server kann Code einschleusen, und PDFs gehen auch offline
+rep('<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>', '<script src="vendor/qrcode.js"></script>')
+rep("const B = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';", "const B = 'vendor/';")
+# Sicherheitsregeln für den Browser (Content-Security-Policy): Skripte nur von hier, Daten nur zu Supabase und den Wetterdiensten
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data: blob: https://*.supabase.co; font-src 'self' data:; worker-src 'self' blob:; "
+       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.brightsky.dev https://api.open-meteo.com; "
+       "frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'")
+rep('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">')
 rep('<button class="s" id="install" hidden>Als Desktop-App installieren</button>',
     '<button class="s" id="install" hidden>App installieren</button><button class="s" id="logout" title="Abmelden">Abmelden</button>')
 # map blobs
@@ -281,4 +290,6 @@ css = '''
 R('</style>\n</head>', css + '</style>\n</head>')
 print('3d ok')
 
+# Erscheinungsbild zuletzt, damit es die älteren Regeln überschreibt
+R('</style>\n</head>', mod('design.css') + '</style>\n</head>')
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf8').write(src); print('fertig:', len(src), 'Zeichen')

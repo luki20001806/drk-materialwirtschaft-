@@ -1,7 +1,7 @@
 // Hält die App-Dateien zwischen, damit sie schnell startet und auch bei schlechtem Netz öffnet.
 // Daten kommen immer live vom Server; nur die Programmdateien werden zwischengespeichert.
-const CACHE = 'drk-mat-v2';
-const KEEP = [/^https:\/\/cdnjs\.cloudflare\.com\//, /^https:\/\/cdn\.jsdelivr\.net\//];
+const CACHE = 'drk-mat-v3';
+const KEEP = [];   // alle Bibliotheken liegen jetzt im Repo (vendor/)
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
