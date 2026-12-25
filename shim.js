@@ -1,5 +1,7 @@
 /* Verbindet die App mit Supabase: Anmeldung, Datenbank mit Live-Abgleich, Rollen, Kartenablage.
    Stellt dieselbe Schnittstelle bereit, die die App bisher in Claude genutzt hat (claude.use('db') usw.). */
+// Schutz gegen Einbetten in fremde Seiten (Klick-Täuschung): Die App läuft nur als eigenes Fenster.
+try { if (window.top !== window.self) { window.top.location = window.self.location.href; } } catch (_) { document.documentElement.style.display = 'none'; }
 (() => {
   const C = window.APP_CONFIG || {};
   const configured = C.supabaseUrl && !/DEIN-PROJEKT/.test(C.supabaseUrl) && C.supabaseKey && !/DEIN-ANON/.test(C.supabaseKey);
