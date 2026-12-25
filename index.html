@@ -507,7 +507,7 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
   --fill:light-dark(rgba(118,118,128,.10),rgba(118,118,128,.24));--fill2:light-dark(rgba(118,118,128,.16),rgba(118,118,128,.32));
   --soft:light-dark(#fff1f1,#2c1515);--red:#e60005;--redh:#c50004;--redt:light-dark(#e60005,#ff453a);
   --sh:light-dark(0 1px 2px rgba(0,0,0,.04),0 0 0 transparent);--sh2:light-dark(0 2px 8px rgba(0,0,0,.05),0 0 0 transparent);
-  --glass:light-dark(rgba(255,255,255,.92),rgba(28,28,30,.9));
+  --glass:light-dark(rgba(255,255,255,.985),rgba(28,28,30,.985));
   --ok:light-dark(#1d7d3a,#30d158);--okb:light-dark(#e8f5ec,#0f2e19);--warn:light-dark(#9a5b00,#ffd60a);--warnb:light-dark(#fff4dc,#332a05);
   --bad:light-dark(#c50004,#ff6961);--badb:light-dark(#fdeaea,#3a1414);--info:light-dark(#0a5bb5,#64a8ff);--infob:light-dark(#e8f1fc,#0e2440);
   --r:14px;--rs:10px;
@@ -589,7 +589,7 @@ dialog .hd,dialog .ft{border-color:var(--line)}
   h2{font-size:28px;margin:4px 0 14px}
   .brand .org{font-size:20px}
   #bnav{background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)!important;box-shadow:none!important}
-  #bnav a,#bnav button{font-weight:500!important;font-size:10.5px!important;letter-spacing:-.01em;min-width:0;white-space:nowrap}
+  #bnav a,#bnav button{font-weight:500!important;font-size:10.5px!important;letter-spacing:-.01em;min-width:0;white-space:nowrap;justify-content:flex-start!important;padding-top:8px!important}
   #bnav a.ops.on{background:transparent!important}
   #bsheet .bs{border-radius:18px 18px 0 0}
   #bsheet a{font-weight:500}
@@ -600,6 +600,23 @@ dialog .hd,dialog .ft{border-color:var(--line)}
 .li button.p,.item button.p,tbody button.p,.urow button.p{background:light-dark(#fdeced,#3a1517);color:var(--redt)}
 .li button.p:hover,.item button.p:hover,tbody button.p:hover,.urow button.p:hover{background:light-dark(#fbdcde,#4a1a1d)}
 main>.lb{background:var(--bg)}
+/* Touch-Geräte: Tippflächen mindestens 44 px hoch (Apple-Richtwert) */
+@media(pointer:coarse){
+  button.s,.btn.s{min-height:44px;padding:6px 12px}
+  .chip{min-height:44px}
+  .subnav button,.optabs button{min-height:40px}
+  a.rr{min-height:44px;display:inline-flex;align-items:center}
+  a.back{display:inline-flex;align-items:center;min-height:44px}
+  button.s[aria-label]{min-width:44px}
+  .chk{width:26px;height:26px}
+}
+/* Rote Schrift im dunklen Modus etwas heller, damit sie gut lesbar bleibt */
+.amp2.r .big,.amp.r .big,.tile.alert b,.d,button.d,.vpage.locked .vhead .f,.mh-over,.sn.has{color:var(--redt)}
+/* Handy: Zeilen mit mehreren Knöpfen umbrechen sauber, Knöpfe stehen gemeinsam unter dem Text */
+@media(max-width:700px){
+  .li:has(> button + button){flex-wrap:wrap}
+  .li:has(> button + button) > .t{flex-basis:100%}
+}
 </style>
 </head>
 <body>
