@@ -23,13 +23,13 @@ header{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px)
 .top{padding-top:12px}
 .brand .org{color:var(--redt);font-size:22px;font-weight:700;letter-spacing:-.02em;border-right-color:var(--line)}
 .brand h1{font-size:17px;font-weight:600;color:var(--ink)}
-nav{gap:4px;padding:8px 14px 0}
-nav a{font-weight:500;font-size:15px;color:var(--mute);padding:9px 12px 11px;border-bottom-width:2px;margin-bottom:-1px;transition:color .15s}
-nav a:hover{color:var(--ink)}
-nav a.on{color:var(--ink);border-color:var(--ink)}
-nav a .c{font-weight:600}
-nav a.ops{background:var(--red);color:#fff;border-radius:10px;margin:0 0 6px auto;padding:7px 16px;border:0;font-weight:600;align-self:center}
-nav a.ops.on{background:var(--redh);color:#fff;box-shadow:0 0 0 3px light-dark(rgba(230,0,5,.18),rgba(230,0,5,.35))}
+#nav{gap:4px;padding:8px 14px 0}
+#nav a{font-weight:500;font-size:15px;color:var(--mute);padding:9px 12px 11px;border-bottom-width:2px;margin-bottom:-1px;transition:color .15s}
+#nav a:hover{color:var(--ink)}
+#nav a.on{color:var(--ink);border-color:var(--ink)}
+#nav a .c{font-weight:600}
+#nav a.ops{background:var(--red);color:#fff;border-radius:10px;margin:0 0 6px auto;padding:7px 16px;border:0;font-weight:600;align-self:center}
+#nav a.ops.on{background:var(--redh);color:#fff;box-shadow:0 0 0 3px light-dark(rgba(230,0,5,.18),rgba(230,0,5,.35))}
 main{padding:24px 22px 40px}
 
 /* Karten */
@@ -49,7 +49,7 @@ button.p,.btn.p{background:var(--red);color:#fff;font-weight:600}
 button.p:hover,.btn.p:hover{background:var(--redh)}
 button.d{color:var(--bad)}
 button.s{border-radius:8px}
-button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,a:focus-visible{outline:3px solid light-dark(rgba(0,113,227,.45),rgba(100,168,255,.6));outline-offset:2px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#nav a:focus-visible,a:focus-visible{outline:3px solid light-dark(rgba(0,113,227,.45),rgba(100,168,255,.6));outline-offset:2px}
 .chip{background:var(--fill);border:0}
 .chip.on{background:var(--ink);color:var(--card)}
 
@@ -96,3 +96,6 @@ dialog .hd,dialog .ft{border-color:var(--line)}
   dialog{border-radius:0;box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* In Listen nur getönte Aktionsknöpfe, damit nicht jede Zeile rot leuchtet */
+.li button.p,.item button.p,tbody button.p,.urow button.p{background:light-dark(#fdeced,#3a1517);color:var(--redt)}
+.li button.p:hover,.item button.p:hover,tbody button.p:hover,.urow button.p:hover{background:light-dark(#fbdcde,#4a1a1d)}

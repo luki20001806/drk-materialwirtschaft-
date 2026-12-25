@@ -2,7 +2,9 @@
 // Daten kommen immer live vom Server; nur die Programmdateien werden zwischengespeichert.
 const CACHE = 'drk-mat-v3';
 const KEEP = [];   // alle Bibliotheken liegen jetzt im Repo (vendor/)
-self.addEventListener('install', e => self.skipWaiting());
+// Beim Installieren alles Nötige vorab laden, damit die App samt PDF-Erzeugung auch ohne Netz startet
+const CORE = ['./', 'index.html', 'shim.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'vendor/supabase.js', 'vendor/jspdf.umd.min.js', 'vendor/qrcode.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'bad-urach.webp', 'bad-urach.json'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'no-cache' })).catch(() => {}))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);

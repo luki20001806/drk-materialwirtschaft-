@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>DRK- Materialwirtschaft</title>
+<title>DRK Materialwirtschaft</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -523,13 +523,13 @@ header{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px)
 .top{padding-top:12px}
 .brand .org{color:var(--redt);font-size:22px;font-weight:700;letter-spacing:-.02em;border-right-color:var(--line)}
 .brand h1{font-size:17px;font-weight:600;color:var(--ink)}
-nav{gap:4px;padding:8px 14px 0}
-nav a{font-weight:500;font-size:15px;color:var(--mute);padding:9px 12px 11px;border-bottom-width:2px;margin-bottom:-1px;transition:color .15s}
-nav a:hover{color:var(--ink)}
-nav a.on{color:var(--ink);border-color:var(--ink)}
-nav a .c{font-weight:600}
-nav a.ops{background:var(--red);color:#fff;border-radius:10px;margin:0 0 6px auto;padding:7px 16px;border:0;font-weight:600;align-self:center}
-nav a.ops.on{background:var(--redh);color:#fff;box-shadow:0 0 0 3px light-dark(rgba(230,0,5,.18),rgba(230,0,5,.35))}
+#nav{gap:4px;padding:8px 14px 0}
+#nav a{font-weight:500;font-size:15px;color:var(--mute);padding:9px 12px 11px;border-bottom-width:2px;margin-bottom:-1px;transition:color .15s}
+#nav a:hover{color:var(--ink)}
+#nav a.on{color:var(--ink);border-color:var(--ink)}
+#nav a .c{font-weight:600}
+#nav a.ops{background:var(--red);color:#fff;border-radius:10px;margin:0 0 6px auto;padding:7px 16px;border:0;font-weight:600;align-self:center}
+#nav a.ops.on{background:var(--redh);color:#fff;box-shadow:0 0 0 3px light-dark(rgba(230,0,5,.18),rgba(230,0,5,.35))}
 main{padding:24px 22px 40px}
 
 /* Karten */
@@ -549,7 +549,7 @@ button.p,.btn.p{background:var(--red);color:#fff;font-weight:600}
 button.p:hover,.btn.p:hover{background:var(--redh)}
 button.d{color:var(--bad)}
 button.s{border-radius:8px}
-button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,a:focus-visible{outline:3px solid light-dark(rgba(0,113,227,.45),rgba(100,168,255,.6));outline-offset:2px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#nav a:focus-visible,a:focus-visible{outline:3px solid light-dark(rgba(0,113,227,.45),rgba(100,168,255,.6));outline-offset:2px}
 .chip{background:var(--fill);border:0}
 .chip.on{background:var(--ink);color:var(--card)}
 
@@ -596,6 +596,9 @@ dialog .hd,dialog .ft{border-color:var(--line)}
   dialog{border-radius:0;box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* In Listen nur getönte Aktionsknöpfe, damit nicht jede Zeile rot leuchtet */
+.li button.p,.item button.p,tbody button.p,.urow button.p{background:light-dark(#fdeced,#3a1517);color:var(--redt)}
+.li button.p:hover,.item button.p:hover,tbody button.p:hover,.urow button.p:hover{background:light-dark(#fbdcde,#4a1a1d)}
 </style>
 </head>
 <body>
@@ -831,8 +834,8 @@ function put(col, o, delay = 500) {
 }
 async function del(col, id) {
   const k = col + '/' + id; clearTimeout(pend[k]); delete pend[k];
-  S[col] = S[col].filter(x => x.id !== id); local();
-  if (db) try { await db.doc(k).delete(); } catch (e) { toast('Löschen fehlgeschlagen.'); }
+  const old = S[col].find(x => x.id === id); S[col] = S[col].filter(x => x.id !== id); local();
+  if (db) try { await db.doc(k).delete(); } catch (e) { toast(/dürfen nur/.test(e?.message || '') ? e.message : 'Löschen fehlgeschlagen.'); if (old && !S[col].some(x => x.id === id)) { S[col].push(old); local(); render(); } }
 }
 function upsert(col, o, delay) { const i = S[col].findIndex(x => x.id === o.id); if (i < 0) S[col].push(o); else S[col][i] = o; put(col, o, delay); }
 let setT;
@@ -3693,7 +3696,7 @@ function vSet() { setTimeout(() => rolesInto($('rolesCard')), 0);
       </div>
       <div class="stackc">
         <div class="card pad"><h3>Sicherung</h3>
-          <p class="hint">Alles wird automatisch gespeichert. Eine Sicherung als Datei schadet trotzdem nicht, z. B. vor größeren Änderungen.</p>
+          <p class="hint">Alles wird automatisch auf dem Server gespeichert. Der kostenlose Server macht aber keine eigenen Sicherungen. Deshalb bitte etwa einmal im Monat eine Sicherung herunterladen und z. B. im Vereins-Laufwerk ablegen.</p>${(() => { const l = localStorage.getItem('kv_lastBak'), d = l ? Math.floor((Date.now() - new Date(l)) / 864e5) : null; return `<p class="pill ${d == null || d > 30 ? 'soon' : 'ok'}" id="sBakAge" style="margin:0 0 10px">${d == null ? 'Auf diesem Gerät noch nie gesichert' : d === 0 ? 'Heute gesichert' : `Zuletzt gesichert vor ${d} ${d === 1 ? 'Tag' : 'Tagen'}`}</p>`; })()}
           <div class="row"><button id="sBak">Sicherung herunterladen</button><button id="sLoad">Sicherung laden</button></div>
           <p class="hint" style="margin-top:14px">${S.vehicles.length} Fahrzeuge · ${S.items.filter(i => kindOf(i) === 'g').length} Geräte · ${S.items.filter(i => kindOf(i) === 'r').length} Funkgeräte · ${S.items.filter(i => kindOf(i) === 'm').length} Materialposten · ${S.boxes.length} Kisten</p></div>
         <div class="card pad"><h3>Kistenbeschriftung</h3><p class="hint">Alle Kisten, auch ohne Fahrzeug. Sonst findest du sie auf der jeweiligen Fahrzeugseite.</p><a class="btn" href="#kisten">Kistenbeschriftung öffnen</a></div>
@@ -3702,7 +3705,7 @@ function vSet() { setTimeout(() => rolesInto($('rolesCard')), 0);
   const s = (id, k, num) => $(id).oninput = e => { settings[k] = num ? Math.max(0, Number(e.target.value) || 0) : e.target.value; saveSettings(); };
   s('sOrg', 'org'); s('sW', 'warnDays', 1); s('sE', 'expDays', 1); s('sV', 'vpDays', 1); s('sI', 'inspector'); s('sM', 'mailTo'); s('sUnit', 'unit'); s('sUrl', 'appUrl');
   $('sCross').onchange = e => { settings.cross = e.target.checked; saveSettings(); };
-  $('sBak').onclick = () => saveFile(`materialwirtschaft_${today()}.json`, JSON.stringify({ settings, ...S }, null, 2));
+  $('sBak').onclick = () => { saveFile(`materialwirtschaft_${today()}.json`, JSON.stringify({ settings, ...S }, null, 2)); try { localStorage.setItem('kv_lastBak', new Date().toISOString()); } catch (_) {} const p = $('sBakAge'); if (p) { p.className = 'pill ok'; p.textContent = 'Heute gesichert'; } };
   $('sLoad').onclick = () => $('fLoad').click();
 }
 $('fCsv').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) importForm(await f.text()); };

@@ -292,6 +292,15 @@ print('3d ok')
 
 # Lange Überfälligkeit lesbar: "seit 8 Mon. fällig" statt "seit 245 T. fällig"
 R("${d < 0 ? `seit ${-d} T. fällig` :", "${d < 0 ? `seit ${-d < 60 ? -d + ' T.' : -d < 730 ? Math.round(-d / 30.4) + ' Mon.' : Math.round(-d / 365) + ' J.'} fällig` :")
+# Sicherung: zeigen, wann auf diesem Gerät zuletzt gesichert wurde (Supabase kostenlos hat keine automatische Sicherung)
+R('<p class="hint">Alles wird automatisch gespeichert. Eine Sicherung als Datei schadet trotzdem nicht, z. B. vor größeren Änderungen.</p>',
+  '<p class="hint">Alles wird automatisch auf dem Server gespeichert. Der kostenlose Server macht aber keine eigenen Sicherungen. Deshalb bitte etwa einmal im Monat eine Sicherung herunterladen und z. B. im Vereins-Laufwerk ablegen.</p>${(() => { const l = localStorage.getItem(\'kv_lastBak\'), d = l ? Math.floor((Date.now() - new Date(l)) / 864e5) : null; return `<p class="pill ${d == null || d > 30 ? \'soon\' : \'ok\'}" id="sBakAge" style="margin:0 0 10px">${d == null ? \'Auf diesem Gerät noch nie gesichert\' : d === 0 ? \'Heute gesichert\' : `Zuletzt gesichert vor ${d} ${d === 1 ? \'Tag\' : \'Tagen\'}`}</p>`; })()}')
+R("  $('sBak').onclick = () => saveFile(`materialwirtschaft_${today()}.json`, JSON.stringify({ settings, ...S }, null, 2));",
+  "  $('sBak').onclick = () => { saveFile(`materialwirtschaft_${today()}.json`, JSON.stringify({ settings, ...S }, null, 2)); try { localStorage.setItem('kv_lastBak', new Date().toISOString()); } catch (_) {} const p = $('sBakAge'); if (p) { p.className = 'pill ok'; p.textContent = 'Heute gesichert'; } };")
+# Löschen, das der Server ablehnt (Rolle darf nicht löschen): Eintrag wieder anzeigen und Grund nennen
+R("  S[col] = S[col].filter(x => x.id !== id); local();\n  if (db) try { await db.doc(k).delete(); } catch (e) { toast('Löschen fehlgeschlagen.'); }",
+  "  const old = S[col].find(x => x.id === id); S[col] = S[col].filter(x => x.id !== id); local();\n  if (db) try { await db.doc(k).delete(); } catch (e) { toast(/dürfen nur/.test(e?.message || '') ? e.message : 'Löschen fehlgeschlagen.'); if (old && !S[col].some(x => x.id === id)) { S[col].push(old); local(); render(); } }")
+R('<title>DRK- Materialwirtschaft</title>', '<title>DRK Materialwirtschaft</title>')
 # Erscheinungsbild zuletzt, damit es die älteren Regeln überschreibt
 R('</style>\n</head>', mod('design.css') + '</style>\n</head>')
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf8').write(src); print('fertig:', len(src), 'Zeichen')
