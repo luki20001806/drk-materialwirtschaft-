@@ -365,7 +365,7 @@ def main():
     path = os.environ.get('DRK_REGAL_CONFIG', '/etc/drk-regal.json')
     cfg = load_json(path, None)
     if not cfg or not (cfg.get('probe') or all(cfg.get(k) for k in ('url', 'key', 'token'))):
-        sys.exit(f'{path} fehlt oder ist unvollständig. Datei in der App unter Verpflegung > Regal herunterladen.')
+        sys.exit(f'{path} fehlt oder ist unvollständig. Datei in der App unter Verpflegung, Lagerregal herunterladen.')
     Terminal(cfg, os.environ.get('DRK_REGAL_DATA', '/var/lib/drk-regal' + ('/probe' if cfg.get('probe') else ''))).run()
 
 

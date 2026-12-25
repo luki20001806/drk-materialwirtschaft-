@@ -31,18 +31,22 @@ elif grep -qs '"probe"' /etc/drk-regal.json; then
   rm -f /etc/drk-regal.json                    # Probebetrieb beenden
   [ -f /etc/drk-regal.json.echt ] && mv /etc/drk-regal.json.echt /etc/drk-regal.json
 fi
-if [ ! -f /etc/drk-regal.json ]; then
-  for f in /boot/firmware/drk-regal.json "$HEIM/Downloads/drk-regal.json" "$HEIM/drk-regal.json" ./drk-regal.json; do
-    [ -f "$f" ] && { cp "$f" /etc/drk-regal.json; rm -f "$f"; echo "   übernommen aus $f"; break; }
-  done
+gueltig() { python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); assert d.get("probe") or all(d.get(k) for k in ("url", "key", "token"))' "$1" 2>/dev/null; }
+if [ "${1:-}" != probe ]; then
+  # Die neueste Datei aus der App gilt, auch wenn schon eine ältere eingerichtet ist. Der Browser hängt beim zweiten Laden "(1)" an.
+  mapfile -t GEFUNDEN < <(ls -t /boot/firmware/drk-regal*.json "$HEIM"/Downloads/drk-regal*.json "$HEIM"/drk-regal*.json ./drk-regal*.json 2>/dev/null || true)
+  if [ ${#GEFUNDEN[@]} -gt 0 ]; then
+    gueltig "${GEFUNDEN[0]}" || { echo "   ${GEFUNDEN[0]} ist beschädigt. Bitte löschen und in der App ein neues Terminal anlegen."; exit 1; }
+    cp "${GEFUNDEN[0]}" /etc/drk-regal.json
+    rm -f "${GEFUNDEN[@]}" /etc/drk-regal.json.echt       # der Schlüssel soll nicht herumliegen
+    echo "   übernommen aus ${GEFUNDEN[0]}"
+  fi
 fi
+for g in gpio i2c bluetooth; do groupadd -f -r $g; done
 id drk-regal >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin drk-regal
 if [ -f /etc/drk-regal.json ]; then
-  python3 -c 'import json; d = json.load(open("/etc/drk-regal.json")); assert d.get("probe") or all(d.get(k) for k in ("url", "key", "token"))' \
-    || { echo "   /etc/drk-regal.json ist beschädigt. Bitte in der App ein neues Terminal anlegen."; exit 1; }
+  gueltig /etc/drk-regal.json || { echo "   /etc/drk-regal.json ist beschädigt. Bitte in der App ein neues Terminal anlegen."; exit 1; }
   chown root:drk-regal /etc/drk-regal.json*; chmod 640 /etc/drk-regal.json*
-else
-  echo "   FEHLT: drk-regal.json in der App anlegen (Verpflegung, Lagerregal), in den Ordner Downloads legen und install.sh noch einmal starten."
 fi
 
 echo "4/5 Terminal-Programm"
@@ -64,7 +68,7 @@ cat > /opt/drk-regal/anzeige.sh <<'X'
 # Mit einer Tastatur beendet Alt+F4 die Anzeige, dann kommt der Desktop.
 until curl -s -o /dev/null http://127.0.0.1:8080/; do sleep 1; done
 while true; do
-  chromium http://127.0.0.1:8080/ --kiosk --noerrdialogs --disable-infobars --no-first-run --password-store=basic --disable-pinch --lang=de --disable-features=Translate --overscroll-history-navigation=0 --user-data-dir="$HOME/.config/drk-regal-anzeige" && break
+  LANGUAGE=de chromium http://127.0.0.1:8080/ --kiosk --noerrdialogs --disable-infobars --no-first-run --password-store=basic --disable-pinch --lang=de --disable-features=Translate --overscroll-history-navigation=0 --user-data-dir="$HOME/.config/drk-regal-anzeige" && break
   sleep 3
 done
 X
@@ -75,5 +79,17 @@ sudo -u "$NUTZER" touch "$AUTO"
 grep -q anzeige.sh "$AUTO" || echo '/opt/drk-regal/anzeige.sh &' >> "$AUTO"
 
 echo
+if [ -f /etc/drk-regal.json ]; then
+  for _ in $(seq 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && LAEUFT=1 && break; sleep 1; done
+  if [ -z "${LAEUFT:-}" ]; then
+    journalctl -u drk-regal -n 20 --no-pager || true
+    echo; echo "FEHLER: Das Terminal-Programm startet nicht. Bitte die Zeilen darüber abfotografieren."; exit 1
+  fi
+  echo "Das Terminal-Programm läuft."
+else
+  echo "NOCH NICHT FERTIG: Die Zugangsdatei drk-regal.json fehlt."
+  echo "In der App anlegen (Verpflegung, Lagerregal), in den Ordner Downloads legen und install.sh noch einmal starten."
+  exit 1
+fi
 echo "Fertig. Bitte neu starten: sudo reboot"
 echo "Protokoll ansehen:         journalctl -u drk-regal -f"
