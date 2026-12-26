@@ -301,6 +301,30 @@ R("  $('sBak').onclick = () => saveFile(`materialwirtschaft_${today()}.json`, JS
 R("  S[col] = S[col].filter(x => x.id !== id); local();\n  if (db) try { await db.doc(k).delete(); } catch (e) { toast('Löschen fehlgeschlagen.'); }",
   "  const old = S[col].find(x => x.id === id); S[col] = S[col].filter(x => x.id !== id); local();\n  if (db) try { await db.doc(k).delete(); } catch (e) { toast(/dürfen nur/.test(e?.message || '') ? e.message : 'Löschen fehlgeschlagen.'); if (old && !S[col].some(x => x.id === id)) { S[col].push(old); local(); render(); } }")
 R('<title>DRK- Materialwirtschaft</title>', '<title>DRK Materialwirtschaft</title>')
+# ===== Lagerregal: Terminal, Funk-Tags, QR-Etiketten (Server: schema_regal.sql, Gerät: regal/) =====
+R("missions: [] };", "missions: [], regal: [] };", 2)
+R("'recipes', 'missions'];", "'recipes', 'missions', 'regal'];")
+R("missions: m => normMis(m) };", "missions: m => normMis(m), regal: r => ({ ...r }) };")
+R("settings: 'Einstellungen' };", "settings: 'Einstellungen', regal: 'Lagerregal' };")
+R("  else if (h.startsWith('fz-')) {", "  else if (h.startsWith('k-')) { const id = h.slice(2); view = 'verpflegung'; curBox = id; vpTab = 'box'; vpWant = S.boxes.some(b => b.id === id) ? '' : id; }\n  else if (h.startsWith('fz-')) {")
+R("const vpSel = new Set();", "let vpWant = ''; /* per QR-Code geöffnete Box, die noch geladen wird */\nconst vpSel = new Set();")
+R("  if (vpTab === 'box' && !boxes.some(b => b.id === curBox)) vpTab = 'boxen';", "  if (vpWant && boxes.some(b => b.id === vpWant)) { curBox = vpWant; vpTab = 'box'; vpWant = ''; }\n  if (vpTab === 'box' && !boxes.some(b => b.id === curBox)) vpTab = 'boxen';")
+R("['bestand', 'Bestand & MHD', over.length + soon.length]]]", "['bestand', 'Bestand & MHD', over.length + soon.length], ['regal', 'Lagerregal', boxes.filter(rgOut).length]]]")
+R("  if (vpTab === 'plan') {", "  if (vpTab === 'regal') { rgInto(el); tabs(); return; }\n  if (vpTab === 'plan') {")
+R("<div class=\"vbs\">${st.length ? st.slice(0, 2).map(vpPill).join('') : '<span class=\"vps ok\">✓ bereit</span>'}</div>", "<div class=\"vbs\">${st.length ? st.slice(0, 2).map(vpPill).join('') : rgOut(b) ? '' : '<span class=\"vps ok\">✓ bereit</span>'}${rgOut(b) ? rgPill(b) : ''}</div>")
+R("<div class=\"vbs\">${st.length ? st.map(vpPill).join('') : '<span class=\"vps ok\">✓ einsatzbereit</span>'}</div>", "<div class=\"vbs\">${st.length ? st.map(vpPill).join('') : '<span class=\"vps ok\">✓ einsatzbereit</span>'}${rgPill(b)}</div>")
+R("<small>${esc(b.frn)}</small></span></div>\n        ${ed ? `<button class=\"s\" data-vnok", "<small>${esc(b.frn)}${rgTag(b) ? (rgOut(b) ? ' · noch draußen' : rgTag(b).in ? ' · wieder im Regal' : '') : ''}</small></span></div>\n        ${ed ? `<button class=\"s\" data-vnok")
+R("const needOf = l => { const s = lineSt(l), soll = Number(l.q) || 0,", "const qNum = q => Number(String(q ?? '').match(/(?:^|\\s)(\\d+)/)?.[1] || 0);\nconst needOf = l => { const s = lineSt(l), soll = qNum(l.q),")
+R("Number(l.n) >= Number(l.q) ? '' : l.n", "Number(l.n) >= qNum(l.q) ? '' : l.n")
+R("have = l.n === '' ? Number(l.q) || 0 : Number(l.n) || 0;", "have = l.n === '' ? qNum(l.q) : Number(l.n) || 0;", 2)
+R('const q = Number(l.q) || 0; e.soll += q;', 'const q = qNum(l.q); e.soll += q;', 1)
+R('Number(l.n) < Number(l.q)', 'Number(l.n) < qNum(l.q)', 2)
+R("e.matches('[data-varea],", "e.matches('#rgQr,#rgPin,#rgLog,[data-ro],[data-varea],")
+a = '/* ================= Lagebild (Fernseher)'
+assert src.count(a) == 1
+src = src.replace(a, mod('regal.js') + '\n' + a, 1)
+R('</style>\n</head>', mod('regal.css') + '</style>\n</head>')
+print('regal ok')
 # Erscheinungsbild zuletzt, damit es die älteren Regeln überschreibt
 R('</style>\n</head>', mod('design.css') + '</style>\n</head>')
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf8').write(src); print('fertig:', len(src), 'Zeichen')

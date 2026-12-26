@@ -1,0 +1,23 @@
+[Unit]
+Description=DRK Regal-Terminal
+After=bluetooth.service network.target
+Wants=bluetooth.service
+
+[Service]
+User=drk-regal
+SupplementaryGroups=bluetooth gpio i2c
+WorkingDirectory=/opt/drk-regal
+Environment=LG_WD=/var/lib/drk-regal
+ExecStart=/usr/bin/python3 -m drk_regal.main
+StateDirectory=drk-regal
+StateDirectoryMode=0700
+UMask=0077
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

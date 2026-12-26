@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regal-Terminal</title>
+<style>
+:root{--bg:#f3f1ef;--card:#fff;--ink:#1d1d1f;--mute:#5f5a56;--line:#d5cfc9;--red:#e60005;--ok:#1f7a3a;--okb:#e2f3e7;--warn:#8a5a00;--warnb:#fff0cc;--soft:#fdecec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:19px/1.35 Arial,Helvetica,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;font-weight:bold;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:64px;padding:10px 20px}
+button.p{background:var(--red);border-color:var(--red);color:#fff}button:disabled{opacity:.4}button:active{filter:brightness(.92)}
+header{background:var(--card);border-bottom:4px solid var(--red);padding:14px 18px;display:flex;align-items:center;gap:14px;flex:none}
+.x{width:34px;height:34px;position:relative;flex:none}.x:before,.x:after{content:"";position:absolute;background:var(--red)}.x:before{left:11px;width:12px;height:34px}.x:after{top:11px;height:12px;width:34px}
+header h1{font-size:23px;margin:0;flex:1}header button{min-height:52px;padding:4px 14px;font-size:17px}header button small{display:block;font-weight:normal;font-size:14px;color:var(--mute)}.net{font-size:16px;color:var(--mute);text-align:right}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 14px 0;flex:none}
+.sum button{text-align:left;font-weight:normal;padding:12px 16px;line-height:1.15}.sum b{display:block;font-size:38px}.sum .on{border:3px solid var(--ink);padding:10px 14px}
+.sum .out b{color:var(--warn)}.sum .post b{color:var(--red)}.sum .in b{color:var(--ok)}.sum .z b{color:var(--mute);opacity:.6}
+.msg{margin:12px 14px 0;padding:12px 16px;border-radius:12px;background:var(--warnb);color:var(--warn);font-weight:bold;flex:none}
+main{flex:1;overflow-y:auto;padding:14px;touch-action:pan-y}
+h2{font-size:19px;margin:16px 4px 8px;color:var(--mute)}h2:first-child{margin-top:0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.b{text-align:left;border-left:12px solid var(--c);display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:118px;padding:10px 12px;font-weight:normal}
+.b b{font-size:25px;line-height:1}.b span{line-height:1.2;font-size:17px}.b .s{margin-top:auto}
+.s{font-weight:bold;font-size:15px!important;border-radius:8px;padding:4px 9px;display:inline-block}.s.in{background:var(--okb);color:var(--ok)}.s.out{background:var(--warnb);color:var(--warn)}.s.post{background:var(--red);color:#fff}.s.no{background:#ebe7e3;color:var(--mute)}
+.b.post{background:var(--soft)}.b.out{background:#fffaf0}
+footer{flex:none;background:var(--ink);color:#fff;text-align:center;padding:12px 14px}footer p{margin:10px 0 2px;font-size:17px}
+.top{display:flex;gap:12px;align-items:center;border-left:16px solid var(--c);background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px}.top b{font-size:36px}.top div{flex:1}.top small{display:block;color:var(--mute);font-size:16px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line)}.row.low{border:2px solid var(--red);background:var(--soft)}
+.row small{display:block;color:var(--mute)}.q{display:flex;align-items:center;gap:8px}.q button{width:64px;font-size:30px;padding:0}.q button.n{width:74px;font-size:28px;border-color:transparent;background:none}
+.act{flex:none;display:grid;grid-template-columns:1fr 1.6fr;gap:10px;padding:12px 14px;background:var(--card);border-top:1px solid var(--line)}.act button{min-height:76px;font-size:21px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}.names button{min-height:80px}.hint{color:var(--mute);margin:8px 4px 14px}
+.done{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;font-size:24px}.done i{font-style:normal;font-size:90px;color:var(--ok);line-height:1}
+.row.act2{border:2px solid var(--ok)}.names small{display:block;font-weight:normal;font-size:15px;color:var(--mute)}.wide{display:block;width:100%;margin-bottom:10px;text-align:left;min-height:84px}.wide small{display:block;font-weight:normal;color:var(--mute);font-size:16px}
+.pin{max-width:440px;margin:0 auto;text-align:center}.dots{font-size:46px;letter-spacing:12px;height:70px;line-height:70px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pad button{min-height:92px;font-size:32px}.err{color:var(--red);font-weight:bold;min-height:28px}
+.log{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px;border:1px solid var(--line)}.log small{display:block;color:var(--mute)}
+#foot .f{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}#foot button{min-height:76px;font-size:21px}#foot button.p{color:#fff}
+.lnk{display:flex;gap:10px;margin-top:14px}.lnk button{flex:1;font-weight:normal;font-size:17px}
+</style></head><body>
+<header><i class="x"></i><h1 id="name">Lagerregal</h1><div class="net" id="net"></div><button id="usr"></button></header>
+<div id="msg"></div><div class="sum" id="sum"></div><main id="m"></main><div id="act"></div><footer id="foot"><div class="f"><button class="p" data-take>Boxen mitnehmen</button><button data-log>Verlauf</button></div><p>Zum Prüfen: Box antippen oder QR-Code scannen</p></footer>
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const COL = { rot: '#e60005', blau: '#1b4f8a', gruen: '#1f7a3a', gelb: '#e0a800', orange: '#d9660a', lila: '#6a3d9a', braun: '#7a4a21', grau: '#554f4a', tuerkis: '#00838f' };
+let note = '', noteT, touch = false, S = null, view = 'home', filt = '', box = null, ist = {}, mode = '', lastScan = null, idle = Date.now(), nfcNew = '', lastKey = '', doneT, wer = null, pin = '', perr = '', then = null, busy = false;
+const B = id => S.boxes.find(b => b.id === id), num = s => Number(String(s ?? '').match(/(?:^|\s)(\d+)/)?.[1] || 0);
+const have = (b, i) => i in ist ? ist[i] : b.lines[i].n === '' || b.lines[i].n == null ? num(b.lines[i].q) : num(b.lines[i].n);
+function ago(t) { const m = Math.round((S.now - t) / 60); return m < 1 ? 'gerade eben' : m < 60 ? `seit ${m} min` : m < 1440 ? `seit ${Math.floor(m / 60)} h` : `seit ${Math.floor(m / 1440)} Tagen`; }
+const pills = b => (b.in === false ? `<span class="s out">draußen ${ago(b.since)}${b.wer ? ' · ' + esc(b.wer) : ''}</span>` : '') + (b.post ? ' <span class="s post">prüfen</span>' : '') + (b.in === true && !b.post ? '<span class="s in">im Regal</span>' : '') + (b.cal ? '<span class="s no">wird eingelernt</span>' : b.in == null && !b.post ? `<span class="s no">${b.tag ? 'wartet auf Signal' : 'ohne Tag'}</span>` : '');
+/* Solange ein Finger auf dem Bildschirm liegt, wird nicht neu gezeichnet. Sonst ginge das Antippen ins Leere. */
+function draw(force) {
+  if (!S || touch && !force) return;
+  $('name').textContent = S.name; $('net').textContent = (S.online ? '● verbunden' : '○ offline') + (S.queue ? ` · ${S.queue} warten` : '');
+  $('usr').innerHTML = S.user ? `${esc(S.user.name)}<small>Abmelden</small>` : 'Anmelden';
+  const V = (S.vergessen || []).map(v => `<div class="msg" style="display:flex;gap:12px;align-items:center;background:var(--red);color:#fff"><span style="flex:1">${esc(v.frn)} ist unterwegs, aber noch im Regal: Box ${v.nrs.map(esc).join(', ')}</span><button data-ok="${esc(v.key)}">Gesehen</button></div>`).join('');
+  const N = nfcNew && B(box) && ['box', 'tag'].includes(view) ? `<div class="msg" style="display:flex;gap:12px;align-items:center"><span style="flex:1">Neuer NFC-Aufkleber. Zu Box ${esc(B(box).nr)} zuordnen?</span><button data-nfc>Ja</button></div>` : '';
+  $('msg').innerHTML = V + (note ? `<div class="msg">${esc(note)}</div>` : '') + N + (S.fault || S.error ? `<div class="msg">${esc(S.fault || S.error)}${!S.online && S.queue ? '. Eingaben werden nachgeliefert.' : ''}</div>` : '');
+  const home = view === 'home'; $('sum').hidden = !home; $('sum').style.display = home ? '' : 'none'; $('foot').style.display = home ? '' : 'none';
+  const key = JSON.stringify([view, filt, mode, box, S.user, S.take, S.verlauf, S.einsatz, wer, S.boxes.map(b => ({ ...b, since: ago(b.since) })), view === 'tag' && S.neu.map(n => [n.tag, n.mv, Math.round(n.db / 5)])]); if (!force && key === lastKey) return; lastKey = key;
+  if (view === 'done') return;
+  if (view === 'login') return drawLogin();
+  if (view === 'zweck') return drawZweck();
+  if (view === 'take') { if (!S.take) return go('home'); return drawTake(); }
+  if (view === 'log') { if (!S.user) return go('home'); return drawLog(); }
+  if (view === 'me') { if (!S.user) return go('home'); return drawMe(); }
+  if (view === 'tag') return drawTag();
+  if (view === 'box') { if (!B(box)) return go('home'); return drawBox(); }
+  const n = { in: S.boxes.filter(b => b.in === true).length, out: S.boxes.filter(b => b.in === false).length, post: S.boxes.filter(b => b.post).length };
+  $('sum').innerHTML = [['in', 'im Regal'], ['out', 'draußen'], ['post', 'prüfen']].map(([k, t]) => `<button class="${k} ${n[k] ? '' : 'z'} ${filt === k ? 'on' : ''}" data-f="${k}"><b>${n[k]}</b>${t}</button>`).join('');
+  const L = S.boxes.filter(b => !filt || (filt === 'post' ? b.post : b.in === (filt === 'in'))), G = {};
+  L.sort((a, b) => a.nr.localeCompare(b.nr, 'de', { numeric: true })).forEach(b => (G[b.frn || 'Ohne Standort'] ||= []).push(b));
+  $('act').innerHTML = '';
+  $('m').innerHTML = Object.keys(G).sort((a, b) => /rollwagen/i.test(b) - /rollwagen/i.test(a) || a.localeCompare(b, 'de', { numeric: true })).map(g => `<h2>${esc(g)}</h2><div class="g">${G[g].map(b => `<button class="b ${b.post ? 'post' : b.in === false ? 'out' : ''}" style="--c:${COL[b.col] || COL.grau}" data-b="${esc(b.id)}"><b>${esc(b.nr)}</b><span>${esc(b.title)}</span><div>${pills(b)}</div></button>`).join('')}</div>`).join('')
+    || `<p class="hint">${S.boxes.length ? (filt === 'post' ? 'Nichts zu prüfen.' : 'Keine Box in dieser Auswahl.') : 'Noch keine Boxen geladen.'}</p>`;
+}
+function drawBox() {
+  const b = B(box), L = b.lines.map((l, i) => ({ ...l, i2: i })).filter(l => (l.i || '').trim());
+  const low = L.filter(l => have(b, l.i2) < num(l.q)).length;
+  const y = $('m').scrollTop;
+  $('m').innerHTML = `<div class="top" style="--c:${COL[b.col] || COL.grau}"><b>${esc(b.nr)}</b><div>${esc(b.title)}<small>${esc(b.frn || '')}${b.bat && b.bat < 2.6 ? ' · Batterie im Tag wechseln' : ''}</small>${pills(b)}</div></div>
+    ${b.post ? `<p class="hint">War draußen: <b>${esc(b.post.why)}</b>. Kurz prüfen, was fehlt, mit − abziehen. Auf die Zahl tippen = leer.</p>` : ''}
+    ${L.map(l => { const h = have(b, l.i2); return `<div class="row ${h < num(l.q) ? 'low' : ''}"><div>${esc(l.i)}<small>Soll ${esc(l.q || '–')}${l.m ? ' · MHD ' + esc(l.m.split('-').reverse().join('.')) : ''}</small></div>${num(l.q) ? `<div class="q"><button data-d="${l.i2}|-1">−</button><button class="n" data-z="${l.i2}">${h}</button><button data-d="${l.i2}|1">+</button></div>` : ''}</div>`; }).join('') || '<p class="hint">Für diese Box ist noch kein Inhalt eingetragen.</p>'}
+    ${b.in === false ? `<p class="hint">${b.wer ? `Mitgenommen von <b>${esc(b.wer)}</b>${b.zweck ? ' · ' + esc(b.zweck) : ''}` : 'Ohne Anmeldung mitgenommen.'} Steht die Box doch im Regal, ist wahrscheinlich die Batterie im Funk-Tag leer.</p>` : ''}
+    <div class="lnk">${b.in === false && !b.wer ? '<button data-claim>Ich habe sie mitgenommen</button>' : ''}<button data-tag>${b.tag ? 'Funk-Tag tauschen oder neu einlernen' : 'Funk-Tag zuordnen'}</button></div>`;
+  $('m').scrollTop = y;
+  $('act').innerHTML = `<div class="act"><button data-home>Zurück</button><button class="p" data-save>${low ? `Speichern, ${low} ${low === 1 ? 'fehlt' : 'fehlen'}` : 'Alles da'}</button></div>`;
+}
+/* Anmeldung: Name antippen und PIN eingeben, oder NFC-Karte anhalten. Danach geht es mit then() weiter. */
+function need(f) { if (S.user) return f(); then = f; wer = null; pin = perr = ''; go('login'); }
+function drawLogin() {
+  if (wer) { const p = S.people.find(x => x.id === wer);
+    $('m').innerHTML = `<div class="pin"><h2>${esc(p?.name)}</h2><div class="dots">${'●'.repeat(pin.length) || '<span class="hint" style="font-size:20px;letter-spacing:0">PIN eingeben</span>'}</div><div class="err">${esc(perr)}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-k="${n}">${n}</button>`).join('')}<button data-k="x">⌫</button><button data-k="0">0</button><button class="p" data-k="ok" ${pin.length < 4 || busy ? 'disabled' : ''}>OK</button></div></div>`; }
+  else $('m').innerHTML = `<h2>Wer bist du?</h2><p class="hint">Namen antippen oder deine NFC-Karte links an das Feld halten.</p><div class="names">${S.people.map(p => `<button data-w="${esc(p.id)}" ${p.pin ? '' : 'disabled'}>${esc(p.name)}${p.pin ? '' : '<small>noch keine PIN</small>'}</button>`).join('')}</div>${S.people.some(p => !p.pin) ? '<p class="hint">Die PIN legt jeder selbst in der App fest.</p>' : ''}`;
+  $('act').innerHTML = '<div class="act" style="grid-template-columns:1fr"><button data-lx>Abbrechen</button></div>';
+}
+async function key(k) {
+  if (busy) return; if (k === 'x') pin = pin.slice(0, -1); else if (k !== 'ok' && pin.length < 8) { pin += k; perr = ''; }
+  if (k === 'ok' && pin.length >= 4) { busy = true; draw(true); const r = await post('/api/login', { uid: wer, pin }); busy = false; pin = ''; if (r.error) perr = r.error; else return loggedIn(); }
+  draw(true);
+}
+function loggedIn() { wer = null; pin = ''; const f = then; then = null; f ? f() : go('home'); }
+function drawZweck() {
+  const o = [...(S.einsatz ? [[S.einsatz, 'Laufender Einsatz']] : []), ['Einsatz', 'Boxen werden danach geprüft'], ['Dienst oder Übung', 'Boxen werden danach geprüft'], ['Auffüllen oder umräumen', 'Boxen müssen danach nicht geprüft werden', 1]];
+  $('m').innerHTML = `<h2>Wofür?</h2>${o.map(([t, s, q]) => `<button class="wide" data-zw="${esc(t)}" data-still="${q || ''}">${esc(t)}<small>${s}</small></button>`).join('')}`;
+  $('act').innerHTML = '<div class="act" style="grid-template-columns:1fr"><button data-home>Zurück</button></div>';
+}
+function drawTake() {
+  const k = S.take, mine = S.boxes.filter(b => k.boxes.includes(b.id) || b.in === false && b.since >= k.start - 120 && (!b.wer || b.wer === k.wer)), fr = new Set(mine.map(b => b.frn)), rest = S.boxes.filter(b => fr.has(b.frn) && /rollwagen/i.test(b.frn || '') && !mine.includes(b) && b.in !== false);
+  $('m').innerHTML = `<h2>${esc(k.wer)} · ${esc(k.zweck)}</h2><p class="hint">Nimm die Boxen einfach mit. Alles, was in den nächsten ${Math.max(1, Math.ceil((900 - (S.now - k.start)) / 60))} Minuten das Regal verlässt, wird dir zugeordnet. Einzelne Boxen kannst du auch scannen.</p>
+    ${mine.map(b => `<div class="row act2"><div><b>${esc(b.nr)}</b> ${esc(b.title)}<small>${b.in === false ? 'hat das Regal verlassen' : 'gescannt'}</small></div>${b.in === false ? '<b style="color:var(--ok)">✓</b>' : `<button data-tb="${esc(b.id)}">Doch nicht</button>`}</div>`).join('')}
+    ${rest.length ? `<h2>Gehört auch dazu</h2>${rest.map(b => `<div class="row"><div><b>${esc(b.nr)}</b> ${esc(b.title)}<small>${esc(b.frn)}</small></div><button data-tb="${esc(b.id)}">Nehme ich mit</button></div>`).join('')}` : ''}`;
+  $('act').innerHTML = '<div class="act"><button data-tx>Abbrechen</button><button class="p" data-tf>Fertig</button></div>';
+}
+const WAS = { out: 'mitgenommen', in: 'wieder im Regal', check: 'geprüft', assign: 'Tag zugeordnet', claim: 'nachgetragen: mitgenommen' };
+function drawLog() {
+  $('m').innerHTML = `<h2>Verlauf</h2>${S.verlauf.map(l => `<div class="log"><b>Box ${esc(l.nr)}</b> ${WAS[l.was] || esc(l.was)}${l.wer ? ` · <b>${esc(l.wer)}</b>` : l.was === 'out' ? ' · ohne Anmeldung' : ''}<small>${new Date(l.ts).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} Uhr${l.txt ? ' · ' + esc(l.txt) : l.was === 'check' ? ' · vollständig' : ''}</small></div>`).join('') || '<p class="hint">Noch keine Einträge.</p>'}`;
+  $('act').innerHTML = '<div class="act"><button data-home>Zurück</button><button data-me>Meine NFC-Karte</button></div>';
+}
+function drawMe() {
+  $('m').innerHTML = `<h2>NFC-Karte von ${esc(S.user.name)}</h2><p class="hint">${S.people.find(p => p.id === S.user.id)?.karte ? 'Du hast schon eine Karte. Eine neue ersetzt die alte. ' : ''}Halte jetzt eine NFC-Karte oder einen Schlüsselanhänger an das Feld links. Danach reicht zum Anmelden die Karte.</p>`;
+  $('act').innerHTML = '<div class="act" style="grid-template-columns:1fr"><button data-home>Zurück</button></div>';
+}
+function drawTag() {
+  const b = B(box), own = b.tag ? [{ tag: b.tag, own: 1 }] : [];
+  $('m').innerHTML = `<div class="top" style="--c:${COL[b.col] || COL.grau}"><b>${esc(b.nr)}</b><div>${esc(b.title)}</div></div>
+    <p class="hint">Box an ihren Platz stellen und den neuen Tag kurz schütteln. Er erscheint dann hier mit „wird bewegt“. Danach 1 Minute stehen lassen, bis er eingelernt ist.</p>
+    ${[...own, ...S.neu].map(t => `<div class="row"><div>Tag ${esc(t.tag)}<small>${t.own ? 'gehört zu dieser Box' : (t.mv ? '<b style="color:var(--red)">wird bewegt</b> · ' : '') + 'Signal ' + Math.round(t.db) + ' dBm'}</small></div><button data-as="${esc(t.tag)}">${t.own ? 'Neu einlernen' : 'Zuordnen'}</button></div>`).join('') || '<p class="hint">Noch kein neuer Tag in Reichweite.</p>'}`;
+  $('act').innerHTML = '<div class="act" style="grid-template-columns:1fr"><button data-b2>Zurück</button></div>';
+}
+function done(t, s) { view = 'done'; $('sum').style.display = 'none'; $('act').innerHTML = ''; $('m').innerHTML = `<div class="done"><i>✓</i><b>${esc(t)}</b><span>${esc(s || '')}</span></div>`; clearTimeout(doneT); doneT = setTimeout(() => go('home'), 2200); }
+function go(v, id) { clearTimeout(doneT); view = v; if (id && id !== box) { ist = {}; nfcNew = ''; } if (id) box = id; if (v === 'home') { ist = {}; nfcNew = ''; } draw(true); if (v !== 'box' || id) $('m').scrollTop = 0; }
+async function post(u, d) { const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(r => r.json()).catch(() => ({ error: 'Terminal-Programm antwortet nicht' })); await load(); return r; }
+async function save() { const b = B(box), all = {}; b.lines.forEach((l, i) => { if ((l.i || '').trim() && num(l.q)) all[i] = have(b, i); }); const miss = Object.keys(all).filter(i => all[i] < num(b.lines[i].q)).length;
+  const r = await post('/api/check', { box, ist: all }); if (r.error) return fail(r.error); done(`Box ${b.nr} geprüft`, miss ? 'Fehlendes steht auf der Einkaufsliste.' : 'Vollständig und wieder einsatzbereit.'); }
+function fail(t) { note = t; clearTimeout(noteT); noteT = setTimeout(() => { note = ''; draw(); }, 5000); draw(true); }
+async function assign(tag, art) { const nr = B(box).nr, r = await post('/api/assign', { box, tag, art }); r.error ? fail(r.error) : done(art === 'nfc' ? `Aufkleber gehört zu Box ${nr}` : `Tag gehört zu Box ${nr}`, art === 'nfc' ? '' : 'Box jetzt 1 Minute am Platz stehen lassen.'); }
+addEventListener('pointerdown', () => { touch = true; }); for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => setTimeout(() => { touch = false; }, 50));
+document.addEventListener('click', e => {
+  idle = Date.now(); const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if ('f' in d) { filt = filt === d.f ? '' : d.f; draw(true); $('m').scrollTop = 0; }
+  else if (d.b) go('box', d.b); else if ('home' in d) go('home'); else if ('b2' in d) go('box'); else if ('tag' in d) go('tag');
+  else if (d.d) { const [i, n] = d.d.split('|').map(Number), b = B(box); ist[i] = Math.max(0, Math.min(num(b.lines[i].q), have(b, i) + n * (num(b.lines[i].q) >= 50 ? 5 : 1))); draw(true); }
+  else if (d.z) { const i = +d.z, b = B(box); ist[i] = have(b, i) ? 0 : num(b.lines[i].q); draw(true); }
+  else if ('save' in d) need(save); else if (d.as) need(() => assign(d.as, 'tag')); else if ('nfc' in d) need(() => assign(nfcNew, 'nfc'));
+  else if (t.id === 'usr') S.user ? post('/api/logout', {}).then(() => go('home')) : need(() => go('home'));
+  else if (d.w) { wer = d.w; pin = perr = ''; draw(true); } else if (d.k) key(d.k); else if ('lx' in d) { if (wer) { wer = null; draw(true); } else { then = null; go('home'); } }
+  else if ('take' in d) need(() => { mode = 'take'; go('zweck'); }); else if ('claim' in d) need(() => { mode = 'claim'; go('zweck'); });
+  else if ('zw' in d) zweck(d.zw, !!d.still); else if (d.tb) post('/api/takebox', { box: d.tb }).then(r => r.error ? fail(r.error) : draw(true));
+  else if ('tx' in d) post('/api/takeend', {}).then(() => go('home')); else if ('tf' in d) post('/api/logout', {}).then(() => done('Eingetragen', 'Die Boxen sind dir zugeordnet, sobald sie das Regal verlassen.'));
+  else if ('log' in d) need(() => go('log')); else if ('me' in d) go('me'); else if (d.ok) post('/api/gesehen', { key: d.ok });
+});
+async function zweck(z, still) {
+  const nr = B(box)?.nr, r = await post(mode === 'claim' ? '/api/claim' : '/api/take', { box, zweck: z, still }); if (r.error) return fail(r.error);
+  mode === 'claim' ? done(`Box ${nr} ist dir zugeordnet`, z) : go('take');
+}
+/* QR-Scanner arbeitet wie eine Tastatur. Verglichen wird das Ende des Links, auch bei vertauschtem Y/Z. */
+let buf = '', bufT = 0;
+document.addEventListener('keydown', e => {
+  idle = Date.now(); if (e.timeStamp - bufT > 400) buf = ''; bufT = e.timeStamp;
+  if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); scanned(buf); buf = ''; } else if (e.key.length === 1) buf += e.key;
+});
+function scanned(code) {
+  const c = code.toLowerCase().replace(/[^a-z0-9]/g, ''), yz = c.replace(/[yz]/g, x => x === 'y' ? 'z' : 'y'); if (!c || !S) return;
+  const hit = S.boxes.filter(b => { const i = b.id.toLowerCase().replace(/[^a-z0-9]/g, ''); return i && (c.endsWith(i) || yz.endsWith(i)); }).sort((a, b) => b.id.length - a.id.length)[0] || S.boxes.find(b => b.nr.toLowerCase().replace(/[^a-z0-9]/g, '') === c);
+  if (hit && view === 'take') return S.take.boxes.includes(hit.id) ? 0 : post('/api/takebox', { box: hit.id }).then(() => draw(true));
+  hit ? go('box', hit.id) : fail('Dieser Code gehört zu keiner Box.');
+}
+function nfc(u) {
+  if (u === 'HOME') return go('home'); if (view === 'me') return post('/api/karte', { karte: u }).then(r => r.error ? fail(r.error) : done('Karte gespeichert', 'Ab jetzt reicht die Karte zum Anmelden.')); const id = S.nfc[u]; if (id && B(id)) return go('box', id);
+  if (view === 'box' || view === 'tag') { nfcNew = u; draw(true); }
+  else if (view === 'login') { perr = ''; fail('Diese Karte ist noch keiner Person zugeordnet.'); }
+  else fail('Unbekannter Aufkleber. Erst die Box antippen, dann den Aufkleber anhalten.');
+}
+async function load() {
+  try { const s = await fetch('/api/state').then(r => r.json()); S = s; if (view === 'login' && s.user && !busy) loggedIn(); draw();
+    if (lastScan === null) lastScan = s.scanN; else if (s.scanN !== lastScan) { lastScan = s.scanN; idle = Date.now(); nfc(s.scan); } }
+  catch (_) { $('net').textContent = '○ startet …'; }
+}
+setInterval(() => { load(); if (S && Date.now() - idle > 120000 && (view !== 'home' || S.user)) { idle = Date.now(); then = null; if (S.user) post('/api/logout', {}); go('home'); } }, 1000); load();
+</script></body></html>

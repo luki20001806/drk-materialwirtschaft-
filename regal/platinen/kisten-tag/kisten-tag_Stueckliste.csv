@@ -1,0 +1,6 @@
+Kürzel;Wert;Bauteil;X mm;Y mm;Drehung
+U1;E73-2G4M04S1B;Funkmodul Ebyte E73-2G4M04S1B (nRF52832);14;14.7;0
+C1;100 µF;Keramikkondensator 100 µF 6,3 V X5R, 1210;4.0;33.9;90
+C2;100 nF;Keramikkondensator 100 nF, 0805;8.6;32.2;90
+SW1;SW-18010P;Erschütterungsschalter SW-18010P (Feder, bedrahtet);12.3;33;0
+BT1;CR2032;Batteriehalter Keystone 1058 (CR2032);14;53.2;90

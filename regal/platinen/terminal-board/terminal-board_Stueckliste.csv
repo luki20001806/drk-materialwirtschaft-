@@ -1,0 +1,17 @@
+Kürzel;Wert;Bauteil;X mm;Y mm;Drehung
+J1;Raspberry Pi;Buchsenleiste 2×20, RM 2,54 mm, 8,5 mm hoch (von UNTEN bestücken);8.37;4.77;90
+J2;Lampen;JST XH 4-polig, stehend;9.7;50;0
+J5;Taster;JST XH 2-polig, stehend;23.2;50;0
+J3;NFC;JST XH 4-polig, stehend;31.7;50;0
+J6;Tag flashen;Stiftleiste 1×4, RM 2,54 mm;47;50;90
+J4;Display 5 V;Stiftleiste 1×3, RM 2,54 mm;61;14;0
+R1;330 Ω;Widerstand 330 Ω, ¼ W;6;40;0
+R2;330 Ω;Widerstand 330 Ω, ¼ W;6;36;0
+R3;330 Ω;Widerstand 330 Ω, ¼ W;6;32;0
+R4;1 kΩ;Widerstand 1 kΩ, ¼ W;22;27;0
+R5;100 Ω;Widerstand 100 Ω, ¼ W;47;41;0
+R6;100 Ω;Widerstand 100 Ω, ¼ W;47;37;0
+Q1;BC337;Transistor BC337-40;24;34;0
+D1;1N4148;Diode 1N4148;22;22;0
+BZ1;Summer;Aktiver Summer 3 V, Ø 12 mm, RM 7,6 mm (z. B. TMB12A03);36;33;0
+C1;100 µF;Elko 100 µF 16 V, RM 2,5 mm;52;17;0
