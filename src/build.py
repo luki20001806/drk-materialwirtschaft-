@@ -304,6 +304,15 @@ R('<title>DRK- Materialwirtschaft</title>', '<title>DRK Materialwirtschaft</titl
 # Neu laden auf einer Seite mit Rechteprüfung (z. B. #einstellungen): erst umleiten, wenn die Rolle feststeht
 R("  if (VIEW_SEE[view] && !VIEW_SEE[view]()) { view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }",
   "  if (VIEW_SEE[view] && !VIEW_SEE[view]()) { if (!me.ready) { $('main').innerHTML = '<div class=\"empty\">Wird geladen …</div>'; return; } view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }")
+# Namensvorschlag in „Geprüft von“, „Gemeldet von“, Status usw.: die angemeldete Person statt des zuletzt eingetragenen Prüfers
+#   (vorher stand dort z. B. beim Helfer der Name des Admins, der zuletzt geprüft hatte)
+_keep = ['settings.inspector = by', 'by !== settings.inspector', 'by && by !== settings.inspector', 'id="sI" value="${esc(settings.inspector)}"']
+_tmp = src
+for i, k in enumerate(_keep): _tmp = _tmp.replace(k, f'@@KEEP{i}@@')
+_n = _tmp.count('settings.inspector'); _tmp = _tmp.replace('settings.inspector', 'whoAmI()')
+for i, k in enumerate(_keep): _tmp = _tmp.replace(f'@@KEEP{i}@@', k)
+assert _n >= 15, _n; src = _tmp
+R("function toast(t) {", "function whoAmI() { return (window.APPAUTH && APPAUTH.member && APPAUTH.member.name) || settings.inspector || ''; }\nfunction toast(t) {")
 # Erscheinungsbild zuletzt, damit es die älteren Regeln überschreibt
 R('</style>\n</head>', mod('design.css') + '</style>\n</head>')
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf8').write(src); print('fertig:', len(src), 'Zeichen')

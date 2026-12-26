@@ -117,3 +117,6 @@ main>.lb{background:var(--bg)}
   .li:has(> button + button){flex-wrap:wrap}
   .li:has(> button + button) > .t{flex-basis:100%}
 }
+.robar a{color:var(--info);font-weight:600;text-decoration:none}.robar a:hover{text-decoration:underline}
+/* Handy: Aktionen, die die eigene Rolle nicht darf, ausblenden statt grau anzeigen (spart Platz, Helfer sehen sofort ihre Knöpfe) */
+@media(max-width:700px){.vhead .row button:disabled,.head>button:disabled,.head .row>button:disabled{display:none}}

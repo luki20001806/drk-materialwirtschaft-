@@ -617,6 +617,9 @@ main>.lb{background:var(--bg)}
   .li:has(> button + button){flex-wrap:wrap}
   .li:has(> button + button) > .t{flex-basis:100%}
 }
+.robar a{color:var(--info);font-weight:600;text-decoration:none}.robar a:hover{text-decoration:underline}
+/* Handy: Aktionen, die die eigene Rolle nicht darf, ausblenden statt grau anzeigen (spart Platz, Helfer sehen sofort ihre Knöpfe) */
+@media(max-width:700px){.vhead .row button:disabled,.head>button:disabled,.head .row>button:disabled{display:none}}
 </style>
 </head>
 <body>
@@ -734,6 +737,7 @@ const str = v => String(v ?? '');
 const every = t => t.every ? `${t.every} Mon.` : '–';
 const monthName = s => pd(s).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 
+function whoAmI() { return (window.APPAUTH && APPAUTH.member && APPAUTH.member.name) || settings.inspector || ''; }
 function toast(t) { const m = $('msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', 3200); }
 function ask(text) {
   return new Promise(res => {
@@ -754,7 +758,7 @@ const normItem = o => ({ id: o.id || uid(), cat: str(o.cat) || 'Gerät sonstiges
   tests: normTests(o.tests), log: normLog(o.log) });
 const FMS = { 1: ['Einsatzbereit über Funk', '#00873c'], 2: ['Einsatzbereit auf Wache', '#00873c'], 3: ['Einsatz übernommen', '#d97a00'], 4: ['Am Einsatzort', '#d97a00'], 6: ['Nicht einsatzbereit', '#e60005'] };
 const fmsBadge = (v, big) => !isRoom(v) && FMS[v.fms] ? `<span class="fms${big ? ' big' : ''}" style="background:${FMS[v.fms][1]}" title="Status ${v.fms}: ${FMS[v.fms][0]}">${v.fms}</span>` : '';
-function setFms(v, n) { v.fms = String(n); v.fmsTs = new Date().toISOString(); v.fmsBy = settings.inspector || ''; put('vehicles', v, 0); }
+function setFms(v, n) { v.fms = String(n); v.fmsTs = new Date().toISOString(); v.fmsBy = whoAmI() || ''; put('vehicles', v, 0); }
 const normVeh = v => {
   const tests = normTests(v.tests);
   if (!v.tests && v.hu) tests.push({ k: 'Hauptuntersuchung (HU)', every: 24, last: '', due: str(v.hu) });
@@ -861,7 +865,7 @@ function saveSettings() { local(); brand(); syncSpots(); if (!db) return; clearT
 function busy() { const a = document.activeElement; return $('dlg').open || $('run').open || $('ask').open || $('pvd').open || (a && $('main').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); }
 function refresh() { if (busy()) { dirty = true; if ($('blist')) renderBoxList(); return; } render(); }
 $('main').addEventListener('focusout', () => setTimeout(() => { if (dirty && !busy()) render(); }, 0));
-function people() { $('people').innerHTML = [...new Set([...S.items.map(i => i.holder), ...S.items.flatMap(i => i.log.map(l => l.by)), settings.inspector].filter(Boolean))].map(p => `<option value="${esc(p)}">`).join(''); }
+function people() { $('people').innerHTML = [...new Set([...S.items.map(i => i.holder), ...S.items.flatMap(i => i.log.map(l => l.by)), whoAmI()].filter(Boolean))].map(p => `<option value="${esc(p)}">`).join(''); }
 
 /* ================= Kopf, Desktop ================= */
 function brand() {
@@ -1308,7 +1312,7 @@ function vpPostDlg(pre, goList, why0) {
     $('dlgIn').innerHTML = `<div class="hd"><h3>War im Einsatz</h3><button class="s" id="poX">Schließen</button></div>
       <div class="bd"><p class="hint" style="margin-top:0">Die gewählten Boxen kommen auf die Kontrollliste „Nach Einsatz“. Bei der Kontrolle trägst du ein, was fehlt. Das landet dann automatisch auf der Einkaufsliste.</p>
         <div class="g3"><div><label for="poW">Einsatz / Dienst</label><input type="text" id="poW" list="poL" value="${esc(why0 || names[0] || '')}" placeholder="z. B. Hochwasser Ermstal"><datalist id="poL">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
-          <div><label for="poD">Datum</label><input type="date" id="poD" value="${today()}"></div><div><label for="poB">Eingetragen von</label><input type="text" id="poB" list="people" value="${esc(settings.inspector)}"></div></div>
+          <div><label for="poD">Datum</label><input type="date" id="poD" value="${today()}"></div><div><label for="poB">Eingetragen von</label><input type="text" id="poB" list="people" value="${esc(whoAmI())}"></div></div>
         <div class="vlb">Welche Boxen waren draußen?</div>
         <div class="popk">${G.map((g, gi) => { const all = g.boxes.every(b => sel.has(b.id)); return `<div class="pog"><label class="pogh"><input type="checkbox" class="chk" data-pg="${gi}" ${all ? 'checked' : ''}><b>${esc(g.n || g.o)}</b><span class="hint">${g.boxes.length} Boxen</span></label>
           <div class="pob">${g.boxes.map(b => `<button type="button" class="${sel.has(b.id) ? 'on' : ''}" data-pb="${esc(b.id)}" style="--c:${rgb(boxCol(b))}"><b>${esc(b.nr)}</b> ${esc(b.title)}</button>`).join('')}</div></div>`; }).join('') || '<p class="hint">Noch keine Boxen angelegt.</p>'}</div></div>
@@ -1331,7 +1335,7 @@ function vpPostDlg(pre, goList, why0) {
   draw(); d.showModal();
 }
 function vpAllOk(L) {
-  const by = settings.inspector || '';
+  const by = whoAmI() || '';
   L.forEach(b => { b.lines.forEach(l => { if (l.i.trim()) l.n = ''; }); const w = b.post?.why; b.chk = today(); b.chkBy = by; vpEv(b, 'Nach Einsatz kontrolliert: vollständig' + (w ? ' · ' + w : ''), by); b.post = null; put('boxes', b, 0); });
   toast(L.length === 1 ? `Box ${L[0].nr} ist vollständig und wieder einsatzbereit.` : `${L.length} Boxen vollständig und wieder einsatzbereit.`); render();
 }
@@ -1339,7 +1343,7 @@ function vpAllOk(L) {
 function vpUseDlg(b) {
   const d = $('dlg'); d.onclose = null; const q = {};
   $('dlgIn').innerHTML = `<div class="hd"><h3>Verbrauch · Box ${esc(b.nr)}${b.title ? ' · ' + esc(b.title) : ''}</h3><button class="s" id="ugX">Schließen</button></div>
-    <div class="bd"><div class="g2"><div><label for="ugW">Einsatz / Dienst</label><input type="text" id="ugW" list="ugL" value="${esc(b.post?.why || vpMisNames()[0] || '')}"><datalist id="ugL">${vpMisNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist></div><div><label for="ugB">Eingetragen von</label><input type="text" id="ugB" list="people" value="${esc(settings.inspector)}"></div></div>
+    <div class="bd"><div class="g2"><div><label for="ugW">Einsatz / Dienst</label><input type="text" id="ugW" list="ugL" value="${esc(b.post?.why || vpMisNames()[0] || '')}"><datalist id="ugL">${vpMisNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist></div><div><label for="ugB">Eingetragen von</label><input type="text" id="ugB" list="people" value="${esc(whoAmI())}"></div></div>
       <div class="ugl">${b.lines.map((l, i) => l.i.trim() ? `<div class="urow"><span>${esc(l.i)} <span class="hint">(da: ${esc(l.n !== '' ? l.n : l.q)})</span></span><span class="qty"><button class="s" data-ug="${i}|-1" aria-label="einen weniger">−</button><input type="text" inputmode="numeric" data-ugi="${i}" placeholder="0" aria-label="verbraucht ${esc(l.i)}"><button class="s" data-ug="${i}|1" aria-label="einen mehr">+</button></span></div>` : '').join('')}</div></div>
     <div class="ft"><span class="sp"></span><button id="ugNo">Abbrechen</button><button class="p" id="ugOk">Verbrauch buchen</button></div>`;
   $('ugX').onclick = $('ugNo').onclick = () => d.close();
@@ -2081,7 +2085,7 @@ function opsStart(pm) {
     <div class="ft"><span class="sp"></span><button id="osNo">Abbrechen</button><button class="p" id="osOk">Einsatz beginnen</button></div>`;
   $('osX').onclick = $('osNo').onclick = () => d.close();
   $('osOk').onclick = () => { const name = $('osN').value.trim(); if (!name) { toast('Bitte ein Stichwort eingeben.'); $('osN').focus(); return; }
-    const take = $('osTake')?.checked, nm = normMis({ name, place: $('osP').value.trim(), start: $('osS').value || nowLocal(), active: true, by: settings.inspector, map: pm.map || settings.opsMap || '', units: take ? JSON.parse(JSON.stringify(pm.units)) : {}, syms: take ? JSON.parse(JSON.stringify(pm.syms)) : [] });
+    const take = $('osTake')?.checked, nm = normMis({ name, place: $('osP').value.trim(), start: $('osS').value || nowLocal(), active: true, by: whoAmI(), map: pm.map || settings.opsMap || '', units: take ? JSON.parse(JSON.stringify(pm.units)) : {}, syms: take ? JSON.parse(JSON.stringify(pm.syms)) : [] });
     opLog(nm, 'Einsatz angelegt');
     if (take) S.vehicles.forEach(v => { const u = nm.units[v.id]; if (u?.on) opLog(nm, `${v.frn} im Einsatz${u.task ? ': ' + u.task : ''}${u.x != null && isBU(nm) ? ' (Planquadrat ' + pqOf(u.x, u.y) + ')' : ''}${u.crew.length ? ', Besatzung ' + u.crew.map(c => c.n + (c.q ? ' (' + c.q + ')' : '')).join(', ') : ''}`); });
     if (take && nm.syms.length) opLog(nm, `${nm.syms.length} taktische Zeichen übernommen: ${nm.syms.map(tsLabel).join(', ')}`);
@@ -2275,7 +2279,7 @@ function vpCheckDlg(b) {
       <div class="bd"><p class="hint" style="margin-top:0">Trag den Ist-Bestand ein. Was raus ist, setzt du mit „leer“ auf 0. Neues MHD direkt eintragen. Fehlendes landet sofort auf der Einkaufsliste.</p>
         <div class="lines vpk"><span class="lb">Inhalt</span><span class="lb">Soll</span><span class="lb">Ist</span><span class="lb">MHD</span><span class="x0"></span>
         ${L.map((l, i) => l.i.trim() ? `<span><b>${esc(l.i)}</b></span><span class="hint">${esc(l.q)}</span><input type="text" inputmode="numeric" data-kn="${i}" value="${esc(l.n)}" placeholder="${esc(l.q)}" aria-label="Ist ${esc(l.i)}"><input type="date" data-km="${i}" value="${esc(l.m)}" class="${l.m ? 'mh-' + lineSt(l) : ''}" aria-label="MHD ${esc(l.i)}"><button class="s" data-k0="${i}">leer</button>` : '').join('')}</div>
-        <div style="margin-top:12px;max-width:320px"><label for="kcBy">Kontrolliert von</label><input type="text" id="kcBy" list="people" value="${esc(settings.inspector)}"></div></div>
+        <div style="margin-top:12px;max-width:320px"><label for="kcBy">Kontrolliert von</label><input type="text" id="kcBy" list="people" value="${esc(whoAmI())}"></div></div>
       <div class="ft"><span class="sp"></span><button id="kcNo">Abbrechen</button><button class="p" id="kcOk">Kontrolle speichern</button></div>`;
     $('kcX').onclick = $('kcNo').onclick = () => d.close();
     d.querySelectorAll('[data-kn]').forEach(x => x.oninput = e => L[+x.dataset.kn].n = e.target.value.replace(/[^\d]/g, ''));
@@ -2305,7 +2309,7 @@ function vpUseInto(el) {
   const groups = []; hist.forEach(u => { const k = u.d + '|' + u.why + '|' + u.by; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, d: u.d, why: u.why, by: u.by, rows: [] }); g.rows.push(u); });
   el.innerHTML = `<div class="card pad">
       <h3 style="margin-top:0">Verbrauch eintragen</h3><p class="hint" style="margin-top:0">Nach Einsatz oder Dienst: trag ein, was aus den Boxen verbraucht wurde. Der Ist-Bestand sinkt und alles erscheint sofort auf der Einkaufsliste.</p>
-      <div class="g3"><div><label for="uD">Datum</label><input type="date" id="uD" value="${today()}"></div><div><label for="uWhy">Einsatz / Dienst</label><input type="text" id="uWhy" placeholder="z. B. Sanitätsdienst Stadtfest"></div><div><label for="uBy">Eingetragen von</label><input type="text" id="uBy" list="people" value="${esc(settings.inspector)}"></div></div>
+      <div class="g3"><div><label for="uD">Datum</label><input type="date" id="uD" value="${today()}"></div><div><label for="uWhy">Einsatz / Dienst</label><input type="text" id="uWhy" placeholder="z. B. Sanitätsdienst Stadtfest"></div><div><label for="uBy">Eingetragen von</label><input type="text" id="uBy" list="people" value="${esc(whoAmI())}"></div></div>
       <input type="search" id="uQ" placeholder="Inhalt suchen …" value="${esc(f.uq || '')}" aria-label="Inhalt suchen" style="margin:6px 0 10px">
       <div id="uList">${boxes.length ? boxes.map(b => `<div class="ubox" data-ub="${esc(b.id)}"><div class="uh">${boxTag(b)}${b.frn ? ` <span class="hint">· ${esc(b.frn)}</span>` : ''}</div>
         ${b.lines.map((l, i) => l.i.trim() ? `<div class="urow" data-un="${esc(lkey(l.i))}"><span>${esc(l.i)} <span class="hint">(da: ${esc(l.n !== '' ? l.n : l.q)})</span></span><span class="qty"><button class="s" data-um="${esc(b.id)}|${i}|-1" aria-label="einen weniger">−</button><input type="text" inputmode="numeric" data-u="${esc(b.id)}|${i}" value="" placeholder="0" aria-label="verbraucht ${esc(l.i)}"><button class="s" data-um="${esc(b.id)}|${i}|1" aria-label="einen mehr">+</button></span></div>` : '').join('')}</div>`).join('') : '<div class="empty">Noch keine Boxen.</div>'}</div>
@@ -2330,7 +2334,7 @@ function vpNewDlg() {
   $('tnClose').onclick = () => d.close();
   d.querySelectorAll('[data-tn]').forEach(x => x.onclick = () => {
     const t = VP_TPL[+x.dataset.tn], last = vpBoxes().at(-1);
-    const b = normBox({ nr: nextNr(true), vp: true, frn: last?.frn || '', col: t ? t.col : 'rot', title: t ? t.t : '', every: 3, chk: today(), chkBy: settings.inspector || '', lines: t ? t.l.map(([i, q]) => ({ i, q, n: '', m: '' })) : [] });
+    const b = normBox({ nr: nextNr(true), vp: true, frn: last?.frn || '', col: t ? t.col : 'rot', title: t ? t.t : '', every: 3, chk: today(), chkBy: whoAmI() || '', lines: t ? t.l.map(([i, q]) => ({ i, q, n: '', m: '' })) : [] });
     S.boxes.push(b); sortBoxes(); curBox = b.id; put('boxes', b); d.close(); vpTab = 'box'; render();
     setTimeout(() => $(t ? 'eFrn' : 'eTitle')?.focus(), 0);
   });
@@ -2632,7 +2636,7 @@ function checkDlg(col, id, ti, back) {
       <div class="g3">
         <div><label for="cK">Prüfart</label><select id="cK">${o.tests.map((t, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${esc(t.k)}</option>`).join('')}</select></div>
         <div><label for="cD">Datum</label><input type="date" id="cD" value="${today()}"></div>
-        <div><label for="cBy">Geprüft von</label><input type="text" id="cBy" list="people" value="${esc(settings.inspector)}"></div>
+        <div><label for="cBy">Geprüft von</label><input type="text" id="cBy" list="people" value="${esc(whoAmI())}"></div>
         ${agg ? `<div><label for="cH">Betriebsstunden</label><input type="number" id="cH" step="0.1" value="${esc(o.hours)}"></div>` : ''}
         ${isV ? `<div><label for="cKm">Kilometerstand</label><input type="number" id="cKm" value="${esc(o.km)}"></div>` : ''}
       </div>
@@ -2675,7 +2679,7 @@ function runDlg(v, ti, back) {
     R.rows = [...tplRows(tp), ...loadRows(), ...old.filter(r => r.x)].map(r => { const o = old.find(y => key(y) === key(r)); return o ? { ...r, ist: o.ist, st: o.st, note: o.note } : r; }); };
   let draft = null; try { draft = JSON.parse(localStorage.getItem(DKEY(v.id))); } catch (e) {}
   const t0 = v.tests[ti], tp0 = tplFor(t0);
-  const R = { k: ti, tpl: tp0?.id || '', d: today(), by: settings.inspector, km: v.km, note: '', vok: true, load: tp0 ? tp0.load : !NOLOAD.test(t0.k), take: true, rows: [] };
+  const R = { k: ti, tpl: tp0?.id || '', d: today(), by: whoAmI(), km: v.km, note: '', vok: true, load: tp0 ? tp0.load : !NOLOAD.test(t0.k), take: true, rows: [] };
   if (draft && draft.k === ti && Array.isArray(draft.rows)) { const { rows, ...rest } = draft; Object.assign(R, rest); build(rows); toast('Angefangene Prüfung wird fortgesetzt.'); } else build();
   const keep = () => { try { localStorage.setItem(DKEY(v.id), JSON.stringify({ ...R, rows: R.rows.filter(r => r.st || r.ist || r.note || r.x).map(({ w, ...r }) => r) })); } catch (e) {} };
   const drop = () => { try { localStorage.removeItem(DKEY(v.id)); } catch (e) {} };
@@ -3056,7 +3060,7 @@ function retireDlg(id, back) {
     <div class="bd"><p style="margin-top:0"><b>${esc(it.name)}</b>${it.serial ? ' · <span class="mono">' + esc(it.serial) + '</span>' : ''}<br><span class="hint">${esc(whereOf(it))}${it.defect ? ' · Mangel: ' + esc(lastDefectNote(it)) : ''}</span></p>
       ${Number(it.qty) > 1 ? `<div style="margin-bottom:12px"><label for="tQ">Wie viele aussondern? (von ${esc(it.qty)})</label><input type="number" id="tQ" min="1" max="${esc(it.qty)}" value="${esc(it.qty)}"></div>` : ''}
       <div class="g2"><div><label for="tHow">Was passiert damit?</label><select id="tHow">${HOW.map(h => `<option>${h}</option>`).join('')}</select></div><div><label for="tD">Datum</label><input type="date" id="tD" value="${today()}"></div></div>
-      <div class="g2"><div><label for="tBy">Ausgesondert von</label><input type="text" id="tBy" list="people" value="${esc(settings.inspector)}"></div><div></div></div>
+      <div class="g2"><div><label for="tBy">Ausgesondert von</label><input type="text" id="tBy" list="people" value="${esc(whoAmI())}"></div><div></div></div>
       <label for="tWhy">Grund</label><textarea id="tWhy" placeholder="z. B. nicht mehr reparabel, Reparatur unwirtschaftlich">${esc(it.defect ? lastDefectNote(it) : '')}</textarea>
       <p class="hint">Das Gerät verschwindet aus Beladung, Listen, Prüfungen und Mängeln und kommt ins Archiv „Ausgesondert“ unter Mängel. Von dort kannst du es bei Bedarf wiederherstellen.</p></div>
     <div class="ft"><span class="sp"></span><button id="tCancel">Abbrechen</button><button class="p" id="tSave">Aussondern</button></div>`;
@@ -3080,9 +3084,9 @@ async function restoreRet(id) {
   const r = S.retired.find(x => x.id === id); if (!r) return;
   if (!await ask(`„${r.name}“ wiederherstellen? Es kommt zurück an den alten Platz${r.boxId && !S.boxes.some(b => b.id === r.boxId) ? ' (die Kiste gibt es nicht mehr, daher ohne Kiste)' : ''}.`)) return;
   const { ret, ...o } = r, same = S.items.find(x => x.id === r.id);
-  if (same) { same.qty = String((Number(same.qty) || 0) + (Number(r.qty) || 1)); same.log.push({ d: today(), k: 'Wiederhergestellt', by: settings.inspector, ok: true, note: `${r.qty} Stück aus dem Archiv`, hours: '' }); put('items', same, 0); }
+  if (same) { same.qty = String((Number(same.qty) || 0) + (Number(r.qty) || 1)); same.log.push({ d: today(), k: 'Wiederhergestellt', by: whoAmI(), ok: true, note: `${r.qty} Stück aus dem Archiv`, hours: '' }); put('items', same, 0); }
   else { const it = normItem(o); if (it.boxId && !S.boxes.some(b => b.id === it.boxId)) it.boxId = ''; if (it.vehId && !S.vehicles.some(v => v.id === it.vehId)) it.vehId = '';
-    it.log.push({ d: today(), k: 'Wiederhergestellt', by: settings.inspector, ok: true, note: 'aus dem Archiv', hours: '' }); upsert('items', it, 0); }
+    it.log.push({ d: today(), k: 'Wiederhergestellt', by: whoAmI(), ok: true, note: 'aus dem Archiv', hours: '' }); upsert('items', it, 0); }
   await del('retired', r.id); autoLabels(); toast('Wiederhergestellt.'); render();
 }
 
@@ -3095,7 +3099,7 @@ function reportDlg(preCol, preId, pre) {
     <div class="hd"><h3>Mangel melden</h3><button class="s" id="rClose">Schließen</button></div>
     <div class="bd">
       <div style="margin-bottom:12px"><label for="rObj">Betrifft</label><select id="rObj">${opts}</select></div>
-      <div class="g2"><div><label for="rBy">Gemeldet von</label><input type="text" id="rBy" list="people" value="${esc(settings.inspector)}"></div><div><label for="rD">Datum</label><input type="date" id="rD" value="${today()}"></div></div>
+      <div class="g2"><div><label for="rBy">Gemeldet von</label><input type="text" id="rBy" list="people" value="${esc(whoAmI())}"></div><div><label for="rD">Datum</label><input type="date" id="rD" value="${today()}"></div></div>
       <label for="rN">Was ist kaputt?</label><textarea id="rN" placeholder="z. B. Stecker gebrochen, Akku hält nicht, Blaulicht links ohne Funktion"></textarea>
       <p class="hint">Geräte mit Mangel gelten als gesperrt, bis der Mangel als behoben eingetragen ist.</p>
     </div>
@@ -3119,7 +3123,7 @@ function fixDlg(col, id) {
   $('dlgIn').innerHTML = `
     <div class="hd"><h3>Mangel behoben</h3><button class="s" id="fClose">Schließen</button></div>
     <div class="bd"><p style="margin-top:0"><b>${esc(col === 'vehicles' ? o.frn : o.name)}</b><br><span class="hint">${esc(lastDefectNote(o))}</span></p>
-      <div class="g2"><div><label for="fBy">Erledigt von</label><input type="text" id="fBy" list="people" value="${esc(settings.inspector)}"></div><div><label for="fD">Datum</label><input type="date" id="fD" value="${today()}"></div></div>
+      <div class="g2"><div><label for="fBy">Erledigt von</label><input type="text" id="fBy" list="people" value="${esc(whoAmI())}"></div><div><label for="fD">Datum</label><input type="date" id="fD" value="${today()}"></div></div>
       <label for="fN">Was wurde gemacht?</label><textarea id="fN" placeholder="z. B. Stecker getauscht, Gerät geprüft"></textarea></div>
     <div class="ft">${col === 'items' ? '<button id="fRet">Nicht reparabel: aussondern</button>' : ''}<span class="sp"></span><button id="fCancel">Abbrechen</button><button class="p" id="fSave">Als behoben speichern</button></div>`;
   $('fRet') && ($('fRet').onclick = () => { d.close(); retireDlg(o.id); });
@@ -3248,7 +3252,7 @@ function lockDlg(v, lock) {
   $('dlgIn').innerHTML = `
     <div class="hd"><h3>${isRoom(v) ? 'Raum' : 'Fahrzeug'} ${lock ? 'sperren' : 'wieder freigeben'}</h3><button class="s" id="lClose">Schließen</button></div>
     <div class="bd"><p style="margin-top:0"><b>${esc(v.frn)}</b>${lock ? '<br><span class="hint">' + (isRoom(v) ? 'Der Raum' : 'Das Fahrzeug') + ' wird überall rot markiert und als nicht einsatzbereit geführt, bis du es wieder freigibst.</span>' : `<br><span class="hint">Gesperrt seit ${fmt(v.lockSince)}: ${esc(v.lockNote)}</span>`}</p>
-      <div class="g2"><div><label for="lBy">${lock ? 'Gesperrt von' : 'Freigegeben von'}</label><input type="text" id="lBy" list="people" value="${esc(settings.inspector)}"></div><div><label for="lD">Datum</label><input type="date" id="lD" value="${today()}"></div></div>
+      <div class="g2"><div><label for="lBy">${lock ? 'Gesperrt von' : 'Freigegeben von'}</label><input type="text" id="lBy" list="people" value="${esc(whoAmI())}"></div><div><label for="lD">Datum</label><input type="date" id="lD" value="${today()}"></div></div>
       <label for="lN">${lock ? 'Grund' : 'Was wurde gemacht?'}</label><textarea id="lN" placeholder="${lock ? 'z. B. Bremsen defekt, Motorschaden, Werkstatt' : 'z. B. Reparatur in der Werkstatt erledigt'}"></textarea></div>
     <div class="ft"><span class="sp"></span><button id="lCancel">Abbrechen</button><button class="p" id="lSave">${lock ? 'Fahrzeug sperren' : 'Freigeben'}</button></div>`;
   const close = () => { d.close(); render(); };
@@ -4075,7 +4079,7 @@ function mailText(v) {
       `Offene Termine: ${o.length}${o.length ? ` (davon ${o.filter(d => d.s === 'over').length} überfällig)` : ''} · Offene Mängel: ${defects().length} · Nachbestellen: ${lowStock().length}`, '');
     S.vehicles.forEach(x => { const s = vehStats(x); L.push(`- ${x.frn}: ${x.locked ? 'GESPERRT (' + x.lockNote + '), ' : ''}${s.open.length || s.defs.length ? `${s.open.length} Termine offen, ${s.defs.length} Mängel` : 'alles in Ordnung'}`); });
   }
-  L.push('', 'Details stehen in der angehängten PDF.', '', 'Viele Grüße', settings.inspector || '');
+  L.push('', 'Details stehen in der angehängten PDF.', '', 'Viele Grüße', whoAmI() || '');
   return L.join('\n');
 }
 function mailDlg(v) {
@@ -4164,7 +4168,7 @@ $('main').addEventListener('click', e => {
   const rt2 = t.closest('[data-ret2]'); if (rt2) { e.stopPropagation(); retireDlg(rt2.dataset.ret2); return; }
   const ur = t.closest('[data-unret]'); if (ur) { e.stopPropagation(); restoreRet(ur.dataset.unret); return; }
   const rf = t.closest('[data-rfill]'); if (rf) { const r = S.reports.find(x => x.id === rf.dataset.rfill); if (r) { const v = S.vehicles.find(x => x.id === r.vid);
-    if (v) { v.log.push({ d: today(), k: 'Material aufgefüllt', by: settings.inspector, ok: true, note: `${r.qty ? r.qty + ' × ' : ''}${r.what}${r.spot ? ' (' + r.spot + ')' : ''} · gemeldet von ${r.by}${r.text ? ', ' + r.text : ''}`, hours: '' }); put('vehicles', v, 0); }
+    if (v) { v.log.push({ d: today(), k: 'Material aufgefüllt', by: whoAmI(), ok: true, note: `${r.qty ? r.qty + ' × ' : ''}${r.what}${r.spot ? ' (' + r.spot + ')' : ''} · gemeldet von ${r.by}${r.text ? ', ' + r.text : ''}`, hours: '' }); put('vehicles', v, 0); }
     del('reports', r.id); toast(v ? `Als aufgefüllt im Verlauf von ${v.frn} vermerkt.` : 'Als aufgefüllt erledigt.'); render(); } return; }
   const rd = t.closest('[data-rdel]'); if (rd) { const r = S.reports.find(x => x.id === rd.dataset.rdel); if (r) ask(`Meldung von ${r.by} verwerfen?`).then(y => { if (y) { del('reports', r.id); toast('Meldung verworfen.'); render(); } }); return; }
   const chk = t.closest('[data-chk]'); if (chk) { e.stopPropagation(); const [c, id, ti] = chk.dataset.chk.split('|'); checkDlg(c, id, +ti); return; }

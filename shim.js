@@ -22,7 +22,7 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
 #gate .gm{margin-top:12px;font-size:14px;min-height:1em}#gate .gm.e{color:#b00004}#gate .gm.o{color:#1f7a3a}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const org = () => { try { return escH(JSON.parse(localStorage.getItem('kistenverwaltung_v1') || '{}').settings?.org || ''); } catch (_) { return ''; } };
+  const org = () => { try { return escH(JSON.parse(localStorage.getItem('kistenverwaltung_v1') || '{}').settings?.org || 'DRK Bad Urach'); } catch (_) { return 'DRK Bad Urach'; } };
   let gate = null;
   function showGate(mode, msg, err) {
     if (!gate) { gate = document.createElement('div'); gate.id = 'gate'; document.body.appendChild(gate); }
