@@ -313,6 +313,8 @@ _n = _tmp.count('settings.inspector'); _tmp = _tmp.replace('settings.inspector',
 for i, k in enumerate(_keep): _tmp = _tmp.replace(f'@@KEEP{i}@@', k)
 assert _n >= 15, _n; src = _tmp
 R("function toast(t) {", "function whoAmI() { return (window.APPAUTH && APPAUTH.member && APPAUTH.member.name) || settings.inspector || ''; }\nfunction toast(t) {")
+# Aufgeräumte Ansicht: Nebenaktionen ins Mehr-Menü, eingeklappte Listen
+R('/* ================= Lagebild (Fernseher)', mod('tidy.js') + '\n/* ================= Lagebild (Fernseher)')
 # Erscheinungsbild zuletzt, damit es die älteren Regeln überschreibt
 R('</style>\n</head>', mod('design.css') + '</style>\n</head>')
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf8').write(src); print('fertig:', len(src), 'Zeichen')

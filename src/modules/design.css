@@ -120,3 +120,36 @@ main>.lb{background:var(--bg)}
 .robar a{color:var(--info);font-weight:600;text-decoration:none}.robar a:hover{text-decoration:underline}
 /* Handy: Aktionen, die die eigene Rolle nicht darf, ausblenden statt grau anzeigen (spart Platz, Helfer sehen sofort ihre Knöpfe) */
 @media(max-width:700px){.vhead .row button:disabled,.head>button:disabled,.head .row>button:disabled{display:none}}
+/* ===== Aufgeräumt: Mehr-Menü, eingeklappte Hinweise, ruhigere Abstände ===== */
+details.tmore{position:relative;display:inline-block}
+details.tmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:var(--fill);font-weight:600;color:var(--ink);min-height:40px;user-select:none}
+details.tmore>summary::-webkit-details-marker{display:none}
+details.tmore>summary span[aria-hidden]{letter-spacing:1px;font-size:11px}
+details.tmore[open]>summary{background:var(--line)}
+.tmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:230px;background:var(--card);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08);padding:6px;display:flex;flex-direction:column}
+.tmenu>button,.tmenu>label.btn{display:block!important;width:100%;text-align:left;background:none!important;color:var(--ink)!important;border-radius:9px;padding:11px 12px;font-weight:500;box-shadow:none;margin:0}
+.tmenu>button+button{border-top:.5px solid var(--line);border-radius:0}
+.tmenu>button:hover,.tmenu>button:focus-visible{background:var(--fill)!important;border-radius:9px}
+.tmenu>button.d{color:var(--redt)!important}
+.tmenu>button:disabled{display:none!important}
+details.tfold>summary{cursor:pointer;color:var(--mute);font-size:14px;font-weight:500;padding:2px 0}
+details.tfold[open]>summary{margin-bottom:10px}
+.tfb{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){
+  main>.head{flex-wrap:wrap;gap:8px}
+  main>.head>h2{flex:1 1 100%}
+  main>.head>button.p{flex:1}
+  details.tmore .tml{display:none}
+  .vhead .row{flex-wrap:nowrap!important;display:flex}.vhead .row>button{flex:1 1 0!important;min-width:0!important;width:auto!important}.vhead .row>details.tmore{flex:none}
+  /* Funkstatus kompakt: 5 Tasten in einer Zeile, Text steht oben neben der großen Zahl */
+  .fmsp{gap:10px;padding:12px}
+  .fmsp .keys{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px}
+  .fmsp .keys button{min-height:46px!important;padding:6px 2px!important}
+  .fmsp .keys small{display:none}
+  /* Filter-Chips in einer wischbaren Zeile statt mehrerer Reihen */
+  main .card.pad>.filters,main>.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  main .card.pad>.filters::-webkit-scrollbar{display:none}
+  main .card.pad>.filters .chip{flex:none}
+  /* Hinweis „Tippen öffnet …“ ist am Handy selbsterklärend */
+  .vtip{display:none}
+}

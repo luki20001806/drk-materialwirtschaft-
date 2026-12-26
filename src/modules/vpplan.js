@@ -72,8 +72,9 @@ function vppCalc(o, w) {
   if (H >= 12) wagons.push(...EGB_WAGEN.filter(w => w.st === 'Nachschub'));
   if (o.bt === 'ja') wagons.push(...EGB_WAGEN.filter(w => w.st === 'optional'));
   const hints = [];
-  const kocher = Math.ceil(lh / 20);   // Richtwert aus dem Konzept: 1 Wasserkocher ≈ 20 l heißes Wasser pro Stunde
-  hints.push(`Heißes Wasser: ca. ${Math.ceil(lh)} l insgesamt. Ein Wasserkocher schafft ca. 20 l pro Stunde, also früh anfangen. Nur Trinkwasser verwenden, nur ein Heizgerät pro Stromkreis, Kabeltrommel ganz abrollen.`);
+  // Richtwert aus dem Konzept: 2 Wasserkocher (V4.3) zusammen ≈ 40 l heißes Wasser pro Stunde, also 20 l in ca. 30 Minuten
+  const std = lh / 40, kocher = 2;
+  hints.push(`Heißes Wasser: ca. ${Math.ceil(lh)} l insgesamt. Die zwei Wasserkocher schaffen zusammen ca. 40 l pro Stunde (20 l in ca. 30 Minuten)${std > 1 ? `, für alles also gut ${Math.round(std * 2) / 2} Stunden` : ''}. Früh anfangen. Jeder Kocher an einem eigenen Stromkreis, nur Trinkwasser, Kabeltrommel ganz abrollen.`);
   if (H > 4) hints.push('Kaffee nach etwa 4 Stunden frisch ansetzen, Reste nicht stundenlang warmhalten.');
   if (P > 50) hints.push('Über 50 Personen: EGB 2 mitnehmen. Die Getränke aus der Garage reichen für 50, den Rest zukaufen (Getränkehandel, Großmarkt).');
   if (tk === 'hitze' || tk === 'warm') hints.push('Viel trinken lassen: Wasser früh kühl stellen, Ausgabe im Schatten, Durstlöscher bevorzugen.', 'Lebensmittel nicht in der Sonne stehen lassen. Wurst und Milchprodukte kühlen.');
