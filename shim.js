@@ -1,5 +1,7 @@
 /* Verbindet die App mit Supabase: Anmeldung, Datenbank mit Live-Abgleich, Rollen, Kartenablage.
    Stellt dieselbe Schnittstelle bereit, die die App bisher in Claude genutzt hat (claude.use('db') usw.). */
+// Schutz gegen Einbetten in fremde Seiten (Klick-Täuschung): Die App läuft nur als eigenes Fenster.
+try { if (window.top !== window.self) { window.top.location = window.self.location.href; } } catch (_) { document.documentElement.style.display = 'none'; }
 (() => {
   const C = window.APP_CONFIG || {};
   const configured = C.supabaseUrl && !/DEIN-PROJEKT/.test(C.supabaseUrl) && C.supabaseKey && !/DEIN-ANON/.test(C.supabaseKey);
@@ -9,22 +11,23 @@
 
   /* ---------- Anmeldemaske ---------- */
   const css = `#gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#f3f1ef);display:flex;align-items:center;justify-content:center;padding:20px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink,#1d1d1f)}
-#gate .gbox{background:var(--card,#fff);border:1px solid var(--line,#dcd7d2);border-radius:14px;padding:26px 24px;width:100%;max-width:380px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+#gate .gbox{background:var(--card,#fff);border:0;border-radius:20px;padding:30px 28px;width:100%;max-width:380px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
 #gate .gh{display:flex;align-items:center;gap:10px;margin-bottom:6px}#gate .gx{width:28px;height:28px;position:relative;flex:none}
 #gate .gx:before,#gate .gx:after{content:"";position:absolute;background:#e60005}#gate .gx:before{left:9px;top:0;width:10px;height:28px}#gate .gx:after{top:9px;left:0;height:10px;width:28px}
 #gate h2{margin:0;font-size:20px}#gate .gs{color:var(--mute,#6b6662);margin:0 0 18px;font-size:14px}
 #gate label{display:block;font-size:13px;color:var(--mute,#6b6662);margin:10px 0 4px}
 #gate input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line,#dcd7d2);border-radius:9px;font:inherit;background:var(--bg,#fff);color:inherit}
 #gate button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:9px;background:#e60005;color:#fff;font:600 15px inherit;cursor:pointer}
-#gate button.l{background:none;color:var(--ink,#1d1d1f);margin-top:8px;padding:8px;font-weight:400;text-decoration:underline}
+#gate button.l{background:none;color:var(--ink,#1d1d1f);margin-top:8px;padding:8px;font-weight:500}
 #gate .gm{margin-top:12px;font-size:14px;min-height:1em}#gate .gm.e{color:#b00004}#gate .gm.o{color:#1f7a3a}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const org = () => { try { return JSON.parse(localStorage.getItem('kistenverwaltung_v1') || '{}').settings?.org || ''; } catch (_) { return ''; } };
+  const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const org = () => { try { return escH(JSON.parse(localStorage.getItem('kistenverwaltung_v1') || '{}').settings?.org || ''); } catch (_) { return ''; } };
   let gate = null;
   function showGate(mode, msg, err) {
     if (!gate) { gate = document.createElement('div'); gate.id = 'gate'; document.body.appendChild(gate); }
     const head = `<div class="gh"><span class="gx" aria-hidden="true"></span><h2>Materialwirtschaft</h2></div><p class="gs">${org() || 'DRK'}</p>`;
-    const m = msg ? `<div class="gm ${err ? 'e' : 'o'}">${msg}</div>` : '<div class="gm"></div>';
+    const m = msg ? `<div class="gm ${err ? 'e' : 'o'}">${escH(msg)}</div>` : '<div class="gm"></div>';
     let h = '';
     if (mode === 'nocfg') h = `<p>Die App ist noch nicht mit dem Server verbunden. In <b>config.js</b> fehlen Project URL und anon key aus Supabase.</p>`;
     else if (mode === 'login') h = `<form id="gF"><label for="gE">E-Mail</label><input id="gE" type="email" autocomplete="username" required>
@@ -99,12 +102,24 @@
   AUTH.signOut = async () => { try { localStorage.removeItem('kistenverwaltung_v1'); } catch (_) {} await sb?.auth.signOut(); location.reload(); };
 
   /* ---------- Mitglieder (Rollen) ---------- */
-  AUTH.listMembers = async () => { const { data, error } = await sb.from('members').select('*').order('name'); if (error) throw error; return AUTH.members = data || []; };
+  AUTH.listMembers = async () => {
+    if (AUTH.role === 'admin') { const r = await sb.rpc('admin_members'); if (!r.error) return AUTH.members = r.data || []; }   // mit E-Mail (nur Admin, ab schema_sicherheit.sql)
+    const { data, error } = await sb.from('members').select('*').order('name'); if (error) throw error; return AUTH.members = data || [];
+  };
   AUTH.pending = 0;
   AUTH.countPending = async () => { if (AUTH.role !== 'admin') { AUTH.pending = 0; return; } const m = await AUTH.listMembers().catch(() => AUTH.members); const n = m.filter(x => x.role === 'neu').length; if (n !== AUTH.pending) { AUTH.pending = n; window.__roleChanged?.(); } };
   AUTH.setRole = async (id, role) => { const { error } = await sb.from('members').update({ role }).eq('user_id', id); if (error) throw error; };
   AUTH.removeMember = async id => { const { error } = await sb.from('members').delete().eq('user_id', id); if (error) throw error; };
   AUTH.setPassword = async (id, pw) => { const { error } = await sb.rpc('admin_set_password', { uid: id, pw }); if (error) throw error; };
+  // Gemeinsam genutztes Gerät (z. B. Laptop in der Wache): nach x Minuten ohne Bedienung abmelden. Einstellung gilt nur für dieses Gerät.
+  let idleT = 0, idleLast = Date.now();
+  AUTH.idleMin = () => Number(localStorage.getItem('kv_autologout') || 0);
+  AUTH.setIdleMin = m => { m ? localStorage.setItem('kv_autologout', String(m)) : localStorage.removeItem('kv_autologout'); idleLast = Date.now(); };
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { idleLast = Date.now(); }, { passive: true, capture: true }));
+  clearInterval(idleT); idleT = setInterval(() => { const m = AUTH.idleMin(); if (m && AUTH.user && !document.body.classList.contains('lbmode') && Date.now() - idleLast > m * 60000) { idleLast = Date.now(); AUTH.signOut(); } }, 30000);
+  // Änderungsverlauf (nur Admin, ab schema_sicherheit.sql)
+  AUTH.history = async (onlyDeleted) => { let q = sb.from('docs_history').select('hid,col,id,op,data,at,by').order('at', { ascending: false }).limit(150); if (onlyDeleted) q = q.eq('op', 'delete'); const { data, error } = await q; if (error) throw error; return data || []; };
+  AUTH.restore = async hid => { const { error } = await sb.rpc('restore_doc', { h: hid }); if (error) throw error; };
   AUTH.changeMyPassword = async pw => { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; };
   AUTH.setMyName = async n => { const { error } = await sb.rpc('set_my_name', { n }); if (error) throw error; if (AUTH.member) AUTH.member.name = n; };
 
@@ -191,7 +206,14 @@
           }
           throw Object.assign(new Error('Konflikt'), { code: 'conflict' });
         },
-        async delete() { cache[col]?.delete(id); const { error } = await sb.from('docs').delete().eq('col', col).eq('id', id); if (error) throw errOf(error); },
+        async delete() {
+          const prev = cache[col]?.get(id); cache[col]?.delete(id);
+          const { data, error } = await sb.from('docs').delete().eq('col', col).eq('id', id).select('id'); if (error) throw errOf(error);
+          if (!data?.length) {   // nichts gelöscht: entweder gab es den Eintrag nie auf dem Server, oder die Rolle darf nicht löschen
+            const { data: still } = await sb.from('docs').select('id').eq('col', col).eq('id', id).maybeSingle();
+            if (still) { if (prev !== undefined) cache[col]?.set(id, prev); throw new Error('Löschen dürfen nur Admin, Leitung und Material-/Gerätewart.'); }
+          }
+        },
         async get() { await ensure(); return docSnap(path); },
         onSnapshot(cb, onErr) { (docL[path] ||= []).push(cb); ensure().then(() => cb(docSnap(path)), e => onErr?.(e)); return () => docL[path] = docL[path].filter(f => f !== cb); }
       };

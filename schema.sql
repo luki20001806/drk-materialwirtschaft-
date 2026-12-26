@@ -1,4 +1,5 @@
 -- DRK Materialwirtschaft: Tabellen, Rechte und Live-Abgleich.
+-- Hinweis: Wird dieses Skript erneut ausgeführt, danach auch schema_sicherheit.sql noch einmal ausführen (sonst gelten wieder die alten Lösch- und E-Mail-Regeln).
 -- In Supabase unter "SQL Editor" einfügen und einmal ausführen.
 
 -- Mitglieder und Rollen. 'neu' = registriert, aber noch nicht freigeschaltet.

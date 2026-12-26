@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 import psycopg2
 from drk_regal import logik, main
 DSN, EGB = sys.argv[1:3]
+PORT = int(os.environ.get('PORT', 8080))            # belegt PORT und PORT + 19
 logik.CAL_S, logik.LOST_S, logik.NEAR_S, logik.DEAF_S, logik.LEVEL_S = 3, 4, 1, 6, 3
 db = psycopg2.connect(DSN); db.autocommit = True; q = db.cursor()
 def one(s, *a): q.execute(s, a); r = q.fetchone(); return r and r[0]
@@ -32,9 +33,9 @@ assert denied(lambda: rpc(None, "select count(*) from docs")); assert denied(lam
 assert denied(lambda: rpc(None, "select regal_sync('falsch')")); assert denied(lambda: rpc(None, "select regal_sync(null)"))
 dev = rpc(uid, "select regal_neu('Lagerregal Box 1')"); print('Rechte ok')
 
-stub = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), 'server_stub.py'), DSN, '8099']); time.sleep(1)
-atexit.register(lambda: stub.kill()); tmp = tempfile.mkdtemp(); T = main.Terminal({'url': 'http://127.0.0.1:8099', 'key': 'k', 'token': dev['token']}, tmp)
-T.serve(8080)
+stub = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), 'server_stub.py'), DSN, str(PORT + 19)]); time.sleep(1)
+atexit.register(lambda: stub.kill()); tmp = tempfile.mkdtemp(); T = main.Terminal({'url': f'http://127.0.0.1:{PORT + 19}', 'key': 'k', 'token': dev['token']}, tmp)
+T.serve(PORT)
 for f in (T.sync_loop, T.tick_loop): threading.Thread(target=f, daemon=True).start()
 sig = {f'A1B2C3{n:02X}': [-62 - n % 15, 0, False] for n in range(len(boxes) + 1)}
 def air():
@@ -50,7 +51,7 @@ def wait(f, s=15, what=''):
         time.sleep(.1)
     raise SystemExit('FEHLT: ' + what)
 def http(p, d=None, ct='application/json'):
-    r = urllib.request.Request('http://127.0.0.1:8080' + p, json.dumps(d).encode() if d is not None else None, {'Content-Type': ct})
+    r = urllib.request.Request(f'http://127.0.0.1:{PORT}' + p, json.dumps(d).encode() if d is not None else None, {'Content-Type': ct})
     try: return json.load(urllib.request.urlopen(r))
     except urllib.error.HTTPError as e: return {'code': e.code}
 box = lambda i: one("select data from docs where col='boxes' and id=%s", f'mkbox{i:02d}ab')
@@ -68,7 +69,7 @@ assert LOGIN('Ben', '80215')['code'] == 400, 'gesperrt nach 5 Fehlversuchen'; q.
 assert denied(lambda: rpc(None, "select regal_login('falsch', %s, '4711')", U['Anna']))
 assert LOGIN('Ben', '80215')['ok'] and http('/api/state')['user']['name'] == 'Ben Muster'; OUT(); assert LOGIN('Anna', '4711')['ok']; print('Anmeldung ok')
 assert http('/api/assign', dict(box='mkbox00ab', tag='A1B2C300'), ct='text/plain') == {'code': 400}
-try: urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8080/api/state', headers={'Host': 'fremd.example'})); raise SystemExit('FEHLT: fremder Hostname abgewiesen')
+try: urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{PORT}/api/state', headers={'Host': 'fremd.example'})); raise SystemExit('FEHLT: fremder Hostname abgewiesen')
 except urllib.error.HTTPError as e: assert e.code == 403
 for n in range(len(boxes)): assert http('/api/assign', dict(box=f'mkbox{n:02d}ab', tag=f'A1B2C3{n:02X}'))['ok']
 wait(lambda: tag(len(boxes) - 1) and tag(len(boxes) - 1).get('in') is True and tag(0)['in'] is True, 40, 'eingelernt'); print('Zuordnen und Einlernen ok')
@@ -101,7 +102,7 @@ stub.kill(); stub.wait()
 assert LOGIN('Anna', '4712')['code'] == 400 and LOGIN('Anna', '4711')['ok'] and LOGIN('Ben', '80215')['ok'], 'Anmeldung ohne Netz'
 assert http('/api/check', dict(box='mkbox03ab', ist={'0': 0}))['ok']; T.srv.wake.set(); wait(lambda: not T.srv.online, 10, 'offline'); assert sum(e['t'] == 'check' for e in T.srv.queue) == 1 and box(3)['post']
 assert not next(x for x in http('/api/state')['boxes'] if x['id'] == 'mkbox03ab')['post']
-stub = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), 'server_stub.py'), DSN, '8099'])
+stub = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), 'server_stub.py'), DSN, str(PORT + 19)])
 time.sleep(1); T.srv.wake.set(); wait(lambda: not box(3)['post'], 25, 'nachgeliefert'); b = box(3)
 assert b['lines'][0]['n'] == '0' and b['chkBy'] == 'Ben Muster' and b['ev'][-1]['t'] == 'Nach Einsatz kontrolliert, Fehlendes auf Einkaufsliste · Hochwasser Ermstal', b; print('Offline-Kontrolle nachgeliefert ok')
 q.execute("update docs set data = jsonb_set(data, '{lines,1,n}', '\"0 Pkg\"') where id='mkbox05ab'")          # alter Eintrag mit Text darf die Kontrolle nicht verhindern
@@ -113,6 +114,17 @@ assert [e['by'] for e in box(4)['ev']].count('Cem Test') == 1 and not any(e['by'
 L = rpc(U['Cem'], "select jsonb_agg(l order by id) from regal_log l"); assert {'out', 'in', 'check', 'assign', 'claim'} <= {x['was'] for x in L} and any(x['was'] == 'check' and x['wer'] == 'Ben Muster' and '0 statt' in x['txt'] for x in L); print('Doppelte und kaputte Ereignisse ok')
 rev = T.srv.data['rev']; assert 'boxes' not in rpc(None, "select regal_sync(%s,'[]',null,%s)", dev['token'], rpc(None, "select regal_sync(%s)", dev['token'])['rev']); print('Sparsamer Abgleich ok')
 q.execute("insert into auth.users(email, raw_user_meta_data) values('n@x', '{\"name\":\"Neu\"}') returning id"); neu = q.fetchone()[0]; assert rpc(neu, "select count(*) from regal_log") == 0 and denied(lambda: rpc(neu, "select regal_pin('4711')")); print('Verlauf und Rechte ok')
+if one("select 1 from pg_trigger where tgname='docs_log'"):                   # zusammen mit schema_sicherheit.sql
+    T.last_status = 0; T.srv.wake.set(); time.sleep(2); rpc(None, "select regal_sync(%s)", dev['token'])
+    assert one("select count(*) from docs_history where col='regal' and op='update'") == 0, 'Terminal-Meldungen füllen den Änderungsverlauf nicht'
+    assert one("select count(*) from docs_history where col='boxes' and id='mkbox03ab' and by=%s", U['Ben']) >= 1, 'Kontrolle am Terminal steht mit Namen im Änderungsverlauf'
+    assert str(one("select updated_by from docs where id='mkbox03ab'")) == U['Ben']
+    weg = "with x as (delete from docs where col='regal' and id='t-A1B2C309' returning 1) select count(*) from x"
+    assert rpc(U['Ben'], weg) == 0; q.execute("update members set role='wart' where user_id=%s", (U['Ben'],)); assert rpc(U['Ben'], weg) == 1, 'Gerätewart darf Tags lösen'
+    assert one("select count(*) from docs_history where col='regal' and op='delete' and id='t-A1B2C309'") == 1
+    assert rpc(uid, "select count(*) from admin_members()") == 4 and denied(lambda: rpc(U['Cem'], "select count(*) from admin_members()"))
+    before = one("select count(*) from docs_history"); assert before; print('Zusammen mit schema_sicherheit.sql ok')
+rpc(uid, "select regal_weg(%s)", dev['id']); assert denied(lambda: rpc(None, "select regal_sync(%s)", dev['token'])), 'entferntes Terminal hat keinen Zugang'
 OUT(); print('ALLES OK', flush=True)
 if len(sys.argv) > 3: time.sleep(float(sys.argv[3]))
 stub.kill()

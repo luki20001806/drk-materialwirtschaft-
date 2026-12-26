@@ -2,10 +2,12 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.brightsky.dev https://api.open-meteo.com; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>DRK- Materialwirtschaft</title>
+<title>DRK Materialwirtschaft</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -381,28 +383,6 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
   #msg{bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
 
-.svlist{display:grid;gap:10px}
-.svc{display:flex;flex-wrap:wrap;align-items:center}.svc.past{opacity:.75}
-.svcm{display:flex;gap:14px;align-items:center;padding:12px 14px;flex:1 1 320px;color:var(--ink);text-decoration:none;min-width:0}
-.svcm em{font-style:normal;color:var(--mute);font-size:24px;margin-left:auto}
-.svd{flex:none;width:52px;text-align:center;border:2px solid var(--red);border-radius:10px;padding:4px 0;line-height:1.1}.svd b{display:block;font-size:22px;color:var(--red)}.svd span{font-size:12px;font-weight:bold;text-transform:uppercase;color:var(--mute)}
-.svt{min-width:0}.svn{font-weight:bold;font-size:17px}.svchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.svact{padding:0 14px 12px;margin-left:auto}
-.svhead .svbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.svgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}.svwide{grid-column:1/-1}
-.svgrid h3{margin:0 0 10px;display:flex;gap:8px;align-items:center}
-.svcr,.svp{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.svp{justify-content:space-between}.svpr{display:flex;gap:6px;align-items:center}.svpr select{width:auto;min-width:150px}
-.svadd{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.svadd input[type=text]{flex:1 1 180px}.svadd select{width:auto;flex:1 1 160px}
-.svv{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}.svv.locked{border:2px solid var(--red);background:var(--badb)}
-.svvh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.svvh b{font-size:16px}
-.svvb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px}.svvb label{display:block}
-.sveq{display:flex;gap:6px;flex-wrap:wrap}.sveq .x{border:0;background:none;padding:0 0 0 4px;min-height:0;font-weight:bold;cursor:pointer;color:inherit}
-.svg3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.svneed{display:flex;gap:14px;flex-wrap:wrap}
-.svnext{margin:0 0 14px}.svnr{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;flex-wrap:wrap}
-@media(max-width:700px){.svgrid{grid-template-columns:minmax(0,1fr)}.svvb{grid-template-columns:minmax(0,1fr)}.svg3{grid-template-columns:1fr 1fr}.svg3>div:first-child{grid-column:1/-1}
-  .svact{width:100%;padding:0 14px 12px}.svact button{width:100%}.svpr{width:100%}.svpr select{flex:1}}
-
 .egbhero{border-top:4px solid var(--red)}
 .egbst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.egbst>div{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:8px;padding:10px}
 .egbst b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}.egbst strong{display:block}.egbst span{font-size:14px;color:var(--mute)}.egbst strong{color:var(--ink)}
@@ -518,11 +498,132 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
 @media(max-width:700px){.varea{gap:6px}.varea button{padding:8px 10px}.varea button.on{padding:7px 9px}.varea button b{font-size:15px}.varea button span{display:none}
   .v3scene{height:420px}.v3w{flex-wrap:nowrap!important;overflow-x:auto}.v3w .chip{flex:none}.v3facts{grid-template-columns:repeat(2,minmax(0,1fr))}.v3facts>div:nth-child(2){border-right:0}.v3tip{display:none}
   .vstep{grid-template-columns:22px 56px minmax(0,1fr);padding:10px 12px;gap:8px}}
-
-#rpA,#rpB{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-.rgg .li small{white-space:normal}.vps.rgo{background:#fff1d6;color:#8a4b00}.vps.rgi{background:var(--okb,#e3f3e8);color:var(--ok)}
-.rgd{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rgd>div{flex:1 1 240px}.rgd select{width:auto}.rgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.rgg .li select{width:auto;max-width:60%}
+/* Lagerregal: Terminal, Funk-Tags, Verlauf (Farben und Formen kommen aus design.css) */
+.rgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rgg .li small{white-space:normal}.rgg .li select{width:auto;max-width:60%}
+.rgd{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rgd>div{flex:1 1 240px}.rgd select{width:auto}
+.vps.rgo{background:var(--warnb);color:var(--warn)}.vps.rgi{background:var(--okb);color:var(--ok)}
 @media(max-width:800px){.rgg{grid-template-columns:minmax(0,1fr)}}
+.rgt summary{padding:12px 20px;min-height:44px;font-weight:600;cursor:pointer;border-top:1px solid var(--line)}#rpA,#rpB{width:100%}
+/* ===== Ruhiges, klares Erscheinungsbild (Dez. 2026) =====
+   Systemschrift, viel Luft, weiche Karten ohne harte Rahmen, wenige Farben.
+   DRK-Rot nur für Marke, Hauptaktion, Warnungen und Einsätze. Hell und dunkel. */
+:root{
+  --bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);
+  --mute:light-dark(#6e6e73,#98989d);--line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.12));
+  --fill:light-dark(rgba(118,118,128,.10),rgba(118,118,128,.24));--fill2:light-dark(rgba(118,118,128,.16),rgba(118,118,128,.32));
+  --soft:light-dark(#fff1f1,#2c1515);--red:#e60005;--redh:#c50004;--redt:light-dark(#e60005,#ff453a);
+  --sh:light-dark(0 1px 2px rgba(0,0,0,.04),0 0 0 transparent);--sh2:light-dark(0 2px 8px rgba(0,0,0,.05),0 0 0 transparent);
+  --glass:light-dark(rgba(255,255,255,.985),rgba(28,28,30,.985));
+  --ok:light-dark(#1d7d3a,#30d158);--okb:light-dark(#e8f5ec,#0f2e19);--warn:light-dark(#9a5b00,#ffd60a);--warnb:light-dark(#fff4dc,#332a05);
+  --bad:light-dark(#c50004,#ff6961);--badb:light-dark(#fdeaea,#3a1414);--info:light-dark(#0a5bb5,#64a8ff);--infob:light-dark(#e8f1fc,#0e2440);
+  --r:14px;--rs:10px;
+}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+h1,h2,h3,h4,.tile b{letter-spacing:-.02em}
+h2{font-size:30px;font-weight:700;margin:8px 0 20px}
+h3{font-size:18px;font-weight:600}
+b,strong{font-weight:600}
+
+/* Kopfzeile: hell, durchscheinend, feine Linie statt rotem Balken */
+header{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)!important}
+.top{padding-top:12px}
+.brand .org{color:var(--redt);font-size:22px;font-weight:700;letter-spacing:-.02em;border-right-color:var(--line)}
+.brand h1{font-size:17px;font-weight:600;color:var(--ink)}
+#nav{gap:4px;padding:8px 14px 0}
+#nav a{font-weight:500;font-size:15px;color:var(--mute);padding:9px 12px 11px;border-bottom-width:2px;margin-bottom:-1px;transition:color .15s}
+#nav a:hover{color:var(--ink)}
+#nav a.on{color:var(--ink);border-color:var(--ink)}
+#nav a .c{font-weight:600}
+#nav a.ops{background:var(--red);color:#fff;border-radius:10px;margin:0 0 6px auto;padding:7px 16px;border:0;font-weight:600;align-self:center}
+#nav a.ops.on{background:var(--redh);color:#fff;box-shadow:0 0 0 3px light-dark(rgba(230,0,5,.18),rgba(230,0,5,.35))}
+main{padding:24px 22px 40px}
+
+/* Karten */
+.card{border:0;border-radius:var(--r);box-shadow:var(--sh),0 0 0 1px var(--line)}
+.pad{padding:18px 20px}
+.li,.item,.month{border-top-color:var(--line)}
+.li.click:hover,.item:hover,tbody tr[data-it]:hover{background:var(--fill)}
+.item.on{background:var(--fill);box-shadow:inset 3px 0 var(--red)}
+.month{background:transparent;font-size:13px;font-weight:600;letter-spacing:.01em}
+.tile{border-radius:var(--r)}
+.tile b{font-weight:700}
+
+/* Schaltflächen: ruhige Flächen, keine Rahmen */
+button,.btn{border:0;background:var(--fill);border-radius:var(--rs);font-weight:500;transition:background .15s,opacity .15s}
+button:hover,.btn:hover{background:var(--fill2)}
+button.p,.btn.p{background:var(--red);color:#fff;font-weight:600}
+button.p:hover,.btn.p:hover{background:var(--redh)}
+button.d{color:var(--bad)}
+button.s{border-radius:8px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#nav a:focus-visible,a:focus-visible{outline:3px solid light-dark(rgba(0,113,227,.45),rgba(100,168,255,.6));outline-offset:2px}
+.chip{background:var(--fill);border:0}
+.chip.on{background:var(--ink);color:var(--card)}
+
+/* Eingabefelder */
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=search],input[type=email],input[type=password],input[type=tel],input[type=url],select,textarea{border:1px solid var(--line);border-radius:var(--rs);background:var(--card);padding:10px 12px}
+label,.lb{font-weight:600;font-size:13px;letter-spacing:.005em}
+.chk,input[type=checkbox],input[type=radio]{accent-color:var(--red)}
+
+/* Reiter innerhalb der Seiten als Segment-Schalter */
+.subnav,.optabs{display:inline-flex;gap:2px;padding:3px;background:var(--fill);border:0;border-radius:11px;margin:0 0 18px;max-width:100%;overflow-x:auto}
+.subnav button,.optabs button{border:0!important;border-radius:8px;margin:0;padding:6px 14px;min-height:34px;font-weight:500;font-size:14px;color:var(--ink);background:transparent}
+.subnav button.on,.optabs button.on{background:light-dark(#fff,#636366);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+.seg{background:var(--fill);border-radius:10px;padding:2px;gap:2px}
+.seg button{border:0;border-radius:8px!important;margin:0!important;background:transparent}
+.seg button.on{background:var(--ok);color:#fff}.seg button.bad.on{background:var(--red)}
+
+/* Verpflegung: drei Bereiche als ruhige Kacheln */
+.varea button{border:0;box-shadow:0 0 0 1px var(--line);border-radius:var(--r);background:var(--card)}
+.varea button.on{border:0;padding:12px 16px;box-shadow:0 0 0 2px var(--red)}
+.varea button.on b{color:var(--ink)}
+
+/* Kennzeichen */
+.pill{font-weight:600;border-radius:999px;padding:2px 10px}
+
+/* Dialoge, Meldungen */
+dialog{border:0;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+dialog .hd,dialog .ft{border-color:var(--line)}
+#msg{background:light-dark(rgba(29,29,31,.92),rgba(242,242,247,.94));color:light-dark(#fff,#1d1d1f);border-radius:12px;padding:11px 18px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.robar{border:0;border-radius:var(--r)}
+.ubox{border-color:var(--line);border-radius:var(--r)}
+
+/* Handy */
+@media(max-width:700px){
+  header{border-bottom:1px solid var(--line)!important}
+  main{padding:16px 14px 28px}
+  h2{font-size:28px;margin:4px 0 14px}
+  .brand .org{font-size:20px}
+  #bnav{background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)!important;box-shadow:none!important}
+  #bnav a,#bnav button{font-weight:500!important;font-size:10.5px!important;letter-spacing:-.01em;min-width:0;white-space:nowrap;justify-content:flex-start!important;padding-top:8px!important}
+  #bnav a.ops.on{background:transparent!important}
+  #bsheet .bs{border-radius:18px 18px 0 0}
+  #bsheet a{font-weight:500}
+  dialog{border-radius:0;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* In Listen nur getönte Aktionsknöpfe, damit nicht jede Zeile rot leuchtet */
+.li button.p,.item button.p,tbody button.p,.urow button.p{background:light-dark(#fdeced,#3a1517);color:var(--redt)}
+.li button.p:hover,.item button.p:hover,tbody button.p:hover,.urow button.p:hover{background:light-dark(#fbdcde,#4a1a1d)}
+main>.lb{background:var(--bg)}
+/* Touch-Geräte: Tippflächen mindestens 44 px hoch (Apple-Richtwert) */
+@media(pointer:coarse){
+  button.s,.btn.s{min-height:44px;padding:6px 12px}
+  .chip{min-height:44px}
+  .subnav button,.optabs button{min-height:40px}
+  a.rr{min-height:44px;display:inline-flex;align-items:center}
+  a.back{display:inline-flex;align-items:center;min-height:44px}
+  button.s[aria-label]{min-width:44px}
+  .chk{width:26px;height:26px}
+}
+/* Rote Schrift im dunklen Modus etwas heller, damit sie gut lesbar bleibt */
+.amp2.r .big,.amp.r .big,.tile.alert b,.d,button.d,.vpage.locked .vhead .f,.mh-over,.sn.has{color:var(--redt)}
+/* Handy: Zeilen mit mehreren Knöpfen umbrechen sauber, Knöpfe stehen gemeinsam unter dem Text */
+@media(max-width:700px){
+  .li:has(> button + button){flex-wrap:wrap}
+  .li:has(> button + button) > .t{flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -554,8 +655,8 @@ details.more summary:before{content:"▸ "}details.more[open] summary:before{con
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="shim.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script>
 {
 /* ================= Grunddaten ================= */
@@ -615,8 +716,8 @@ const rgb = c => `rgb(${c.join(',')})`;
 const expW = it => isVp(it) ? settings.vpDays : settings.expDays;
 const VPCATS = () => CATS.filter(c => c.vp);
 
-let S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [], regal: [] };
-const COLS = ['boxes', 'items', 'vehicles', 'protocols', 'templates', 'reports', 'retired', 'recipes', 'missions', 'services', 'regal'];
+let S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], regal: [] };
+const COLS = ['boxes', 'items', 'vehicles', 'protocols', 'templates', 'reports', 'retired', 'recipes', 'missions', 'regal'];
 let settings = { labelFmt: 'a4', org: '', cross: false, inspector: '', warnDays: 30, expDays: 60, vpDays: 30, mailTo: '', unit: '', appUrl: '', formUrl: '', formUrlUse: '', formKeys: [], defReview: '' };
 let view = 'uebersicht', vehId = null, vehTab = 'uebersicht', curBox = null, boxVeh = null, boxVp = false, vpTab = 'boxen';
 const F = { vp: { f: 'alle', q: '', c: '' }, a: { f: 'alle', q: '', c: '', v: '' }, r: { f: 'alle', q: '', c: '', v: '' } };
@@ -674,7 +775,7 @@ const normTpl = t => ({ id: t.id || uid(), name: str(t.name), load: t.load !== f
   secs: (Array.isArray(t.secs) ? t.secs : []).map(x => ({ h: str(x?.h), pts: (Array.isArray(x?.pts) ? x.pts : []).map(q => ({ t: str(q?.t), u: str(q?.u) })) })) });
 const normRep = r => ({ id: r.id || uid(), kind: r.kind === 'use' ? 'use' : 'def', qty: str(r.qty).slice(0, 40), vid: str(r.vid), frn: str(r.frn).slice(0, 120), what: str(r.what).slice(0, 200), spot: str(r.spot).slice(0, 120), text: str(r.text).slice(0, 2000), urgent: !!r.urgent, by: str(r.by).slice(0, 120), ts: str(r.ts), d: str(r.d) });
 const normRet = o => ({ ...normItem(o), ret: { d: str(o.ret?.d), by: str(o.ret?.by), why: str(o.ret?.why), how: str(o.ret?.how), from: str(o.ret?.from) } });
-const NORM = { boxes: normBox, items: normItem, vehicles: normVeh, protocols: normProt, templates: normTpl, reports: normRep, retired: normRet, recipes: r => normRcp(r), missions: m => normMis(m), services: s => normSvc(s), regal: r => ({ ...r }) };
+const NORM = { boxes: normBox, items: normItem, vehicles: normVeh, protocols: normProt, templates: normTpl, reports: normRep, retired: normRet, recipes: r => normRcp(r), missions: m => normMis(m), regal: r => ({ ...r }) };
 /* Vorschläge für Prüfvorlagen (frei änderbar, werden beim ersten Start einmal angelegt) */
 const TS = (h, ...pts) => ({ h, pts: pts.map(q => Array.isArray(q) ? { t: q[0], u: q[1] } : { t: q, u: '' }) });
 const TPL_SEED = [
@@ -729,7 +830,7 @@ function status(date, warn) { if (!date) return 'over'; const d = days(date); re
 function pillFor(date, warn, never) {
   if (!date) return `<span class="pill over">${never || 'noch nie'}</span>`;
   const d = days(date), s = status(date, warn);
-  return `<span class="pill ${s}">${d < 0 ? `seit ${-d} T. fällig` : d === 0 ? 'heute fällig' : d <= warn ? `in ${d} T.` : fmt(date)}</span>`;
+  return `<span class="pill ${s}">${d < 0 ? `seit ${-d < 60 ? -d + ' T.' : -d < 730 ? Math.round(-d / 30.4) + ' Mon.' : Math.round(-d / 365) + ' J.'} fällig` : d === 0 ? 'heute fällig' : d <= warn ? `in ${d} T.` : fmt(date)}</span>`;
 }
 function dues() {
   const out = [];
@@ -758,8 +859,8 @@ function put(col, o, delay = 500) {
 }
 async function del(col, id) {
   const k = col + '/' + id; clearTimeout(pend[k]); delete pend[k];
-  S[col] = S[col].filter(x => x.id !== id); local();
-  if (db) try { await db.doc(k).delete(); } catch (e) { toast('Löschen fehlgeschlagen.'); }
+  const old = S[col].find(x => x.id === id); S[col] = S[col].filter(x => x.id !== id); local();
+  if (db) try { await db.doc(k).delete(); } catch (e) { toast(/dürfen nur/.test(e?.message || '') ? e.message : 'Löschen fehlgeschlagen.'); if (old && !S[col].some(x => x.id === id)) { S[col].push(old); local(); render(); } }
 }
 function upsert(col, o, delay) { const i = S[col].findIndex(x => x.id === o.id); if (i < 0) S[col].push(o); else S[col][i] = o; put(col, o, delay); }
 let setT;
@@ -943,7 +1044,7 @@ function applyPerms() {
   const main = $('main'), ro = lockMain();
   curRO = !!ro;
   if (window.APPAUTH?.pending && APPAUTH.role === 'admin' && !simRole && view !== 'lagebild' && view !== 'einstellungen') main.insertAdjacentHTML('afterbegin', `<div class="robar"><b>${APPAUTH.pending} ${APPAUTH.pending === 1 ? 'Person wartet' : 'Personen warten'} auf Freischaltung.</b> <a href="#einstellungen">Jetzt freischalten</a></div>`);
-  if ((ro || simRole) && view !== 'lagebild' && !((view === 'dienste' || view === 'dienst') && ro && can('svc') && !simRole)) main.insertAdjacentHTML('afterbegin', `<div class="robar">${simRole ? `<b>Testansicht als „${esc(roleName(simRole))}“.</b> ` : ''}${ro ? `Nur Ansicht: Die Rolle „${esc(roleName(myRole()))}“ darf hier nichts ändern.` : ''}${simRole ? ' <button class="s" id="simEnd">Testansicht beenden</button>' : ''}</div>`);
+  if ((ro || simRole) && view !== 'lagebild') main.insertAdjacentHTML('afterbegin', `<div class="robar">${simRole ? `<b>Testansicht als „${esc(roleName(simRole))}“.</b> ` : ''}${ro ? `Nur Ansicht: Die Rolle „${esc(roleName(myRole()))}“ darf hier nichts ändern.` : ''}${simRole ? ' <button class="s" id="simEnd">Testansicht beenden</button>' : ''}</div>`);
   $('simEnd') && ($('simEnd').onclick = () => { simRole = ''; try { sessionStorage.removeItem('kv_simRole'); } catch (_) {} render(); });
 }
 function lockMain() {
@@ -990,28 +1091,51 @@ async function rolesInto(el) {
     <p class="hint">Neue Helferinnen und Helfer registrieren sich selbst mit E-Mail und Passwort über die Anmeldeseite der App. Danach erscheinen sie hier unter „Warten auf Freischaltung“ und können erst etwas sehen, wenn ihr ihnen eine Rolle gebt. Die Rechte werden auf dem Server geprüft: „Nur lesen“ kann nichts ändern.</p>
     <div class="row" style="margin-bottom:10px"><span>Angemeldet als <b>${esc(A.member?.name || A.user?.email || '')}</b> · Rolle: <b>${esc(roleName(myRole()))}</b></span><span class="sp"></span>
       <button class="s" id="uName">Namen ändern</button><button class="s" id="uPw">Mein Passwort ändern</button><button class="s" id="uOut">Abmelden</button></div>
+    <div class="row" style="margin:-2px 0 12px"><label for="uIdle" style="margin:0">Auf diesem Gerät automatisch abmelden</label><select id="uIdle" style="width:auto">${[[0, 'nie'], [15, 'nach 15 Min. ohne Bedienung'], [30, 'nach 30 Min. ohne Bedienung'], [60, 'nach 1 Std. ohne Bedienung']].map(([m, t]) => `<option value="${m}" ${A.idleMin?.() === m ? 'selected' : ''}>${t}</option>`).join('')}</select><span class="hint">Für gemeinsam genutzte Geräte wie den Laptop in der Wache. Das Lagebild am Fernseher bleibt angemeldet.</span></div>
     ${pend.length ? `<h4 style="margin:14px 0 6px">Warten auf Freischaltung (${pend.length})</h4><div class="ulist">${pend.map(row).join('')}</div>` : ''}
     <h4 style="margin:14px 0 6px">Freigeschaltet (${act.length})</h4><div class="ulist">${act.map(row).join('') || '<div class="hint">Noch niemand.</div>'}</div>
     <div class="row" style="margin:14px 0 10px"><label for="simSel" style="margin:0">Ansicht testen als</label><select id="simSel" style="width:auto"><option value="">– aus –</option>${UROLES.map(([k, t]) => `<option value="${k}" ${simRole === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <details><summary><b>Rechte je Rolle anpassen</b></summary><p class="hint">Steuert, was die App je Rolle anzeigt und freigibt. Auf dem Server gilt zusätzlich: „Nur lesen“ und nicht Freigeschaltete können nie etwas ändern.</p><div class="scroll"><table class="rmx"><thead><tr><th></th>${UROLES.map(([, t]) => `<th>${t}</th>`).join('')}</tr></thead><tbody>
       ${PERMS.map(([k, t]) => `<tr><td>${t}</td>${UROLES.map(([r]) => `<td><input type="checkbox" class="chk" data-rp="${r}|${k}" ${permsOf(r).includes(k) ? 'checked' : ''} ${r === 'admin' || !ok ? 'disabled' : ''} aria-label="${esc(roleName(r))}: ${t}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <button class="s" id="rpReset" ${ok ? '' : 'disabled'}>Standard wiederherstellen</button></details>`;
+      <button class="s" id="rpReset" ${ok ? '' : 'disabled'}>Standard wiederherstellen</button></details>`
+    + (ok ? `<details id="histBox"><summary><b>Änderungsverlauf und Gelöschtes wiederherstellen</b></summary><div id="histIn" class="hint">Wird geladen …</div></details>` : '');
   $('simSel').onchange = e => { simRole = e.target.value; try { simRole ? sessionStorage.setItem('kv_simRole', simRole) : sessionStorage.removeItem('kv_simRole'); } catch (_) {} toast(simRole ? `Testansicht: ${roleName(simRole)}` : 'Testansicht beendet'); render(); };
   $('uOut').onclick = () => A.signOut();
-  $('uName').onclick = async () => { const n = prompt('Dein Name, wie ihn die anderen sehen:', A.member?.name || ''); if (n && n.trim()) { try { await A.setMyName(n.trim()); toast('Name gespeichert.'); window.__roleChanged?.(); rolesInto(el); } catch (_) { toast('Speichern fehlgeschlagen.'); } } };
+  $('uIdle').onchange = e => { A.setIdleMin?.(Number(e.target.value)); toast(Number(e.target.value) ? 'Automatische Abmeldung für dieses Gerät eingeschaltet.' : 'Automatische Abmeldung aus.'); };
+  $('uName').onclick = async () => { const n = prompt('Dein Name, wie ihn die anderen sehen:', A.member?.name || ''); if (n && n.trim().length > 60) { toast('Bitte höchstens 60 Zeichen.'); return; } if (n && n.trim()) { try { await A.setMyName(n.trim()); toast('Name gespeichert.'); window.__roleChanged?.(); rolesInto(el); } catch (_) { toast('Speichern fehlgeschlagen.'); } } };
   $('uPw').onclick = () => myPw();
   A.onMembers = () => { if (document.body.contains(el)) rolesInto(el); };
   if (!ok) return;
-  el.querySelectorAll('[data-urole]').forEach(x => x.onchange = async () => { try { await A.setRole(x.dataset.urole, x.value); toast(x.value === 'neu' ? 'Zugang gesperrt.' : 'Rolle gespeichert.'); } catch (_) { toast('Nur Admins dürfen Rollen vergeben.'); } rolesInto(el); });
+  el.querySelectorAll('[data-urole]').forEach(x => x.onchange = async () => { try { await A.setRole(x.dataset.urole, x.value); toast(x.value === 'neu' ? 'Zugang gesperrt.' : 'Rolle gespeichert.'); } catch (e) { toast(/mindestens einen Admin/.test(e.message || '') ? 'Es muss immer mindestens einen Admin geben.' : 'Nur Admins dürfen Rollen vergeben.'); } rolesInto(el); });
   el.querySelectorAll('[data-upw]').forEach(x => x.onclick = async () => { const p = list.find(y => y.user_id === x.dataset.upw), who = p?.name || p?.email || 'die Person';
     const pw = prompt(`Neues Passwort für ${who} (mindestens 8 Zeichen). Teile es der Person mit, sie kann es danach selbst ändern.`, '');
     if (pw == null) return; if (pw.length < 8) { toast('Mindestens 8 Zeichen.'); return; }
     try { await A.setPassword(x.dataset.upw, pw); toast(`Passwort für ${who} gesetzt.`); } catch (e) { toast(/function|schema cache/i.test(e.message || '') ? 'Server noch nicht eingerichtet (SQL-Skript fehlt).' : 'Passwort konnte nicht gesetzt werden.'); } });
   el.querySelectorAll('[data-urm]').forEach(x => x.onclick = async () => { const p = list.find(y => y.user_id === x.dataset.urm);
     if (!await ask(`${p?.name || p?.email || 'Person'} entfernen? Die Person kann sich dann nicht mehr anmelden, bis sie wieder freigeschaltet wird.`)) return;
-    try { await A.setRole(x.dataset.urm, 'neu'); toast('Zugang gesperrt.'); } catch (_) { toast('Nur Admins dürfen Personen entfernen.'); } rolesInto(el); });
+    try { await A.setRole(x.dataset.urm, 'neu'); toast('Zugang gesperrt.'); } catch (e) { toast(/mindestens einen Admin/.test(e.message || '') ? 'Es muss immer mindestens einen Admin geben.' : 'Nur Admins dürfen Personen entfernen.'); } rolesInto(el); });
   el.querySelectorAll('[data-rp]').forEach(x => x.onchange = () => { const [r, k] = x.dataset.rp.split('|'), P = settings.rolePerms || (settings.rolePerms = {}), cur = new Set(permsOf(r)); x.checked ? cur.add(k) : cur.delete(k); P[r] = [...cur]; saveSettings(); });
   $('rpReset').onclick = () => { settings.rolePerms = {}; saveSettings(); rolesInto(el); };
+  $('histBox').ontoggle = e => { if (e.target.open) histInto($('histIn'), list); };
+}
+
+const HCOL = { boxes: 'Kiste/Box', items: 'Material/Gerät', vehicles: 'Fahrzeug', protocols: 'Prüfprotokoll', templates: 'Vorlage', reports: 'Mängelmeldung', retired: 'Ausgemustert', recipes: 'Rezept', missions: 'Einsatz', settings: 'Einstellungen', regal: 'Lagerregal' };
+let histDel = true;
+async function histInto(el, people) {
+  const who = id => { const p = (people || []).find(x => x.user_id === id); return p ? (p.name || p.email) : 'unbekannt'; };
+  const label = r => { const d = r.data || {}; return [d.nr, d.name || d.title || d.t || d.place].filter(Boolean).join(' · ') || r.id; };
+  let rows;
+  try { rows = await APPAUTH.history(histDel); }
+  catch (e) { el.innerHTML = '<p>Der Verlauf ist noch nicht eingerichtet. Dafür muss einmal das Skript <b>schema_sicherheit.sql</b> in Supabase ausgeführt werden (SQL Editor).</p>'; return; }
+  el.innerHTML = `<p>Die App merkt sich jede Änderung und jedes Löschen 60 Tage lang. Nur Admins sehen diese Liste.</p>
+    <div class="row" style="margin:6px 0"><label class="row" style="gap:6px;margin:0"><input type="checkbox" id="histOnly" ${histDel ? 'checked' : ''}> nur Gelöschtes</label></div>
+    <div class="ulist">${rows.map(r => `<div class="urow"><b>${esc(HCOL[r.col] || r.col)}: ${esc(label(r))}</b><span class="hint">${r.op === 'delete' ? 'gelöscht' : 'geändert'} am ${esc(new Date(r.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }))} von ${esc(who(r.by))}</span><span class="sp"></span><button class="s" data-hres="${r.hid}">${r.op === 'delete' ? 'Wiederherstellen' : 'Diesen Stand zurückholen'}</button></div>`).join('') || '<div class="hint">Keine Einträge.</div>'}</div>`;
+  $('histOnly').onchange = e => { histDel = e.target.checked; histInto(el, people); };
+  el.querySelectorAll('[data-hres]').forEach(b => b.onclick = async () => {
+    const r = rows.find(x => String(x.hid) === b.dataset.hres);
+    if (!await ask(`${HCOL[r.col] || r.col} „${label(r)}“ auf den Stand vom ${new Date(r.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} zurücksetzen?`)) return;
+    try { await APPAUTH.restore(r.hid); toast('Wiederhergestellt. Die Anzeige aktualisiert sich gleich.'); histInto(el, people); } catch (e) { toast('Wiederherstellen fehlgeschlagen.'); }
+  });
 }
 
 async function myPw() {
@@ -1026,7 +1150,6 @@ const BN_ICO = {
   fahrzeuge: '<path d="M2 16V7a1 1 0 0 1 1-1h11v10M14 9h4l3 4v3h-7"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
   geraete: '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
   einsaetze: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
-  dienste: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/>',
   mehr: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
 const BN_MAIN = ['uebersicht', 'fahrzeuge', 'geraete', 'einsaetze'];
@@ -1037,7 +1160,7 @@ function bnav() {
     s.addEventListener('click', e => { if (e.target === s || e.target.closest('a')) s.hidden = true; }); }
   const links = [...document.querySelectorAll('#nav a')], vis = links.filter(a => !a.hidden), cur = document.querySelector('#nav a.on')?.dataset.v;
   const cnt = a => a.querySelector('.c,.live')?.outerHTML || '';
-  const label = { uebersicht: 'Übersicht', dienste: 'Dienste', fahrzeuge: 'Standorte', geraete: 'Material', einsaetze: 'Einsätze' };
+  const label = { uebersicht: 'Übersicht', fahrzeuge: 'Standorte', geraete: 'Material', einsaetze: 'Einsätze' };
   const more = vis.filter(a => !BN_MAIN.includes(a.dataset.v)), moreOn = more.some(a => a.dataset.v === cur) || view === 'fahrzeug' && false;
   const moreBadge = more.some(a => a.querySelector('.c'));
   n.innerHTML = vis.filter(a => BN_MAIN.includes(a.dataset.v)).sort((a, b) => BN_MAIN.indexOf(a.dataset.v) - BN_MAIN.indexOf(b.dataset.v)).map(a => `<a href="#${a.dataset.v}" class="${a.dataset.v === cur ? 'on' : ''} ${a.dataset.v === 'einsaetze' ? 'ops' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${BN_ICO[a.dataset.v]}</svg><span>${label[a.dataset.v]}</span>${cnt(a)}</a>`).join('')
@@ -1054,188 +1177,8 @@ function bnav() {
   const bi = document.getElementById('bsIns'); if (bi) bi.onclick = () => { s.hidden = true; ins.click(); };
 }
 
-/* ================= Dienste (Dienstverwaltung) ================= */
-const normSvc = s => ({ id: s.id || uid(), name: str(s.name), place: str(s.place), date: str(s.date), from: str(s.from), to: str(s.to), note: str(s.note), by: str(s.by), mid: str(s.mid),
-  need: (Array.isArray(s.need) ? s.need : []).map(x => ({ q: str(x?.q), n: Math.max(1, Number(x?.n) || 1) })).filter(x => x.q),
-  staff: (Array.isArray(s.staff) ? s.staff : []).map(x => ({ id: str(x?.id) || uid(), n: str(x?.n), q: str(x?.q), vid: str(x?.vid), r: str(x?.r), uid: str(x?.uid) })).filter(x => x.n),
-  veh: (Array.isArray(s.veh) ? s.veh : []).map(x => ({ vid: str(x?.vid), task: str(x?.task), equip: (Array.isArray(x?.equip) ? x.equip : []).map(str).filter(Boolean), note: str(x?.note) })).filter(x => x.vid) });
-const MED = ['EH', 'San', 'RH', 'RS', 'NFS', 'NA'];
-const qCovers = (have, need) => have === need || (MED.includes(have) && MED.includes(need) && MED.indexOf(have) >= MED.indexOf(need));
-const qName = k => (QUALI.find(x => x[0] === k) || [0, k])[1];
-let svcId = '', svcPast = false;
-const svcStart = s => new Date(`${s.date}T${s.from || '00:00'}`);
-const svcEnd = s => { const e = new Date(`${s.date}T${s.to || '23:59'}`); if (s.to && s.from && s.to <= s.from) e.setDate(e.getDate() + 1); return e; };
-const svcOver = (a, b) => a.id !== b.id && a.date && b.date && svcStart(a) < svcEnd(b) && svcStart(b) < svcEnd(a);
-const svcPastQ = s => s.date && svcEnd(s) < new Date();
-const svcWhen = s => { if (!s.date) return 'Datum offen'; const d = pd(s.date); return `${d.toLocaleDateString('de-DE', { weekday: 'short' })} ${fmt(s.date)}${s.from ? ', ' + s.from + (s.to ? '–' + s.to : '') + ' Uhr' : ''}`; };
-const myName = () => (window.APPAUTH?.member?.name || settings.inspector || '').trim();
-const isMe = p => (me.id && p.uid === me.id) || (!p.uid && myName() && p.n.trim().toLowerCase() === myName().toLowerCase());
-function svcCover(s) {
-  // Wer deckt welchen Bedarf? Höchste Anforderung zuerst, dazu jeweils die niedrigste passende Quali.
-  const pool = s.staff.map(p => p.q), rows = s.need.map(x => ({ ...x, have: 0 })).sort((a, b) => MED.indexOf(b.q) - MED.indexOf(a.q));
-  rows.forEach(r => { for (let i = 0; i < r.n; i++) { let best = -1; pool.forEach((q, j) => { if (q != null && qCovers(q, r.q) && (best < 0 || (MED.indexOf(q) >= 0 && MED.indexOf(q) < MED.indexOf(pool[best])))) best = j; }); if (best >= 0) { pool[best] = null; r.have++; } } });
-  const need = s.need.reduce((a, x) => a + x.n, 0), miss = rows.reduce((a, r) => a + Math.max(0, r.n - r.have), 0);
-  return { rows, need, have: s.staff.length, miss, ok: need ? miss === 0 && s.staff.length >= need : s.staff.length > 0 };
-}
-function svcWarn(s) {
-  const w = [], V = id => S.vehicles.find(v => v.id === id);
-  s.veh.forEach(x => { const v = V(x.vid); if (!v) return; if (v.locked) w.push(`${v.frn} ist gesperrt${v.lockNote ? ': ' + v.lockNote : ''}`); else if (v.defect) w.push(`${v.frn} hat einen offenen Mangel`); });
-  S.services.filter(o => svcOver(s, o)).forEach(o => {
-    s.veh.filter(x => o.veh.some(y => y.vid === x.vid)).forEach(x => w.push(`${V(x.vid)?.frn || 'Fahrzeug'} ist zur selben Zeit bei „${o.name}“ eingeplant`));
-    s.staff.filter(p => o.staff.some(q => q.n.trim().toLowerCase() === p.n.trim().toLowerCase())).forEach(p => w.push(`${p.n} ist zur selben Zeit bei „${o.name}“ eingetragen`)); });
-  return [...new Set(w)];
-}
-const saveSvc = (s, d = 400) => upsert('services', s, d);
-function svcCard(s) {
-  const c = svcCover(s), mine = s.staff.some(isMe), past = svcPastQ(s), w = svcWarn(s);
-  return `<div class="svc card${past ? ' past' : ''}"><a class="svcm" href="#dienst-${esc(s.id)}">
-      <div class="svd"><b>${s.date ? pd(s.date).getDate() : '?'}</b><span>${s.date ? pd(s.date).toLocaleDateString('de-DE', { month: 'short' }) : ''}</span></div>
-      <div class="svt"><div class="svn">${esc(s.name || 'Dienst')}</div><div class="hint">${esc(svcWhen(s))}${s.place ? ' · ' + esc(s.place) : ''}</div>
-        <div class="svchips"><span class="pill ${c.ok ? 'ok' : c.have ? 'soon' : 'over'}">Personal ${c.have}/${c.need || '–'}</span>${c.miss ? `<span class="pill over">fehlt ${c.rows.filter(r => r.have < r.n).map(r => `${r.n - r.have}× ${esc(r.q)}`).join(', ')}</span>` : ''}
-          ${s.veh.map(x => `<span class="pill none">${esc(S.vehicles.find(v => v.id === x.vid)?.frn || '?')}</span>`).join('')}${w.length ? `<span class="pill over" title="${esc(w.join('\n'))}">⚠ ${w.length}</span>` : ''}${mine ? '<span class="pill ok">Du bist dabei</span>' : ''}${s.mid ? '<span class="pill none">als Einsatz</span>' : ''}</div></div>
-      <em>›</em></a>
-      ${!past && !mine && can('svc') ? `<div class="svact"><button class="s p" data-sme="${esc(s.id)}">Ich bin dabei</button></div>` : ''}</div>`;
-}
-function vSvc() {
-  const list = [...S.services].sort((a, b) => (a.date + a.from).localeCompare(b.date + b.from)), up = list.filter(s => !svcPastQ(s)), past = list.filter(svcPastQ).reverse();
-  $('main').innerHTML = `<div class="head"><h2>Dienste</h2>${can('dienst') ? '<button class="p" id="svNew">+ Neuer Dienst</button>' : ''}</div>
-    <p class="hint" style="margin-top:-6px">Geplante Dienste mit Personal, Fahrzeugen und Ausstattung. ${can('svc') ? 'Mit „Ich bin dabei“ trägst du dich selbst ein.' : ''}</p>
-    <div class="svlist">${up.map(svcCard).join('') || '<div class="card pad hint">Keine anstehenden Dienste.</div>'}</div>
-    ${past.length ? `<details style="margin-top:18px" ${svcPast ? 'open' : ''} id="svPast"><summary><b>Vergangene Dienste (${past.length})</b></summary><div class="svlist" style="margin-top:10px">${past.map(svcCard).join('')}</div></details>` : ''}`;
-  $('svNew') && ($('svNew').onclick = () => svcEdit(null));
-  $('svPast') && ($('svPast').ontoggle = e => svcPast = e.target.open);
-  bindSvcSelf();
-}
-function bindSvcSelf() {
-  $('main').querySelectorAll('[data-sme]').forEach(b => b.onclick = () => svcSelf(S.services.find(s => s.id === b.dataset.sme)));
-  $('main').querySelectorAll('[data-snot]').forEach(b => b.onclick = async () => { const s = S.services.find(x => x.id === b.dataset.snot); if (!s || !await ask(`Für „${s.name}“ absagen?`)) return; s.staff = s.staff.filter(p => !isMe(p)); saveSvc(s, 0); toast('Abgesagt.'); render(); });
-}
-function svcSelf(s) {
-  if (!s) return; const n = myName(); if (!n) { toast('Bitte zuerst unter Einstellungen deinen Namen eintragen.'); return; }
-  const known = (settings.staff || []).find(x => x.n.toLowerCase() === n.toLowerCase())?.q || '', d = $('dlg'); d.onclose = null;
-  $('dlgIn').innerHTML = `<div class="hd"><h3>Für Dienst eintragen</h3><button class="s" id="ssX">Schließen</button></div>
-    <div class="bd"><p style="margin-top:0"><b>${esc(s.name)}</b><br><span class="hint">${esc(svcWhen(s))}${s.place ? ' · ' + esc(s.place) : ''}</span></p>
-      <label for="ssQ">Deine Qualifikation</label><select id="ssQ"><option value="">– bitte wählen –</option>${QUALI.map(([k, t]) => `<option value="${k}" ${known === k ? 'selected' : ''}>${k} – ${t}</option>`).join('')}</select></div>
-    <div class="ft"><span class="sp"></span><button id="ssNo">Abbrechen</button><button class="p" id="ssOk">Eintragen</button></div>`;
-  $('ssX').onclick = $('ssNo').onclick = () => d.close();
-  $('ssOk').onclick = () => { const q = $('ssQ').value; if (!q) { toast('Bitte Qualifikation wählen.'); return; }
-    if (!s.staff.some(isMe)) s.staff.push({ id: uid(), n, q, vid: '', r: '', uid: me.id || '' }); learnStaff(n, q); saveSettings(); saveSvc(s, 0); d.close(); toast('Du bist eingetragen.'); render(); };
-  d.showModal();
-}
-function svcEdit(s) {
-  const nw = !s, x = s || normSvc({ date: '', from: '', to: '' }), d = $('dlg'); d.onclose = null;
-  $('dlgIn').innerHTML = `<div class="hd"><h3>${nw ? 'Neuer Dienst' : 'Dienst bearbeiten'}</h3><button class="s" id="seX">Schließen</button></div>
-    <div class="bd">
-      <div style="margin-bottom:12px"><label for="seN">Bezeichnung</label><input type="text" id="seN" value="${esc(x.name)}" placeholder="z. B. Sanitätsdienst Minigolfplatz"></div>
-      <div style="margin-bottom:12px"><label for="seP">Ort / Adresse</label><input type="text" id="seP" value="${esc(x.place)}" placeholder="z. B. Minigolfplatz, Bad Urach"></div>
-      <div class="svg3" style="margin-bottom:12px"><div><label for="seD">Datum</label><input type="date" id="seD" value="${esc(x.date)}"></div><div><label for="seF">von</label><input type="time" id="seF" value="${esc(x.from)}"></div><div><label for="seT">bis</label><input type="time" id="seT" value="${esc(x.to)}"></div></div>
-      <div style="margin-bottom:12px"><label for="seO">Hinweise</label><textarea id="seO" rows="3" placeholder="z. B. Treffpunkt 13:15 Uhr Unterkunft, Ansprechpartner Veranstalter …">${esc(x.note)}</textarea></div>
-      ${nw ? `<label>Personalbedarf</label><div class="svneed">${['San', 'RS', 'RH', 'EH'].map(q => `<label class="inl">${q} <input type="number" min="0" max="50" value="${q === 'San' ? 2 : 0}" data-nq="${q}" style="width:70px"></label>`).join('')}</div><p class="hint">Weitere Qualifikationen kannst du danach auf der Dienst-Seite ergänzen.</p>` : ''}
-    </div>
-    <div class="ft">${nw ? '' : '<button id="seDel" class="d">Löschen</button>'}<span class="sp"></span><button id="seNo">Abbrechen</button><button class="p" id="seOk">${nw ? 'Anlegen' : 'Speichern'}</button></div>`;
-  $('seX').onclick = $('seNo').onclick = () => d.close();
-  $('seDel') && ($('seDel').onclick = async () => { d.close(); if (!await ask(`Dienst „${x.name}“ löschen?`)) return; await del('services', x.id); svcId = ''; go('dienste'); toast('Dienst gelöscht.'); });
-  $('seOk').onclick = () => { const name = $('seN').value.trim(); if (!name) { toast('Bitte eine Bezeichnung eingeben.'); $('seN').focus(); return; }
-    if (!$('seD').value) { toast('Bitte ein Datum wählen.'); $('seD').focus(); return; }
-    Object.assign(x, { name, place: $('seP').value.trim(), date: $('seD').value, from: $('seF').value, to: $('seT').value, note: $('seO').value.trim() });
-    if (nw) { x.by = myName(); x.need = [...d.querySelectorAll('[data-nq]')].map(i => ({ q: i.dataset.nq, n: Number(i.value) || 0 })).filter(y => y.n > 0); }
-    saveSvc(x, 0); d.close(); toast(nw ? 'Dienst angelegt.' : 'Gespeichert.'); if (nw) go('dienst-' + x.id); else render(); };
-  d.showModal(); setTimeout(() => $('seN').focus(), 50);
-}
-function vSvcPage() {
-  const s = S.services.find(x => x.id === svcId); if (!s) { $('main').innerHTML = '<div class="card pad">Dienst nicht gefunden. <a href="#dienste">Zur Übersicht</a></div>'; return; }
-  const ed = can('dienst'), c = svcCover(s), w = svcWarn(s), past = svcPastQ(s), mine = s.staff.some(isMe), cars = S.vehicles.filter(v => !isRoom(v));
-  const V = id => S.vehicles.find(v => v.id === id), names = [...new Set([...(settings.staff || []).map(x => x.n), ...(window.APPAUTH?.members || []).filter(m => m.role !== 'neu').map(m => m.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
-  const equipL = [...new Set([...S.boxes.filter(b => !b.vp).map(b => `Kiste ${b.nr || ''} ${b.title || ''}`.replace(/\s+/g, ' ').trim()), ...S.items.filter(i => !isVp(i)).map(i => i.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
-  const vSel = (p) => `<select data-pv="${esc(p.id)}" ${ed ? '' : 'disabled'} aria-label="Fahrzeug"><option value="">ohne Fahrzeug</option>${s.veh.map(x => `<option value="${esc(x.vid)}" ${p.vid === x.vid ? 'selected' : ''}>${esc(V(x.vid)?.frn || '?')}</option>`).join('')}</select>`;
-  $('main').innerHTML = `<div class="svhead card pad${past ? ' past' : ''}"><div class="opk">DIENST${past ? ' · VERGANGEN' : ''}</div><h2 style="margin:2px 0 4px">${esc(s.name)}</h2>
-      <div class="hint" style="font-size:15px">${esc(svcWhen(s))}${s.place ? ' · ' + esc(s.place) : ''}</div>
-      ${s.note ? `<p style="white-space:pre-wrap;margin:10px 0 0">${esc(s.note)}</p>` : ''}
-      <div class="svbtns"><a class="btn" href="#dienste">‹ Alle Dienste</a>${ed ? '<button id="svE">Bearbeiten</button>' : ''}<button id="svPdf">Dienstplan PDF</button>
-        ${can('ops') && !s.mid && !past ? '<button class="p" id="svOps">Als Einsatz starten</button>' : ''}${s.mid ? '<a class="btn" href="#einsaetze">Zum Einsatz</a>' : ''}
-        ${!past && can('svc') ? (mine ? `<button data-snot="${esc(s.id)}">Absagen</button>` : `<button class="p" data-sme="${esc(s.id)}">Ich bin dabei</button>`) : ''}</div></div>
-    ${w.length ? `<div class="lockbar" style="margin:14px 0 0"><div class="t"><b>Bitte prüfen</b>${w.map(x => `<div>${esc(x)}</div>`).join('')}</div></div>` : ''}
-    <div class="svgrid">
-      <div class="card pad"><h3>Personalbedarf <span class="pill ${c.ok ? 'ok' : 'soon'}">${c.have}/${c.need || '–'}</span></h3>
-        <div class="svcov">${c.rows.map(r => `<div class="svcr"><b>${esc(r.q)}</b><span class="hint">${esc(qName(r.q))}</span><span class="sp"></span><span class="pill ${r.have >= r.n ? 'ok' : 'over'}">${r.have}/${r.n}</span>${ed ? `<button class="s" data-nrm="${esc(r.q)}" aria-label="Bedarf entfernen">×</button>` : ''}</div>`).join('') || '<div class="hint">Kein Bedarf festgelegt.</div>'}</div>
-        ${ed ? `<div class="svadd"><select id="nQ" aria-label="Qualifikation">${QUALI.map(([k, t]) => `<option value="${k}">${k} – ${t}</option>`).join('')}</select><input type="number" id="nN" min="1" max="50" value="1" aria-label="Anzahl" style="width:70px"><button class="s" id="nAdd">+ Bedarf</button></div>` : ''}
-        <p class="hint" style="margin-bottom:0">Höhere sanitätsdienstliche Qualifikation zählt mit (z. B. RS deckt San).</p></div>
-      <div class="card pad"><h3>Personal (${s.staff.length})</h3>
-        <div class="svstaff">${s.staff.map(p => `<div class="svp"><div><b>${esc(p.n)}</b> <span class="pill none">${esc(p.q || '?')}</span>${isMe(p) ? ' <span class="pill ok">du</span>' : ''}</div><div class="svpr">${vSel(p)}${ed || isMe(p) ? `<button class="s" data-prm="${esc(p.id)}" aria-label="Entfernen">×</button>` : ''}</div></div>`).join('') || '<div class="hint">Noch niemand eingetragen.</div>'}</div>
-        ${ed ? `<div class="svadd"><input type="text" id="pN" list="svNames" placeholder="Name"><select id="pQ" aria-label="Qualifikation"><option value="">Quali</option>${QUALI.map(([k]) => `<option>${k}</option>`).join('')}</select><button class="s" id="pAdd">+ Person</button></div>
-          <datalist id="svNames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` : ''}</div>
-      <div class="card pad svwide"><h3>Fahrzeuge & Ausstattung</h3>
-        ${s.veh.map(x => { const v = V(x.vid), crew = s.staff.filter(p => p.vid === x.vid); return `<div class="svv${v?.locked ? ' locked' : ''}"><div class="svvh"><b>${esc(v?.frn || 'Fahrzeug gelöscht')}</b>${v?.locked ? '<span class="pill over">gesperrt</span>' : ''}<span class="hint">${crew.length ? 'Besatzung: ' + crew.map(p => esc(p.n)).join(', ') : 'noch keine Besatzung zugeteilt'}</span><span class="sp"></span>${ed ? `<button class="s" data-vrm="${esc(x.vid)}">Entfernen</button>` : ''}</div>
-          <div class="svvb"><label>Auftrag<select data-vtask="${esc(x.vid)}" ${ed ? '' : 'disabled'}><option value="">–</option>${TASKS.map(([t]) => `<option ${x.task === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
-            <div><label>Zusätzliche Ausstattung</label><div class="sveq">${x.equip.map((e, i) => `<span class="pill none">${esc(e)}${ed ? ` <button class="x" data-eqrm="${esc(x.vid)}|${i}" aria-label="Entfernen">×</button>` : ''}</span>`).join('') || '<span class="hint">nur Standardbeladung</span>'}</div>
-              ${ed ? `<div class="svadd"><input type="text" list="svEq" data-eqin="${esc(x.vid)}" placeholder="Kiste oder Gerät, z. B. Kiste 3 Sanitätsmaterial"><button class="s" data-eqadd="${esc(x.vid)}">+</button></div>` : ''}</div>
-            <label>Notiz<input type="text" data-vnote="${esc(x.vid)}" value="${esc(x.note)}" ${ed ? '' : 'disabled'} placeholder="z. B. steht am Eingang"></label></div></div>`; }).join('') || '<div class="hint">Noch kein Fahrzeug eingeplant.</div>'}
-        ${ed ? `<div class="svadd" style="margin-top:10px"><select id="vAddS" aria-label="Fahrzeug"><option value="">Fahrzeug wählen …</option>${cars.filter(v => !s.veh.some(x => x.vid === v.id)).map(v => `<option value="${esc(v.id)}">${esc(v.frn)}${v.locked ? ' (gesperrt)' : ''}</option>`).join('')}</select><button class="s" id="vAdd">+ Fahrzeug</button></div>
-          <datalist id="svEq">${equipL.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` : ''}</div>
-    </div>`;
-  const sv = (t, d = 0) => { saveSvc(s, d); if (t) toast(t); render(); };
-  $('svE') && ($('svE').onclick = () => svcEdit(s));
-  $('svPdf').onclick = () => svcPdf(s);
-  $('svOps') && ($('svOps').onclick = () => svcToOps(s));
-  bindSvcSelf();
-  if ($('nAdd')) $('nAdd').onclick = () => { const q = $('nQ').value, n = Math.max(1, Number($('nN').value) || 1), e = s.need.find(x => x.q === q); if (e) e.n = n; else s.need.push({ q, n }); sv(); };
-  $('main').querySelectorAll('[data-nrm]').forEach(b => b.onclick = () => { s.need = s.need.filter(x => x.q !== b.dataset.nrm); sv(); });
-  if ($('pAdd')) { $('pN').oninput = () => { const k = (settings.staff || []).find(x => x.n.toLowerCase() === $('pN').value.trim().toLowerCase()); if (k?.q) $('pQ').value = k.q; };
-    $('pAdd').onclick = () => { const n = $('pN').value.trim(), q = $('pQ').value; if (!n) { $('pN').focus(); return; } if (s.staff.some(p => p.n.toLowerCase() === n.toLowerCase())) { toast(`${n} ist schon eingetragen.`); return; }
-      const m = (window.APPAUTH?.members || []).find(x => (x.name || '').toLowerCase() === n.toLowerCase());
-      s.staff.push({ id: uid(), n, q, vid: '', r: '', uid: m?.user_id || '' }); learnStaff(n, q); saveSettings(); sv(); setTimeout(() => $('pN')?.focus(), 0); }; }
-  $('main').querySelectorAll('[data-prm]').forEach(b => b.onclick = () => { s.staff = s.staff.filter(p => p.id !== b.dataset.prm); sv(); });
-  $('main').querySelectorAll('[data-pv]').forEach(x => x.onchange = () => { const p = s.staff.find(y => y.id === x.dataset.pv); if (p) p.vid = x.value; sv(); });
-  if ($('vAdd')) $('vAdd').onclick = () => { const v = $('vAddS').value; if (!v) return; s.veh.push({ vid: v, task: 'Sanitätsdienst / Absicherung', equip: [], note: '' }); sv(); };
-  $('main').querySelectorAll('[data-vrm]').forEach(b => b.onclick = () => { s.veh = s.veh.filter(x => x.vid !== b.dataset.vrm); s.staff.forEach(p => { if (p.vid === b.dataset.vrm) p.vid = ''; }); sv(); });
-  $('main').querySelectorAll('[data-vtask]').forEach(x => x.onchange = () => { s.veh.find(y => y.vid === x.dataset.vtask).task = x.value; sv(); });
-  $('main').querySelectorAll('[data-vnote]').forEach(x => x.onchange = () => { s.veh.find(y => y.vid === x.dataset.vnote).note = x.value.trim(); saveSvc(s); });
-  $('main').querySelectorAll('[data-eqadd]').forEach(b => { const inp = $('main').querySelector(`[data-eqin="${b.dataset.eqadd}"]`), add = () => { const t = inp.value.trim(); if (!t) return; s.veh.find(y => y.vid === b.dataset.eqadd).equip.push(t); sv(); };
-    b.onclick = add; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; });
-  $('main').querySelectorAll('[data-eqrm]').forEach(b => b.onclick = () => { const [vid, i] = b.dataset.eqrm.split('|'); s.veh.find(y => y.vid === vid).equip.splice(Number(i), 1); sv(); });
-}
-async function svcToOps(s) {
-  if (curMis()) { toast('Es läuft schon ein Einsatz. Bitte erst beenden.'); return; }
-  if (!await ask(`„${s.name}“ jetzt als Einsatz starten? Fahrzeuge, Besatzung und Aufträge werden übernommen, ab dann wird alles im Einsatztagebuch protokolliert.`)) return;
-  const units = {}; s.veh.forEach(x => { units[x.vid] = { on: true, task: x.task, place: s.place, note: [x.equip.length ? 'Ausstattung: ' + x.equip.join(', ') : '', x.note].filter(Boolean).join(' · '), x: null, y: null,
-    crew: s.staff.filter(p => p.vid === x.vid).map(p => ({ n: p.n, q: p.q, r: p.r || 'Besatzung' })) }; });
-  const nm = normMis({ name: s.name, place: s.place, start: nowLocal(), active: true, by: myName(), map: settings.opsMap || '', units, syms: [] });
-  opLog(nm, `Einsatz aus Dienst „${s.name}“ angelegt`);
-  s.veh.forEach(x => { const v = S.vehicles.find(y => y.id === x.vid), u = nm.units[x.vid]; if (v) opLog(nm, `${v.frn} im Einsatz${u.task ? ': ' + u.task : ''}${u.crew.length ? ', Besatzung ' + u.crew.map(c => c.n + (c.q ? ' (' + c.q + ')' : '')).join(', ') : ''}`); });
-  const free = s.staff.filter(p => !p.vid || !s.veh.some(x => x.vid === p.vid)); if (free.length) opLog(nm, `Ohne Fahrzeug: ${free.map(p => p.n + (p.q ? ' (' + p.q + ')' : '')).join(', ')}`);
-  saveMis(nm, 0); s.mid = nm.id; saveSvc(s, 0); toast('Einsatz läuft, ab jetzt wird protokolliert.'); go('einsaetze');
-}
-function svcPdf(s) {
-  if (!jsPDFok()) return;
-  const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 14, V = id => S.vehicles.find(v => v.id === id), c = svcCover(s); let y = M;
-  if (settings.cross) { pdf.setFillColor(...RED); pdf.rect(M + 3, y, 3, 9, 'F'); pdf.rect(M, y + 3, 9, 3, 'F'); }
-  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.setTextColor(...GRAY); pdf.text(`DIENSTPLAN · ${settings.org || 'DRK'}`, M + (settings.cross ? 13 : 0), y + 3.5);
-  pdf.setFontSize(17); pdf.setTextColor(0); pdf.text(pdf.splitTextToSize(s.name, W - 2 * M - 13)[0], M + (settings.cross ? 13 : 0), y + 10);
-  y += 17; pdf.setFont('helvetica', 'normal'); pdf.setFontSize(11); pdf.text(`${svcWhen(s)}${s.place ? '  ·  ' + s.place : ''}`, M, y); y += 6;
-  if (s.note) { pdf.setFontSize(10); pdf.setTextColor(...GRAY); pdf.splitTextToSize(s.note, W - 2 * M).forEach(l => { pdf.text(l, M, y); y += 4.6; }); y += 1; }
-  pdf.setFontSize(10); pdf.setTextColor(0); pdf.text(`Personal ${c.have}${c.need ? ' von ' + c.need : ''}${c.rows.length ? '  ·  Bedarf: ' + c.rows.map(r => `${r.q} ${r.have}/${r.n}`).join(', ') : ''}`, M, y); y += 7;
-  const sec = t => { if (y > 262) { pdf.addPage(); y = M + 4; } pdf.setFillColor(...RED); pdf.rect(M, y - 5, W - 2 * M, 7.5, 'F'); pdf.setTextColor(255); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.text(t, M + 2, y); y += 7; pdf.setTextColor(0); };
-  const groups = [...s.veh.map(x => ({ t: V(x.vid)?.frn || 'Fahrzeug', x, ppl: s.staff.filter(p => p.vid === x.vid) })), { t: 'Ohne Fahrzeug', x: null, ppl: s.staff.filter(p => !p.vid || !s.veh.some(x => x.vid === p.vid)) }].filter(g => g.x || g.ppl.length);
-  groups.forEach(g => { sec(g.t + (g.x?.task ? '  –  ' + g.x.task : ''));
-    pdf.setFontSize(10.5);
-    g.ppl.forEach(p => { if (y > 280) { pdf.addPage(); y = M + 4; } pdf.setFont('helvetica', 'bold'); pdf.text(p.n, M + 2, y); pdf.setFont('helvetica', 'normal'); pdf.text(`${p.q || ''}${p.q ? ' – ' + qName(p.q) : ''}`, M + 70, y); pdf.setDrawColor(...MID); pdf.setLineWidth(.2); pdf.line(M, y + 2, W - M, y + 2); y += 6.5; });
-    if (!g.ppl.length) { pdf.setFont('helvetica', 'italic'); pdf.text('keine Besatzung zugeteilt', M + 2, y); y += 6.5; }
-    if (g.x && (g.x.equip.length || g.x.note)) { pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9.5); pdf.setTextColor(...GRAY);
-      pdf.splitTextToSize([g.x.equip.length ? 'Zusätzliche Ausstattung: ' + g.x.equip.join(', ') : '', g.x.note ? 'Notiz: ' + g.x.note : ''].filter(Boolean).join('   '), W - 2 * M - 4).forEach(l => { pdf.text(l, M + 2, y); y += 4.6; }); pdf.setTextColor(0); }
-    y += 4; });
-  const w = svcWarn(s); if (w.length) { sec('Hinweise'); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9.5); w.forEach(t => { pdf.text('• ' + t, M + 2, y); y += 5; }); }
-  pdf.setFontSize(8); pdf.setTextColor(...GRAY); pdf.text(`Stand ${dtTxt(new Date().toISOString())}`, M, 290);
-  emit(`Dienstplan_${fileSafe(s.name)}_${s.date || today()}.pdf`, pdf.output('blob'));
-}
-function nextSvcBar() {
-  const soon = S.services.filter(s => !svcPastQ(s) && s.date && (svcStart(s) - new Date()) < 7 * 864e5).sort((a, b) => svcStart(a) - svcStart(b));
-  if (!soon.length) return '';
-  return `<div class="card pad svnext"><h3 style="margin:0 0 8px">Nächste Dienste</h3>${soon.slice(0, 3).map(s => { const c = svcCover(s), mine = s.staff.some(isMe);
-    return `<a href="#dienst-${esc(s.id)}" class="svnr"><b>${esc(s.name)}</b><span class="hint">${esc(svcWhen(s))}</span><span class="sp"></span>${mine ? '<span class="pill ok">dabei</span>' : ''}<span class="pill ${c.ok ? 'ok' : 'soon'}">${c.have}/${c.need || '–'}</span></a>`; }).join('')}</div>`;
-}
-
 /* ================= Verpflegungskonzept EGB ================= */
-const EGB_BOX = [{"k": "V1.1", "g": "V", "n": "Instant-Kaffee", "c": "braun", "f": "halb", "h": "mittel", "note": "Nur heißes Wasser nötig. 1 bis 2 Gläser reichen für 50 Personen.", "l": [["Instant-Kaffee (Glas/Dose)", "5"], ["Rezeptkarte Instant-Kaffee", "1"]]}, {"k": "V1.2", "g": "V", "n": "Zitronentee", "c": "braun", "f": "halb", "h": "mittel", "note": "Traubenzucker aus K22 wandert in V2.2.", "l": [["Zitronentee-Granulat 400 g", "3 Pkg"], ["Zitronentee-Granulat", "6 Dosen"], ["Rezeptkarte Zitronentee", "1"]]}, {"k": "V1.3", "g": "V", "n": "Zucker & Tee", "c": "braun", "f": "halb", "h": "flach", "note": "Nachfüllung für die Ausgabe in V3.1. Früchtetee bei Bedarf.", "l": [["Zucker", "4 Pkg"], ["Zuckerwürfel", "1 Pkg"], ["Süßstoff einzeln", "1 Pkg"], ["Kaffeeweißer-Sticks", "1 Pkg"], ["Früchtetee (Apfel, Kirsche, Waldbeere, Pfirsich)", "16 Pkg"], ["Rezeptkarten Früchtetee", "1"]]}, {"k": "V2.1", "g": "V", "n": "Snacks salzig", "c": "orange", "f": "halb", "h": "hoch", "note": "Stückzahl Erdnüsse zählen.", "l": [["Brezeln 40 g", "20 Pkg"], ["Erdnüsse geröstet 50 g", "ca. 30 Pkg"]]}, {"k": "V2.2", "g": "V", "n": "Snacks süß", "c": "orange", "f": "halb", "h": "hoch", "note": "Stückzahlen beim Umpacken zählen.", "l": [["Schokoriegel", "Bestand"], ["Müsliriegel", "Bestand"], ["Haselnussschnitten", "Bestand"], ["Traubenzucker", "+ 4 Pkg aus K22"], ["Hustenbonbons", "Bestand"]]}, {"k": "V3.1", "g": "V", "n": "Ausgabe Heißgetränke", "c": "grau", "f": "ganz", "h": "flach", "note": "Fertiges Set für den Ausgabetisch.", "l": [["To-go-Becher", "mind. 100"], ["Deckel", "passend"], ["Rührstäbchen", "1 Box"], ["Zucker", "1 Box"], ["Süßstoff", "1 Box"], ["Kaffeeweißer", "1 Box"]]}, {"k": "V3.2", "g": "V", "n": "Becherhalter & Müll", "c": "grau", "f": "halb", "h": "hoch", "note": "Faltbare Mülleimer flach obenauf.", "l": [["Becherhalter To-go", "Bestand"], ["Müllsäcke groß", "1 Pkg (aus K8)"], ["Kreppband", "1 (aus K1)"], ["Edding", "nachkaufen"], ["Kannenschilder", "2"], ["Faltbarer Mülleimer groß / klein", "je 1 (Bestand)"]]}, {"k": "V4.1", "g": "V", "n": "Hygiene Hände", "c": "blau", "f": "halb", "h": "mittel", "note": "Eimer aus K13 gehen zu W8.", "l": [["Handseife", "2"], ["Desinfektionsmittel", "2"], ["Handcreme", "2"], ["Papier-Handtücher", "1 Pkg"], ["Hand-Desinfektionstücher", "5 Pkg (aus K10)"], ["Einweghandschuhe (OP)", "aus K4"], ["Taschentücher", "1 Pkg"]]}, {"k": "V4.2", "g": "V", "n": "Spülen & Reinigen", "c": "blau", "f": "halb", "h": "hoch", "note": "Bodentücher und Bodenreiniger gehen in die Reserve R4.", "l": [["Spülmittel", "2"], ["Geschirrspülmittel", "1"], ["Schwämme", "1 Pkg"], ["Schwammtücher", "2 Pkg"], ["Edelstahlschwämme", "1 Pkg"], ["Haushaltshandschuhe", "2 Pkg"], ["Küchenrolle", "2 (aus K4)"], ["Eimer, ineinander", "2"]]}, {"k": "V4.3", "g": "V", "n": "Technik & Absicherung", "c": "blau", "f": "halb", "h": "hoch", "note": "Kabeltrommel daneben auf dem Wagen. Optional für viel heißes Wasser: Hockerkocher mit großen Töpfen aus der Unterkunft.", "l": [["Reflektorschnur 15 m", "2 (aus K1)"], ["Rettungsdecken", "6 (K4, K13, K15)"], ["Verlängerungskabel 10 m", "vorhanden"], ["Mehrfachsteckdose", "vorhanden"], ["Arbeitsleuchte Akku", "vorhanden"], ["Wasserkocher", "1"], ["Gewebeband + Kabelbinder", "neu"]]}, {"k": "E1", "g": "E", "n": "Kaffee gemahlen", "c": "braun", "f": "halb", "h": "flach", "note": "5 kg reichen für ca. 80 l Filterkaffee aus den Schnellbrühern (E5).", "l": [["Kaffee gemahlen 500 g", "10 Pkg"], ["Kaffeefilter passend", "vorhanden"], ["Rezeptkarte Filterkaffee", "1"]]}, {"k": "E2.1", "g": "E", "n": "Snacks salzig", "c": "orange", "f": "halb", "h": "hoch", "note": "", "l": [["Brezeln 40 g", "wie V2.1"], ["Erdnüsse geröstet 50 g", "wie V2.1"]]}, {"k": "E2.2", "g": "E", "n": "Snacks süß", "c": "orange", "f": "halb", "h": "hoch", "note": "", "l": [["Schokoriegel, Müsliriegel", "wie V2.2"], ["Traubenzucker, Hustenbonbons", "wie V2.2"]]}, {"k": "E3.1", "g": "E", "n": "Ausgabe Heißgetränke", "c": "grau", "f": "ganz", "h": "flach", "note": "Zweiter Satz wie V3.1.", "l": [["To-go-Becher", "mind. 100"], ["Deckel", "passend"], ["Rührstäbchen, Zucker, Süßstoff, Weißer", "je 1 Box"]]}, {"k": "E3.2", "g": "E", "n": "Becher & Deckel", "c": "grau", "f": "halb", "h": "flach", "note": "", "l": [["To-go-Becher", "4 Stangen"], ["Deckel", "Bestand"]]}, {"k": "E5", "g": "E", "n": "Kaffeemaschinen", "c": "blau", "f": "ganz", "h": "mittel", "note": "Eurobox 600 × 400 × 170 (mittel), neu beschaffen.", "l": [["Schnellbrüh-Kaffeemaschine", "2"], ["Kanne zur Maschine", "2"], ["Entkalker", "1 Pkg"]]}, {"k": "W1", "g": "W", "n": "Kochgeschirr", "c": "gruen", "f": "ganz", "h": "hoch", "note": "", "l": [["Edelstahleimer 10 l", "2"], ["Schneebesen groß", "1"], ["Schöpfkelle groß", "1"], ["Thermometer", "2"], ["Messbecher 3 l / 2 l", "je 1"], ["Dosenöffner", "1"], ["Topflappen", "6 (aus K4)"], ["Messer pink / türkis", "je 2 (aus K4)"]]}, {"k": "W2", "g": "W", "n": "Menü 1 · Nudeln mit Champignons", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Harte Reserve: komplettes Essen für ca. 50 Portionen, Gewürze sind drin. Nur öffnen, wenn nichts beschafft werden kann.", "l": [["Nudeln 2,5 kg", "2 Pkg"], ["Champignons geschnitten 2,5 kg", "3 Dosen"], ["Rinderbrühe", "2 (aus K26)"], ["Speisestärke", "1 Pkg (aus K33)"], ["Salz 500 g", "4 Pkg"], ["Pfeffer weiß", "2 Gläser"], ["Paprika edelsüß", "2 Gläser"], ["Knoblauch, Schnittlauch", "je 1"]]}, {"k": "W3", "g": "W", "n": "Menü 1 · zweiter Satz", "c": "gruen", "f": "halb", "h": "hoch", "note": "Harte Reserve: zweiter Satz für weitere 50 Portionen, Gewürze aus W2.", "l": [["Nudeln 2,5 kg", "2 Pkg (aus K31)"], ["Champignons geschnitten 2,5 kg", "3 Dosen (aus K32)"]]}, {"k": "W4", "g": "W", "n": "Menü 2 · Würstchen mit Püree", "c": "gruen", "f": "ganz", "h": "mittel", "note": "Harte Reserve: komplettes Essen, Gewürze sind drin. Alten Senf entsorgen, MHD prüfen.", "l": [["Wiener Würstchen, Glas à 5", "30 Gläser"], ["Kartoffelpüree", "12 Pkg (aus K31)"], ["Senf (Tube)", "neu kaufen"], ["Salz 500 g", "3 Pkg (aus K26)"], ["Pfeffer weiß", "2 Gläser"], ["Paprika edelsüß", "2 Gläser"], ["Knoblauch, Schnittlauch", "je 1"], ["Rinderbrühe", "1"]]}, {"k": "W5", "g": "W", "n": "Besteck", "c": "gruen", "f": "halb", "h": "hoch", "note": "", "l": [["Einweg-Besteckset Holz (Gabel + Messer)", "Kiste voll"]]}, {"k": "W6", "g": "W", "n": "Imbissteller", "c": "gruen", "f": "halb", "h": "flach", "note": "", "l": [["Imbissteller 13 × 20 cm", "Kiste voll"], ["Müllbeutel", "2"]]}, {"k": "W7", "g": "W", "n": "Bag-in-Box & Tabletts", "c": "gruen", "f": "ganz", "h": "mittel", "note": "", "l": [["Bag-in-Box Halterung", "1"], ["Trichter", "1"], ["Beutel + Kartons", "Bestand"], ["Kantinentabletts", "5"]]}, {"k": "W8", "g": "W", "n": "Eimer", "c": "gruen", "f": "ganz", "h": "mittel", "note": "", "l": [["Eimer 10 l mit Deckel", "4"], ["Eimer 5 l mit Deckel", "7"], ["Putzeimer", "4 (aus K11, K13)"]]}, {"k": "R1", "g": "R", "n": "Müll- & Frühstücksbeutel", "c": "res", "f": "halb", "h": "flach", "note": "", "l": [["Müllbeutel mit Tragegriff", "Bestand"], ["Frühstücksbeutel", "Bestand"], ["Müllsäcke groß / mittel / klein", "aus K1, K4, K5, K6, K8, K11"]]}, {"k": "R2", "g": "R", "n": "Gefrier- & Verpackungsbeutel", "c": "res", "f": "halb", "h": "hoch", "note": "", "l": [["Verpackungsbeutel (Obst)", "Bestand"], ["Gefrierbeutel 25 × 32, 75 Stück", "8 Pkg"]]}, {"k": "R3", "g": "R", "n": "Hygiene Nachfüllung", "c": "res", "f": "halb", "h": "flach", "note": "", "l": [["Hand-Desinfektionstücher à 15", "35 Pkg"], ["Seife", "ca. 10"], ["Handwaschpaste", "2"], ["Handcreme", "Rest"], ["Desinfektionsmittel", "Rest"]]}, {"k": "W9", "g": "W", "n": "Eintopfschalen", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Ausgabe Eintopf und Suppe.", "l": [["Eintopfschalen Einweg", "Kiste voll"]]}, {"k": "W10", "g": "W", "n": "Deckel & Servietten", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Passend zu W9.", "l": [["Deckel für Eintopfschalen", "Bestand"], ["Servietten", "Bestand"]]}, {"k": "W11", "g": "W", "n": "Thermobecher groß", "c": "gruen", "f": "ganz", "h": "mittel", "note": "Für Suppe, Brühe oder große Heißgetränke.", "l": [["To-go-Thermobecher groß", "Kiste voll"]]}, {"k": "W12", "g": "W", "n": "Schalen & Löffel 1", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "W13", "g": "W", "n": "Schalen & Löffel 2", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "W14", "g": "W", "n": "Teller & Besteck", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegteller flach", "Bestand"], ["Einwegmesser", "Bestand"], ["Einweggabeln", "Bestand"]]}, {"k": "R4", "g": "R", "n": "Reinigung Nachfüllung", "c": "res", "f": "halb", "h": "hoch", "note": "", "l": [["Spülmittel", "ca. 8"], ["Schwämme, Schwammtücher", "Rest"], ["Edelstahlschwämme", "ca. 6 Pkg"], ["Bodentücher, Bodenreiniger", "Rest"], ["Haushaltshandschuhe", "Rest"], ["Küchenrolle", "Rest"]]}, {"k": "R5", "g": "R", "n": "Küchenrolle & Einwegbesteck", "c": "res", "f": "ganz", "h": "mittel", "note": "", "l": [["Küchenrolle", "Kiste voll"], ["Einwegbesteck", "Bestand"]]}, {"k": "R6", "g": "R", "n": "Schalen & Löffel", "c": "res", "f": "ganz", "h": "flach", "note": "Nachschub für W12 und W13.", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "B1", "g": "B", "n": "Hygieneartikel", "c": "lila", "f": "ganz", "h": "mittel", "note": "Betreuung, optional, bei Bedarf. Inhalt ist ein Vorschlag.", "l": [["Hygieneset Erwachsene", "20 Sets"], ["Hygieneset Kinder", "5 Sets"], ["Handtuch", "10 Stück"], ["Taschentücher", "10 Pkg"], ["Feuchttücher", "5 Pkg"], ["Damenhygiene", "2 Pkg"], ["Windeln Gr. 3–5", "je 1 Pkg"], ["Einwegrasierer", "10 Stück"]]}, {"k": "B2", "g": "B", "n": "Sofortbekleidung", "c": "lila", "f": "ganz", "h": "hoch", "note": "Betreuung, optional, bei Bedarf. Inhalt ist ein Vorschlag.", "l": [["Jogginganzug Gr. M–XXL", "10 Stück"], ["T-Shirt Gr. M–XXL", "10 Stück"], ["Unterwäsche Damen / Herren", "je 5"], ["Socken", "10 Paar"], ["Badeschlappen", "10 Paar"], ["Kinderbekleidung", "3 Sets"], ["Beutel für nasse Kleidung", "20 Stück"]]}];
+const EGB_BOX = [{"k": "V1.1", "g": "V", "n": "Instant-Kaffee", "c": "braun", "f": "halb", "h": "mittel", "note": "Nur heißes Wasser nötig. 1 bis 2 Gläser reichen für 50 Personen.", "l": [["Instant-Kaffee (Glas/Dose)", "5"], ["Rezeptkarte Instant-Kaffee", "1"]]}, {"k": "V1.2", "g": "V", "n": "Zitronentee", "c": "braun", "f": "halb", "h": "mittel", "note": "Traubenzucker aus K22 wandert in V2.2.", "l": [["Zitronentee-Granulat 400 g", "3 Pkg"], ["Zitronentee-Granulat", "6 Dosen"], ["Rezeptkarte Zitronentee", "1"]]}, {"k": "V1.3", "g": "V", "n": "Zucker & Tee", "c": "braun", "f": "halb", "h": "flach", "note": "Nachfüllung für die Ausgabe in V3.1. Früchtetee bei Bedarf.", "l": [["Zucker", "4 Pkg"], ["Zuckerwürfel", "1 Pkg"], ["Süßstoff einzeln", "1 Pkg"], ["Kaffeeweißer-Sticks", "1 Pkg"], ["Früchtetee (Apfel, Kirsche, Waldbeere, Pfirsich)", "16 Pkg"], ["Rezeptkarten Früchtetee", "1"]]}, {"k": "V2.1", "g": "V", "n": "Snacks salzig", "c": "orange", "f": "halb", "h": "hoch", "note": "Stückzahl Erdnüsse zählen.", "l": [["Brezeln 40 g", "20 Pkg"], ["Erdnüsse geröstet 50 g", "ca. 30 Pkg"]]}, {"k": "V2.2", "g": "V", "n": "Snacks süß", "c": "orange", "f": "halb", "h": "hoch", "note": "Stückzahlen beim Umpacken zählen.", "l": [["Schokoriegel", "Bestand"], ["Müsliriegel", "Bestand"], ["Haselnussschnitten", "Bestand"], ["Traubenzucker", "+ 4 Pkg aus K22"], ["Hustenbonbons", "Bestand"]]}, {"k": "V3.1", "g": "V", "n": "Ausgabe Heißgetränke", "c": "grau", "f": "ganz", "h": "flach", "note": "Fertiges Set für den Ausgabetisch.", "l": [["To-go-Becher", "mind. 100"], ["Deckel", "passend"], ["Rührstäbchen", "1 Box"], ["Zucker", "1 Box"], ["Süßstoff", "1 Box"], ["Kaffeeweißer", "1 Box"], ["Servietten", "1 Pkg"]]}, {"k": "V3.2", "g": "V", "n": "Becherhalter & Müll", "c": "grau", "f": "halb", "h": "hoch", "note": "Faltbare Mülleimer flach obenauf.", "l": [["Becherhalter To-go", "Bestand"], ["Müllsäcke groß", "1 Pkg (aus K8)"], ["Kreppband", "1 (aus K1)"], ["Edding", "nachkaufen"], ["Kannenschilder", "2"], ["Faltbarer Mülleimer groß / klein", "je 1 (Bestand)"]]}, {"k": "V4.1", "g": "V", "n": "Hygiene Hände", "c": "blau", "f": "halb", "h": "mittel", "note": "Eimer aus K13 gehen zu W8. Zum Händewaschen braucht es Wasser: Kanister mit Hahn und Auffangeimer (Vorschlag).", "l": [["Handseife", "2"], ["Desinfektionsmittel", "2"], ["Handcreme", "2"], ["Papier-Handtücher", "1 Pkg"], ["Hand-Desinfektionstücher", "5 Pkg (aus K10)"], ["Einweghandschuhe (OP)", "aus K4"], ["Taschentücher", "1 Pkg"]]}, {"k": "V4.2", "g": "V", "n": "Spülen & Reinigen", "c": "blau", "f": "halb", "h": "hoch", "note": "Bodentücher und Bodenreiniger gehen in die Reserve R4.", "l": [["Spülmittel", "2"], ["Geschirrspülmittel", "1"], ["Schwämme", "1 Pkg"], ["Schwammtücher", "2 Pkg"], ["Edelstahlschwämme", "1 Pkg"], ["Haushaltshandschuhe", "2 Pkg"], ["Küchenrolle", "2 (aus K4)"], ["Eimer, ineinander", "2"]]}, {"k": "V4.3", "g": "V", "n": "Technik & Absicherung", "c": "blau", "f": "halb", "h": "hoch", "note": "Kabeltrommel daneben auf dem Wagen, im Betrieb ganz abrollen. Ein Wasserkocher schafft ca. 20 l pro Stunde (Richtwert). Für viel heißes Wasser: Hockerkocher aus der Unterkunft.", "l": [["Reflektorschnur 15 m", "2 (aus K1)"], ["Rettungsdecken", "6 (K4, K13, K15)"], ["Verlängerungskabel 10 m", "vorhanden"], ["Mehrfachsteckdose", "vorhanden"], ["Arbeitsleuchte Akku", "vorhanden"], ["Wasserkocher", "1"], ["Gewebeband + Kabelbinder", "neu"]]}, {"k": "E1", "g": "E", "n": "Kaffee gemahlen", "c": "braun", "f": "halb", "h": "flach", "note": "5 kg reichen für ca. 80 l Filterkaffee aus den Schnellbrühern (E5).", "l": [["Kaffee gemahlen 500 g", "10 Pkg"], ["Kaffeefilter passend", "vorhanden"], ["Rezeptkarte Filterkaffee", "1"]]}, {"k": "E2.1", "g": "E", "n": "Snacks salzig", "c": "orange", "f": "halb", "h": "hoch", "note": "", "l": [["Brezeln 40 g", "wie V2.1"], ["Erdnüsse geröstet 50 g", "wie V2.1"]]}, {"k": "E2.2", "g": "E", "n": "Snacks süß", "c": "orange", "f": "halb", "h": "hoch", "note": "", "l": [["Schokoriegel, Müsliriegel", "wie V2.2"], ["Traubenzucker, Hustenbonbons", "wie V2.2"]]}, {"k": "E3.1", "g": "E", "n": "Ausgabe Heißgetränke", "c": "grau", "f": "ganz", "h": "flach", "note": "Zweiter Satz wie V3.1.", "l": [["To-go-Becher", "mind. 100"], ["Deckel", "passend"], ["Rührstäbchen, Zucker, Süßstoff, Weißer", "je 1 Box"]]}, {"k": "E3.2", "g": "E", "n": "Becher & Deckel", "c": "grau", "f": "halb", "h": "flach", "note": "", "l": [["To-go-Becher", "4 Stangen"], ["Deckel", "Bestand"]]}, {"k": "E5", "g": "E", "n": "Kaffeemaschinen", "c": "blau", "f": "ganz", "h": "mittel", "note": "Eurobox 600 × 400 × 170 (mittel), neu beschaffen.", "l": [["Schnellbrüh-Kaffeemaschine", "2"], ["Kanne zur Maschine", "2"], ["Entkalker", "1 Pkg"]]}, {"k": "W1", "g": "W", "n": "Kochgeschirr", "c": "gruen", "f": "ganz", "h": "hoch", "note": "", "l": [["Edelstahleimer 10 l", "2"], ["Schneebesen groß", "1"], ["Schöpfkelle groß", "1"], ["Thermometer", "2"], ["Messbecher 3 l / 2 l", "je 1"], ["Dosenöffner", "1"], ["Topflappen", "6 (aus K4)"], ["Messer pink / türkis", "je 2 (aus K4)"]]}, {"k": "W2", "g": "W", "n": "Menü 1 · Nudeln mit Champignons", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Harte Reserve: komplettes Essen für ca. 50 Portionen, Gewürze sind drin. Nur öffnen, wenn nichts beschafft werden kann.", "l": [["Nudeln 2,5 kg", "2 Pkg"], ["Champignons geschnitten 2,5 kg", "3 Dosen"], ["Rinderbrühe", "2 (aus K26)"], ["Speisestärke", "1 Pkg (aus K33)"], ["Salz 500 g", "4 Pkg"], ["Pfeffer weiß", "2 Gläser"], ["Paprika edelsüß", "2 Gläser"], ["Knoblauch, Schnittlauch", "je 1"]]}, {"k": "W3", "g": "W", "n": "Menü 1 · zweiter Satz", "c": "gruen", "f": "halb", "h": "hoch", "note": "Harte Reserve: zweiter Satz für weitere 50 Portionen, Gewürze aus W2.", "l": [["Nudeln 2,5 kg", "2 Pkg (aus K31)"], ["Champignons geschnitten 2,5 kg", "3 Dosen (aus K32)"]]}, {"k": "W4", "g": "W", "n": "Menü 2 · Würstchen mit Püree", "c": "gruen", "f": "ganz", "h": "mittel", "note": "Harte Reserve: komplettes Essen, Gewürze sind drin. Alten Senf entsorgen, MHD prüfen. Schwer (ca. 27 kg, geschätzt): zu zweit heben, bleibt unten auf dem Wagen.", "l": [["Wiener Würstchen, Glas à 5", "30 Gläser"], ["Kartoffelpüree", "12 Pkg (aus K31)"], ["Senf (Tube)", "neu kaufen"], ["Salz 500 g", "3 Pkg (aus K26)"], ["Pfeffer weiß", "2 Gläser"], ["Paprika edelsüß", "2 Gläser"], ["Knoblauch, Schnittlauch", "je 1"], ["Rinderbrühe", "1"]]}, {"k": "W5", "g": "W", "n": "Besteck", "c": "gruen", "f": "halb", "h": "hoch", "note": "", "l": [["Einweg-Besteckset Holz (Gabel + Messer)", "Kiste voll"]]}, {"k": "W6", "g": "W", "n": "Imbissteller", "c": "gruen", "f": "halb", "h": "flach", "note": "", "l": [["Imbissteller 13 × 20 cm", "Kiste voll"], ["Müllbeutel", "2"]]}, {"k": "W7", "g": "W", "n": "Bag-in-Box & Tabletts", "c": "gruen", "f": "ganz", "h": "mittel", "note": "", "l": [["Bag-in-Box Halterung", "1"], ["Trichter", "1"], ["Beutel + Kartons", "Bestand"], ["Kantinentabletts", "5"]]}, {"k": "W8", "g": "W", "n": "Eimer", "c": "gruen", "f": "ganz", "h": "mittel", "note": "", "l": [["Eimer 10 l mit Deckel", "4"], ["Eimer 5 l mit Deckel", "7"], ["Putzeimer", "4 (aus K11, K13)"]]}, {"k": "R1", "g": "R", "n": "Müll- & Frühstücksbeutel", "c": "res", "f": "halb", "h": "flach", "note": "", "l": [["Müllbeutel mit Tragegriff", "Bestand"], ["Frühstücksbeutel", "Bestand"], ["Müllsäcke groß / mittel / klein", "aus K1, K4, K5, K6, K8, K11"]]}, {"k": "R2", "g": "R", "n": "Gefrier- & Verpackungsbeutel", "c": "res", "f": "halb", "h": "hoch", "note": "", "l": [["Verpackungsbeutel (Obst)", "Bestand"], ["Gefrierbeutel 25 × 32, 75 Stück", "8 Pkg"]]}, {"k": "R3", "g": "R", "n": "Hygiene Nachfüllung", "c": "res", "f": "halb", "h": "flach", "note": "", "l": [["Hand-Desinfektionstücher à 15", "35 Pkg"], ["Seife", "ca. 10"], ["Handwaschpaste", "2"], ["Handcreme", "Rest"], ["Desinfektionsmittel", "Rest"]]}, {"k": "W9", "g": "W", "n": "Eintopfschalen", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Ausgabe Eintopf und Suppe.", "l": [["Eintopfschalen Einweg", "Kiste voll"]]}, {"k": "W10", "g": "W", "n": "Deckel & Servietten", "c": "gruen", "f": "ganz", "h": "hoch", "note": "Passend zu W9.", "l": [["Deckel für Eintopfschalen", "Bestand"], ["Servietten", "Bestand"]]}, {"k": "W11", "g": "W", "n": "Thermobecher groß", "c": "gruen", "f": "ganz", "h": "mittel", "note": "Für Suppe, Brühe oder große Heißgetränke.", "l": [["To-go-Thermobecher groß", "Kiste voll"]]}, {"k": "W12", "g": "W", "n": "Schalen & Löffel 1", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "W13", "g": "W", "n": "Schalen & Löffel 2", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "W14", "g": "W", "n": "Teller & Besteck", "c": "gruen", "f": "ganz", "h": "flach", "note": "", "l": [["Einwegteller flach", "Bestand"], ["Einwegmesser", "Bestand"], ["Einweggabeln", "Bestand"]]}, {"k": "R4", "g": "R", "n": "Reinigung Nachfüllung", "c": "res", "f": "halb", "h": "hoch", "note": "", "l": [["Spülmittel", "ca. 8"], ["Schwämme, Schwammtücher", "Rest"], ["Edelstahlschwämme", "ca. 6 Pkg"], ["Bodentücher, Bodenreiniger", "Rest"], ["Haushaltshandschuhe", "Rest"], ["Küchenrolle", "Rest"]]}, {"k": "R5", "g": "R", "n": "Küchenrolle & Einwegbesteck", "c": "res", "f": "ganz", "h": "mittel", "note": "", "l": [["Küchenrolle", "Kiste voll"], ["Einwegbesteck", "Bestand"]]}, {"k": "R6", "g": "R", "n": "Schalen & Löffel", "c": "res", "f": "ganz", "h": "flach", "note": "Nachschub für W12 und W13.", "l": [["Einwegschalen", "Bestand"], ["Plastiklöffel", "Bestand"]]}, {"k": "B1", "g": "B", "n": "Hygieneartikel", "c": "lila", "f": "ganz", "h": "mittel", "note": "Betreuung, optional, bei Bedarf. Inhalt ist ein Vorschlag.", "l": [["Hygieneset Erwachsene", "20 Sets"], ["Hygieneset Kinder", "5 Sets"], ["Handtuch", "10 Stück"], ["Taschentücher", "10 Pkg"], ["Feuchttücher", "5 Pkg"], ["Damenhygiene", "2 Pkg"], ["Windeln Gr. 3–5", "je 1 Pkg"], ["Einwegrasierer", "10 Stück"]]}, {"k": "B2", "g": "B", "n": "Sofortbekleidung", "c": "lila", "f": "ganz", "h": "hoch", "note": "Betreuung, optional, bei Bedarf. Inhalt ist ein Vorschlag.", "l": [["Jogginganzug Gr. M–XXL", "10 Stück"], ["T-Shirt Gr. M–XXL", "10 Stück"], ["Unterwäsche Damen / Herren", "je 5"], ["Socken", "10 Paar"], ["Badeschlappen", "10 Paar"], ["Kinderbekleidung", "3 Sets"], ["Beutel für nasse Kleidung", "20 Stück"]]}];
 const EGB_WAGEN = [
   { n: 'EGB 1 · Verpflegung', st: 'Stufe 1', ort: 'Rollwagen EGB 1 Verpflegung', l: [['V2.1', 'V2.2'], ['V3.1'], ['V1.1', 'V1.3'], ['V1.2', 'V3.2']] },
   { n: 'EGB 1 · Technik', st: 'Stufe 1', ort: 'Rollwagen EGB 1 Technik', l: [['V4.2', 'V4.3'], ['V4.1']] },
@@ -1611,7 +1554,11 @@ function wxWindow(d, t, h) {
 }
 /* ---------- Rechenregeln (Richtwerte, im Konzept begründet, anpassbar) ---------- */
 const VPP_DEF = { p: 50, d: '', t: '10:00', h: 4, wx: 'auto', meal: 'auto', bt: 'nein', why: '' };
-const vppGet = () => { try { return { ...VPP_DEF, ...JSON.parse(localStorage.getItem('kv_vpplan') || '{}') }; } catch (_) { return { ...VPP_DEF }; } };
+const vppGet = () => {   // alter Einsatz in der Vergangenheit: auf heute, nächste volle Stunde setzen
+  let o; try { o = { ...VPP_DEF, ...JSON.parse(localStorage.getItem('kv_vpplan') || '{}') }; } catch (_) { o = { ...VPP_DEF }; }
+  if (!o.d || o.d < today()) { o.d = today(); o.t = String((new Date().getHours() + 1) % 24).padStart(2, '0') + ':00'; }
+  return o;
+};
 const vppSet = o => { try { localStorage.setItem('kv_vpplan', JSON.stringify(o)); } catch (_) {} };
 const WXK = { hitze: ['Hitze (über 28 °C)', 32], warm: ['Warm (20 bis 28 °C)', 24], mild: ['Mild (10 bis 20 °C)', 15], kalt: ['Kalt (0 bis 10 °C)', 5], frost: ['Frost (unter 0 °C)', -4] };
 const tClass = T => T >= 28 ? 'hitze' : T >= 20 ? 'warm' : T >= 10 ? 'mild' : T >= 0 ? 'kalt' : 'frost';
@@ -1632,17 +1579,22 @@ function vppCalc(o, w) {
   if (H >= 12) wagons.push(...EGB_WAGEN.filter(w => w.st === 'Nachschub'));
   if (o.bt === 'ja') wagons.push(...EGB_WAGEN.filter(w => w.st === 'optional'));
   const hints = [];
+  const kocher = Math.ceil(lh / 20);   // Richtwert aus dem Konzept: 1 Wasserkocher ≈ 20 l heißes Wasser pro Stunde
+  hints.push(`Heißes Wasser: ca. ${Math.ceil(lh)} l insgesamt. Ein Wasserkocher schafft ca. 20 l pro Stunde, also früh anfangen. Nur Trinkwasser verwenden, nur ein Heizgerät pro Stromkreis, Kabeltrommel ganz abrollen.`);
+  if (H > 4) hints.push('Kaffee nach etwa 4 Stunden frisch ansetzen, Reste nicht stundenlang warmhalten.');
+  if (P > 50) hints.push('Über 50 Personen: EGB 2 mitnehmen. Die Getränke aus der Garage reichen für 50, den Rest zukaufen (Getränkehandel, Großmarkt).');
   if (tk === 'hitze' || tk === 'warm') hints.push('Viel trinken lassen: Wasser früh kühl stellen, Ausgabe im Schatten, Durstlöscher bevorzugen.', 'Lebensmittel nicht in der Sonne stehen lassen. Wurst und Milchprodukte kühlen.');
   if (tk === 'kalt' || tk === 'frost') hints.push('Heißgetränke zuerst: Thermobehälter mit heißem Wasser vorwärmen, Zitronentee und Brühe anbieten.', 'Becher mit Deckel nutzen, damit Getränke warm bleiben.');
   if (tk === 'frost') hints.push('Getränke frostfrei transportieren und lagern. Wasserkocher und Kabeltrommel prüfen.');
   if (w && w.rain >= 50) hints.push(`Regen wahrscheinlich (${w.rain} %): Ausgabe unter Dach oder Pavillon planen, Pappbecher und Servietten trocken halten.`);
   if (w && w.wind >= 40) hints.push(`Wind bis ${Math.round(w.wind)} km/h: leichtes Material (Becher, Servietten, Tischdecke) sichern.`);
+  if (meal) hints.push('Menükiste W4 wiegt ca. 27 kg: zu zweit heben, bleibt unten auf dem Wagen.');
   if (meal) hints.push(`Essen in der Regel beschaffen (Metzger, Bäcker, Großmarkt), Vorlauf einplanen${meals.length ? ': ' + meals.join(', ') : ''}. Die Menükisten sind die harte Reserve.`);
   if (night) hints.push('Einsatz geht in die Nacht: Leuchten und Kabeltrommel aus der Technikbox einplanen, nachts warme Getränke.');
   if (P > 100) hints.push(`Mehr als 100 Personen: Das Modul ist auf 100 ausgelegt. ${P - 100} Personen über Nachkauf oder Nachbar-Bereitschaft abdecken.`);
   if (o.bt === 'ja') hints.push('Betreuung: Hygienesets und Sofortbekleidung reichen für etwa 20 Betroffene. Größen vorher abfragen, wenn möglich.');
   if (H >= 12) hints.push('Langer Einsatz: Nachschub aus der Reserve im Lager einplanen und Ablösung für die Verpflegung organisieren.');
-  return { P, H, T, tk, L, lh, lc, cups: Math.ceil(lh / 0.2), bottles: Math.ceil(lc / 0.5), thermo: Math.ceil(lh / 10), snacks: Math.ceil(P * Math.max(1, Math.round(H / 3))), meal, meals, night, st, wagons, hints };
+  return { P, H, T, tk, L, lh, lc, cups: Math.ceil(lh / 0.2), bottles: Math.ceil(lc / 0.5), thermo: Math.ceil(lh / 10), snacks: Math.ceil(P * Math.max(1, Math.round(H / 3))), kocher, meal, meals, night, st, wagons, hints };
 }
 /* ---------- Oberfläche ---------- */
 function vpPlanInto(el) {
@@ -1897,10 +1849,11 @@ const vdayOf = (d, t) => { const x = pd(d); x.setDate(x.getDate() + Math.floor(t
 function vpTimeline(o, R) {
   const [hh, mm] = (o.t || '10:00').split(':').map(Number), s = hh + (mm || 0) / 60, e = s + R.H, out = [];
   const at = (t, k, h, txt, extra = {}) => out.push({ t, k, h, txt, ...extra });
-  at(s, 'start', 'Alarmierung: Rollwagen laden', `Laut Einsatz-Planer ${R.wagons.map(w => w.n).join(', ')}. Dazu Getränke und Thermobehälter aus der Garage. Ziel: in 20 Minuten abfahrbereit.${R.tk === 'kalt' || R.tk === 'frost' ? ' Wasserkocher anwerfen, Thermobehälter mit heißem Wasser vorwärmen.' : ''}`, { go: 'plan' });
-  at(s + 0.5, 'start', 'Ausgabestelle aufbauen', `Tisch, Ausgabe getrennt von Müll. ${R.tk === 'hitze' || R.tk === 'warm' ? 'Im Schatten aufbauen.' : 'Windgeschützt und möglichst unter Dach.'} Hände waschen oder desinfizieren, Handschuhe an. Heißgetränke ansetzen (Rezeptkarten liegen in den Boxen).`);
+  at(s, 'start', 'Alarmierung: Rollwagen laden', `Laut Einsatz-Planer ${R.wagons.map(w => w.n).join(', ')}. Dazu Getränke und Thermobehälter aus der Garage. Wagen im Fahrzeug mit Gurt sichern. Ziel: in 20 Minuten abfahrbereit.${R.tk === 'kalt' || R.tk === 'frost' ? ' Wasserkocher anwerfen, Thermobehälter mit heißem Wasser vorwärmen.' : ''}`, { go: 'plan' });
+  at(s + 0.5, 'start', 'Ausgabestelle aufbauen', `Tisch, Ausgabe getrennt von Müll. ${R.tk === 'hitze' || R.tk === 'warm' ? 'Im Schatten aufbauen.' : 'Windgeschützt und möglichst unter Dach.'} Hände waschen oder desinfizieren, Handschuhe an. Heißgetränke ansetzen (Rezeptkarten liegen in den Boxen). Nur Trinkwasser, je Stromkreis nur ein Heizgerät, Kabeltrommel ganz abrollen. Ein Wasserkocher schafft ca. 20 l pro Stunde.`);
   at(s + 0.75, 'info', 'Lage melden', 'Kurz an die Einsatzleitung: Verpflegung steht, wie viele Personen, wo die Ausgabe ist.');
   for (let t = s + 2; t < e - 0.5; t += 2) at(t, 'loop', 'Runde machen', 'Getränke nachfüllen, Thermobehälter prüfen (heiß halten), Müll leeren, Bestand im Blick: was geht zur Neige?');
+  for (let t = s + 4.5; t < e - 0.5; t += 4) at(t, 'loop', 'Kaffee frisch ansetzen', 'Kaffee steht seit etwa 4 Stunden: Reste weggießen, Thermobehälter ausspülen, frisch ansetzen.');
   const meals = []; for (let day = 0; day * 24 < e; day++) [[7.5, 'Frühstück'], [12.5, 'Mittag'], [18.5, 'Abend'], [2, 'Nacht']].forEach(([t0, n]) => { const t = t0 + day * 24; if (t > s + 1.5 && t < e - 0.25 && (n !== 'Nacht' || R.H >= 8)) meals.push([t, n]); });
   meals.forEach(([t, n]) => {
     const opts = vpMealOpts(n, R.tk), typ = opts[0]?.[1]?.[0]?.[3], src = vpSrc().filter(x => x.typ === typ), vl = src.length ? Math.min(...src.map(x => Number(x.vl) || 0)) : 0;
@@ -1936,6 +1889,7 @@ function vpHilfeInto(el) {
     el.innerHTML = `<div class="card pad vhh"><div><span class="hint">Einsatz aus „Einsatz planen“</span><h3 style="margin:2px 0">${esc(o.why || 'Einsatz')} · ${R.P} Personen · ${fmt(o.d)} ab ${esc(o.t)} Uhr · ${R.H} Std.</h3>
         <span>${w ? `${Math.round(w.min)} bis ${Math.round(w.max)} °C, ${wxText(w.code)}` : WXK[R.tk][0]} · ${R.st.map(x => ({ 'Stufe 1': 'EGB 1', 'Stufe 2': 'EGB 2', 'Stufe 3': 'Kalt/Warm' })[x]).join(' + ')}</span></div>
         <button id="vhEdit">Eckdaten ändern</button></div>
+      ${!next && T.list.length && nowT > T.list.at(-1).t ? `<div class="card vnext done"><span class="hint">Einsatz vorbei</span><h3>Alles abgearbeitet oder Zeit abgelaufen</h3><p>Für einen neuen Einsatz oben „Eckdaten ändern“.</p></div>` : ''}
       ${next ? `<div class="card vnext"><span class="hint">${nowT >= T.list[0].t && nowT <= R.H + hh + 1 ? 'Als Nächstes' : 'Erster Schritt'} · ${when(next.t)} Uhr</span><h3>${esc(next.h)}</h3><p>${esc(next.txt)}</p></div>` : ''}
       <div class="vhgrid"><section class="card"><div class="pad" style="padding-bottom:6px"><h3 style="margin:0">Ablauf</h3><span class="hint">Abhaken, was erledigt ist. Wird auf diesem Gerät gemerkt.</span></div>
         ${T.list.map((x, i) => `<label class="vstep ${x.k} ${dn[i] ? 'done' : ''} ${x === next ? 'now' : ''}"><input type="checkbox" class="chk" data-st="${i}" ${dn[i] ? 'checked' : ''}><span class="vtm">${when(x.t)}</span><span class="vtx"><b>${esc(x.h)}</b><small>${esc(x.txt)}</small>${x.go ? `<a href="#" data-go2="${x.go}">${x.go === 'plan' ? 'Zum Einsatz-Planer' : 'Zur Kontrollliste'}</a>` : ''}</span></label>`).join('')}</section>
@@ -1980,9 +1934,12 @@ const rgOn = d => d.seen && Date.now() - Date.parse(d.seen) < 12 * 6e4;
 const rgTime = s => { const d = new Date(s); return isNaN(d) ? '' : (d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' ') + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
 const rgPill = b => { const t = rgTag(b); return !t ? '' : t.in === false ? `<span class="vps rgo">draußen seit ${rgTime(t.since)}</span>` : t.in === true ? '<span class="vps rgi">im Regal</span>' : ''; };
 const rgLink = b => (str(settings.appUrl).trim() || location.origin + location.pathname).replace(/#.*$/, '') + '#k-' + b.id;
-function rgAssign(tag, boxId) {
-  const old = S.regal.filter(r => r.art === 'tag' && r.box === boxId && r.tag !== tag); old.forEach(r => del('regal', r.id));
-  const ts = new Date().toISOString(); upsert('regal', { id: 't-' + tag, art: 'tag', tag, box: boxId, cal: ts, in: null, since: ts }, 0);
+let rgAll = innerWidth > 800;              // Liste aller Tags aufgeklappt? Auf dem Handy erst auf Wunsch
+async function rgAssign(tag, boxId) {
+  const isOld = r => r.art === 'tag' && r.box === boxId && r.tag !== tag;
+  for (const r of S.regal.filter(isOld)) await del('regal', r.id);
+  if (S.regal.some(isOld)) return false;                  // Rolle darf nicht löschen: nie zwei Tags an einer Box
+  const ts = new Date().toISOString(); upsert('regal', { id: 't-' + tag, art: 'tag', tag, box: boxId, cal: ts, in: null, since: ts }, 0); return true;
 }
 function rgInto(el) {
   const ed = can('vp'), adm = window.APPAUTH?.role === 'admin', D = rgDevs(), boxes = vpBoxes(), out = boxes.filter(rgOut), no = boxes.filter(b => !rgTag(b));
@@ -1994,12 +1951,14 @@ function rgInto(el) {
       <label class="inl">Als benutzt melden nach <select data-rk="${esc(d.id)}" ${ed ? '' : 'disabled'}>${[...new Set([5, 10, 20, 30, 60, Number(d.karenz) || 10])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === (Number(d.karenz) || 10) ? 'selected' : ''}>${n} min</option>`).join('')}</select></label>
       ${adm ? `<button class="s" data-rx="${esc(d.id)}">Entfernen</button>` : ''}</div>`).join('')}
     <div class="row" style="margin:0">${adm ? `<button class="${D.length ? '' : 'p'}" id="rgNew">Terminal anlegen</button>` : ''}<button id="rgQr" ${boxes.length ? '' : 'disabled'}>QR-Etiketten für alle Boxen drucken</button>${window.APPAUTH?.role && !['neu', 'lesen'].includes(APPAUTH.role) ? '<button id="rgPin">Meine PIN fürs Terminal</button>' : ''}<button id="rgLog">Verlauf</button></div></div>
-      <section class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Funk-Tags</h3><p class="hint" style="margin:4px 0 0">${boxes.length - no.length} von ${boxes.length} Boxen haben einen Tag.${weak.length ? ` <b style="color:var(--red)">Batterie wechseln: ${weak.map(b => esc(b.nr)).join(', ')}</b>` : ''}</p></div>
+      <section class="card"><div class="pad" style="padding-bottom:4px"><h3 style="margin:0">Funk-Tags</h3><p class="hint" style="margin:4px 0 0">${boxes.length - no.length} von ${boxes.length} Boxen haben einen Tag.${weak.length ? ` <b style="color:var(--redt)">Batterie wechseln: ${weak.map(b => esc(b.nr)).join(', ')}</b>` : ''}</p></div>
         ${neu.map(n => `<div class="li"><div class="t" style="white-space:normal"><b>Neuer Tag ${esc(n.tag)}</b><small>${n.mv ? 'wird gerade bewegt · ' : ''}Signal ${Math.round(n.db)} dBm</small></div>${ed ? `<select data-rn="${esc(n.tag)}" aria-label="Box für Tag ${esc(n.tag)}">${opt}</select>` : ''}</div>`).join('')}
-        ${rgTags().map(t => ({ t, b: boxes.find(b => b.id === t.box) })).sort((a, b) => (a.b?.nr || '').localeCompare(b.b?.nr || '', 'de', { numeric: true })).map(({ t, b }) => `<div class="li"><div class="t"><b>${b ? esc(b.nr) + ' · ' + esc(b.title) : 'Box gelöscht'}</b><small>Tag ${esc(t.tag)}${t.bat ? ` · ${String(t.bat).replace('.', ',')} V` : ''}${t.in == null ? ' · wartet auf Einlernen' : ''}</small></div>${ed ? `${b ? `<button class="s" data-rc="${esc(t.id)}">Neu einlernen</button>` : ''}<button class="s" data-rd="${esc(t.id)}">Lösen</button>` : ''}</div>`).join('') || (neu.length ? '' : '<p class="hint pad" style="margin:0">Batterie in den Tag einlegen und kurz schütteln. Er erscheint dann hier und am Terminal.</p>')}</section></div>`;
+        ${rgTags().length ? `<details class="rgt" ${rgAll ? 'open' : ''}><summary>Zugeordnete Tags (${rgTags().length})</summary>` : ''}${rgTags().map(t => ({ t, b: boxes.find(b => b.id === t.box) })).sort((a, b) => (a.b?.nr || '').localeCompare(b.b?.nr || '', 'de', { numeric: true })).map(({ t, b }) => `<div class="li"><div class="t"><b>${b ? esc(b.nr) + ' · ' + esc(b.title) : 'Box gelöscht'}</b><small>Tag ${esc(t.tag)}${t.bat ? ` · ${String(t.bat).replace('.', ',')} V` : ''}${t.in == null ? ' · wartet auf Einlernen' : ''}</small></div>${ed ? `${b ? `<button class="s" data-rc="${esc(t.id)}">Neu einlernen</button>` : ''}<button class="s" data-rd="${esc(t.id)}">Lösen</button>` : ''}</div>`).join('') || (neu.length ? '' : '<p class="hint pad" style="margin:0">Batterie in den Tag einlegen und kurz schütteln. Er erscheint dann hier und am Terminal.</p>')}${rgTags().length ? '</details>' : ''}</section></div>`;
+  el.querySelector('.rgt')?.addEventListener('toggle', e => { rgAll = e.target.open; });
+  { const on = document.querySelector('.vsub .on'), n = on?.parentElement; if (n) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2; }   // Reiter am Handy ins Bild holen
   el.querySelectorAll('[data-ro]').forEach(x => x.onclick = () => vpOpen(x.dataset.ro));
   el.querySelectorAll('[data-rk]').forEach(x => x.onchange = () => { const d = S.regal.find(r => r.id === x.dataset.rk); d.karenz = Number(x.value); put('regal', d, 0); toast(`Boxen gelten nach ${d.karenz} Minuten draußen als benutzt.`); });
-  el.querySelectorAll('[data-rn]').forEach(x => x.onchange = () => { if (!x.value) return; const b = S.boxes.find(y => y.id === x.value); rgAssign(x.dataset.rn, b.id); toast(`Tag gehört jetzt zu Box ${b.nr}. Box 1 Minute am Platz stehen lassen.`); render(); });
+  el.querySelectorAll('[data-rn]').forEach(x => x.onchange = async () => { if (!x.value) return; const b = S.boxes.find(y => y.id === x.value); if (await rgAssign(x.dataset.rn, b.id)) toast(`Tag gehört jetzt zu Box ${b.nr}. Box 1 Minute am Platz stehen lassen.`); render(); });
   el.querySelectorAll('[data-rc]').forEach(x => x.onclick = () => { const t = S.regal.find(r => r.id === x.dataset.rc); Object.assign(t, { cal: new Date().toISOString(), in: null }); put('regal', t, 0); toast('Box 1 Minute am Platz stehen lassen, dann ist sie eingelernt.'); render(); });
   el.querySelectorAll('[data-rd]').forEach(x => x.onclick = async () => { if (await ask('Tag von der Box lösen? Er kann danach neu zugeordnet werden.')) { await del('regal', x.dataset.rd); render(); } });
   el.querySelectorAll('[data-rx]').forEach(x => x.onclick = async () => { if (!await ask('Terminal entfernen? Sein Schlüssel wird sofort ungültig. Die Zuordnung der Tags bleibt.')) return;
@@ -2019,7 +1978,7 @@ async function rgPinDlg() {
       ${adm ? `<h3>PIN und NFC-Karte einer Person löschen</h3><div class="row"><select id="rpM"><option value="">Person wählen …</option>${M.map(m => `<option value="${esc(m.user_id)}">${esc(m.name)}</option>`).join('')}</select><button id="rpD">Löschen</button></div>` : ''}</div>
     <div class="ft"><span class="sp"></span><button class="p" id="rpOk">PIN speichern</button></div>`;
   $('rpX').onclick = () => d.close();
-  const err = t => { $('rpE').textContent = t; $('rpE').style.color = 'var(--red)'; };
+  const err = t => { $('rpE').textContent = t; $('rpE').style.color = 'var(--redt)'; };
   $('rpOk').onclick = async () => {
     const a = $('rpA').value; if (!/^\d{4,8}$/.test(a)) return err('Die PIN braucht 4 bis 8 Ziffern.'); if (a !== $('rpB').value) return err('Die beiden Eingaben sind verschieden.');
     const { error } = await APPAUTH.sb.rpc('regal_pin', { p_pin: a }); if (error) return err(rgErr(error)); d.close(); toast('PIN gespeichert. Sie gilt am Terminal in etwa einer Minute.');
@@ -3869,7 +3828,7 @@ function vSet() { setTimeout(() => rolesInto($('rolesCard')), 0);
       </div>
       <div class="stackc">
         <div class="card pad"><h3>Sicherung</h3>
-          <p class="hint">Alles wird automatisch gespeichert. Eine Sicherung als Datei schadet trotzdem nicht, z. B. vor größeren Änderungen.</p>
+          <p class="hint">Alles wird automatisch auf dem Server gespeichert. Der kostenlose Server macht aber keine eigenen Sicherungen. Deshalb bitte etwa einmal im Monat eine Sicherung herunterladen und z. B. im Vereins-Laufwerk ablegen.</p>${(() => { const l = localStorage.getItem('kv_lastBak'), d = l ? Math.floor((Date.now() - new Date(l)) / 864e5) : null; return `<p class="pill ${d == null || d > 30 ? 'soon' : 'ok'}" id="sBakAge" style="margin:0 0 10px">${d == null ? 'Auf diesem Gerät noch nie gesichert' : d === 0 ? 'Heute gesichert' : `Zuletzt gesichert vor ${d} ${d === 1 ? 'Tag' : 'Tagen'}`}</p>`; })()}
           <div class="row"><button id="sBak">Sicherung herunterladen</button><button id="sLoad">Sicherung laden</button></div>
           <p class="hint" style="margin-top:14px">${S.vehicles.length} Fahrzeuge · ${S.items.filter(i => kindOf(i) === 'g').length} Geräte · ${S.items.filter(i => kindOf(i) === 'r').length} Funkgeräte · ${S.items.filter(i => kindOf(i) === 'm').length} Materialposten · ${S.boxes.length} Kisten</p></div>
         <div class="card pad"><h3>Kistenbeschriftung</h3><p class="hint">Alle Kisten, auch ohne Fahrzeug. Sonst findest du sie auf der jeweiligen Fahrzeugseite.</p><a class="btn" href="#kisten">Kistenbeschriftung öffnen</a></div>
@@ -3878,7 +3837,7 @@ function vSet() { setTimeout(() => rolesInto($('rolesCard')), 0);
   const s = (id, k, num) => $(id).oninput = e => { settings[k] = num ? Math.max(0, Number(e.target.value) || 0) : e.target.value; saveSettings(); };
   s('sOrg', 'org'); s('sW', 'warnDays', 1); s('sE', 'expDays', 1); s('sV', 'vpDays', 1); s('sI', 'inspector'); s('sM', 'mailTo'); s('sUnit', 'unit'); s('sUrl', 'appUrl');
   $('sCross').onchange = e => { settings.cross = e.target.checked; saveSettings(); };
-  $('sBak').onclick = () => saveFile(`materialwirtschaft_${today()}.json`, JSON.stringify({ settings, ...S }, null, 2));
+  $('sBak').onclick = () => { saveFile(`materialwirtschaft_${today()}.json`, JSON.stringify({ settings, ...S }, null, 2)); try { localStorage.setItem('kv_lastBak', new Date().toISOString()); } catch (_) {} const p = $('sBakAge'); if (p) { p.className = 'pill ok'; p.textContent = 'Heute gesichert'; } };
   $('sLoad').onclick = () => $('fLoad').click();
 }
 $('fCsv').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) importForm(await f.text()); };
@@ -4178,7 +4137,7 @@ function withSave(fn) { pdfMode = 'save'; try { fn(); } finally { pdfMode = 'pre
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 let pdfjsP = null;
 function pdfjs() {
-  const B = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  const B = 'vendor/';
   return pdfjsP ||= loadScript(B + 'pdf.min.js').then(() => loadScript(B + 'pdf.worker.min.js')).then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = B + 'pdf.worker.min.js'; return window.pdfjsLib; });
 }
 async function previewPdf(name, blob) {
@@ -4354,7 +4313,7 @@ function startSync() {
       if (col === 'vehicles') syncSpots();
       if (col === 'vehicles' && view !== 'fahrzeug' && location.hash.startsWith('#fz-')) route(); else refresh();
     }, err => { clearTimeout(tm);
-      if (/permission|denied|forbidden|unauth/i.test(String(err?.code || err?.message || err))) { if (!noAccess) { noAccess = true; S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], services: [], regal: [] }; $('store').textContent = ''; if (view !== 'melden') location.hash = 'melden'; else render(); } return; }
+      if (/permission|denied|forbidden|unauth/i.test(String(err?.code || err?.message || err))) { if (!noAccess) { noAccess = true; S = { boxes: [], items: [], vehicles: [], protocols: [], templates: [], reports: [], retired: [], recipes: [], missions: [], regal: [] }; $('store').textContent = ''; if (view !== 'melden') location.hash = 'melden'; else render(); } return; }
       $('store').textContent = 'Speicher nicht erreichbar, Änderungen bleiben im Browser'; });
   }
   db.doc('settings/main').onSnapshot(s => {

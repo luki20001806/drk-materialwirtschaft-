@@ -1,0 +1,119 @@
+/* ===== Ruhiges, klares Erscheinungsbild (Dez. 2026) =====
+   Systemschrift, viel Luft, weiche Karten ohne harte Rahmen, wenige Farben.
+   DRK-Rot nur für Marke, Hauptaktion, Warnungen und Einsätze. Hell und dunkel. */
+:root{
+  --bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);
+  --mute:light-dark(#6e6e73,#98989d);--line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.12));
+  --fill:light-dark(rgba(118,118,128,.10),rgba(118,118,128,.24));--fill2:light-dark(rgba(118,118,128,.16),rgba(118,118,128,.32));
+  --soft:light-dark(#fff1f1,#2c1515);--red:#e60005;--redh:#c50004;--redt:light-dark(#e60005,#ff453a);
+  --sh:light-dark(0 1px 2px rgba(0,0,0,.04),0 0 0 transparent);--sh2:light-dark(0 2px 8px rgba(0,0,0,.05),0 0 0 transparent);
+  --glass:light-dark(rgba(255,255,255,.985),rgba(28,28,30,.985));
+  --ok:light-dark(#1d7d3a,#30d158);--okb:light-dark(#e8f5ec,#0f2e19);--warn:light-dark(#9a5b00,#ffd60a);--warnb:light-dark(#fff4dc,#332a05);
+  --bad:light-dark(#c50004,#ff6961);--badb:light-dark(#fdeaea,#3a1414);--info:light-dark(#0a5bb5,#64a8ff);--infob:light-dark(#e8f1fc,#0e2440);
+  --r:14px;--rs:10px;
+}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+h1,h2,h3,h4,.tile b{letter-spacing:-.02em}
+h2{font-size:30px;font-weight:700;margin:8px 0 20px}
+h3{font-size:18px;font-weight:600}
+b,strong{font-weight:600}
+
+/* Kopfzeile: hell, durchscheinend, feine Linie statt rotem Balken */
+header{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)!important}
+.top{padding-top:12px}
+.brand .org{color:var(--redt);font-size:22px;font-weight:700;letter-spacing:-.02em;border-right-color:var(--line)}
+.brand h1{font-size:17px;font-weight:600;color:var(--ink)}
+#nav{gap:4px;padding:8px 14px 0}
+#nav a{font-weight:500;font-size:15px;color:var(--mute);padding:9px 12px 11px;border-bottom-width:2px;margin-bottom:-1px;transition:color .15s}
+#nav a:hover{color:var(--ink)}
+#nav a.on{color:var(--ink);border-color:var(--ink)}
+#nav a .c{font-weight:600}
+#nav a.ops{background:var(--red);color:#fff;border-radius:10px;margin:0 0 6px auto;padding:7px 16px;border:0;font-weight:600;align-self:center}
+#nav a.ops.on{background:var(--redh);color:#fff;box-shadow:0 0 0 3px light-dark(rgba(230,0,5,.18),rgba(230,0,5,.35))}
+main{padding:24px 22px 40px}
+
+/* Karten */
+.card{border:0;border-radius:var(--r);box-shadow:var(--sh),0 0 0 1px var(--line)}
+.pad{padding:18px 20px}
+.li,.item,.month{border-top-color:var(--line)}
+.li.click:hover,.item:hover,tbody tr[data-it]:hover{background:var(--fill)}
+.item.on{background:var(--fill);box-shadow:inset 3px 0 var(--red)}
+.month{background:transparent;font-size:13px;font-weight:600;letter-spacing:.01em}
+.tile{border-radius:var(--r)}
+.tile b{font-weight:700}
+
+/* Schaltflächen: ruhige Flächen, keine Rahmen */
+button,.btn{border:0;background:var(--fill);border-radius:var(--rs);font-weight:500;transition:background .15s,opacity .15s}
+button:hover,.btn:hover{background:var(--fill2)}
+button.p,.btn.p{background:var(--red);color:#fff;font-weight:600}
+button.p:hover,.btn.p:hover{background:var(--redh)}
+button.d{color:var(--bad)}
+button.s{border-radius:8px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#nav a:focus-visible,a:focus-visible{outline:3px solid light-dark(rgba(0,113,227,.45),rgba(100,168,255,.6));outline-offset:2px}
+.chip{background:var(--fill);border:0}
+.chip.on{background:var(--ink);color:var(--card)}
+
+/* Eingabefelder */
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=search],input[type=email],input[type=password],input[type=tel],input[type=url],select,textarea{border:1px solid var(--line);border-radius:var(--rs);background:var(--card);padding:10px 12px}
+label,.lb{font-weight:600;font-size:13px;letter-spacing:.005em}
+.chk,input[type=checkbox],input[type=radio]{accent-color:var(--red)}
+
+/* Reiter innerhalb der Seiten als Segment-Schalter */
+.subnav,.optabs{display:inline-flex;gap:2px;padding:3px;background:var(--fill);border:0;border-radius:11px;margin:0 0 18px;max-width:100%;overflow-x:auto}
+.subnav button,.optabs button{border:0!important;border-radius:8px;margin:0;padding:6px 14px;min-height:34px;font-weight:500;font-size:14px;color:var(--ink);background:transparent}
+.subnav button.on,.optabs button.on{background:light-dark(#fff,#636366);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+.seg{background:var(--fill);border-radius:10px;padding:2px;gap:2px}
+.seg button{border:0;border-radius:8px!important;margin:0!important;background:transparent}
+.seg button.on{background:var(--ok);color:#fff}.seg button.bad.on{background:var(--red)}
+
+/* Verpflegung: drei Bereiche als ruhige Kacheln */
+.varea button{border:0;box-shadow:0 0 0 1px var(--line);border-radius:var(--r);background:var(--card)}
+.varea button.on{border:0;padding:12px 16px;box-shadow:0 0 0 2px var(--red)}
+.varea button.on b{color:var(--ink)}
+
+/* Kennzeichen */
+.pill{font-weight:600;border-radius:999px;padding:2px 10px}
+
+/* Dialoge, Meldungen */
+dialog{border:0;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+dialog .hd,dialog .ft{border-color:var(--line)}
+#msg{background:light-dark(rgba(29,29,31,.92),rgba(242,242,247,.94));color:light-dark(#fff,#1d1d1f);border-radius:12px;padding:11px 18px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.robar{border:0;border-radius:var(--r)}
+.ubox{border-color:var(--line);border-radius:var(--r)}
+
+/* Handy */
+@media(max-width:700px){
+  header{border-bottom:1px solid var(--line)!important}
+  main{padding:16px 14px 28px}
+  h2{font-size:28px;margin:4px 0 14px}
+  .brand .org{font-size:20px}
+  #bnav{background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)!important;box-shadow:none!important}
+  #bnav a,#bnav button{font-weight:500!important;font-size:10.5px!important;letter-spacing:-.01em;min-width:0;white-space:nowrap;justify-content:flex-start!important;padding-top:8px!important}
+  #bnav a.ops.on{background:transparent!important}
+  #bsheet .bs{border-radius:18px 18px 0 0}
+  #bsheet a{font-weight:500}
+  dialog{border-radius:0;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* In Listen nur getönte Aktionsknöpfe, damit nicht jede Zeile rot leuchtet */
+.li button.p,.item button.p,tbody button.p,.urow button.p{background:light-dark(#fdeced,#3a1517);color:var(--redt)}
+.li button.p:hover,.item button.p:hover,tbody button.p:hover,.urow button.p:hover{background:light-dark(#fbdcde,#4a1a1d)}
+main>.lb{background:var(--bg)}
+/* Touch-Geräte: Tippflächen mindestens 44 px hoch (Apple-Richtwert) */
+@media(pointer:coarse){
+  button.s,.btn.s{min-height:44px;padding:6px 12px}
+  .chip{min-height:44px}
+  .subnav button,.optabs button{min-height:40px}
+  a.rr{min-height:44px;display:inline-flex;align-items:center}
+  a.back{display:inline-flex;align-items:center;min-height:44px}
+  button.s[aria-label]{min-width:44px}
+  .chk{width:26px;height:26px}
+}
+/* Rote Schrift im dunklen Modus etwas heller, damit sie gut lesbar bleibt */
+.amp2.r .big,.amp.r .big,.tile.alert b,.d,button.d,.vpage.locked .vhead .f,.mh-over,.sn.has{color:var(--redt)}
+/* Handy: Zeilen mit mehreren Knöpfen umbrechen sauber, Knöpfe stehen gemeinsam unter dem Text */
+@media(max-width:700px){
+  .li:has(> button + button){flex-wrap:wrap}
+  .li:has(> button + button) > .t{flex-basis:100%}
+}

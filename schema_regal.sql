@@ -5,6 +5,7 @@
 -- (Verpflegungsboxen lesen, Bewegungen und Kontrollen melden) und regal_login (PIN prüfen) aufrufen.
 -- Wer am Terminal etwas ändert, meldet sich mit PIN oder NFC-Karte an. Der Name wird hier aus dem
 -- Benutzerkonto gelesen, nicht vom Terminal übernommen.
+-- Verträgt sich mit schema_sicherheit.sql, die Reihenfolge der beiden Skripte ist egal.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -133,6 +134,8 @@ declare
   b jsonb; t jsonb; l jsonb; i int; soll numeric; ist numeric; why text; missing boolean := false; txt text; fehlt text := '';
 begin
   if k in ('check', 'assign', 'claim', 'karte') and who is null then raise exception 'Ohne gültige Anmeldung'; end if;
+  -- Änderungsverlauf der App: die angemeldete Person eintragen, nicht "unbekannt". Gilt nur für dieses Ereignis.
+  perform set_config('request.jwt.claim.sub', case when who is null then '' else v_uid::text end, true);
 
   if k in ('in', 'out', 'used') then
     select data into t from docs where col = 'regal' and id = 't-' || tg for update;
@@ -153,7 +156,7 @@ begin
     select left(data->>'name', 80) into why from docs where col = 'missions' and (data->>'active') = 'true' order by updated_at desc limit 1;
     why := coalesce(nullif(why, ''), nullif(zweck, ''), nullif(t->>'zweck', ''), 'Regal verlassen');
     who := coalesce(who, nullif(t->>'wer', ''));
-    update docs set updated_at = clock_timestamp(), data = b || jsonb_build_object(
+    update docs set updated_at = clock_timestamp(), updated_by = null, data = b || jsonb_build_object(
         'post', jsonb_build_object('why', why, 'd', d, 'by', coalesce(who || ' (Regal)', 'Regal (automatisch)')),
         'ev', coalesce(b->'ev', '[]'::jsonb) || jsonb_build_array(jsonb_build_object('d', d, 'ts', iso, 't', 'Regal verlassen, automatisch auf „Nach Einsatz prüfen“ gesetzt', 'by', coalesce(who, 'Regal'), 'why', why)))
       where col = 'boxes' and id = t->>'box';
@@ -228,6 +231,7 @@ begin
     end if;
     done := done || jsonb_build_array(e->>'eid');
   end loop;
+  perform set_config('request.jwt.claim.sub', '', true);
   delete from regal_events where dev = g.id and ts < now() - interval '60 days';
   delete from regal_log where ts < now() - interval '1 year';
 
@@ -241,6 +245,10 @@ begin
         where col = 'regal' and id = 't-' || kv.key and data->'bat' is distinct from kv.value;
     end loop;
   end if;
+
+  -- Meldungen des Terminals (alle paar Minuten) sollen den Änderungsverlauf der App nicht füllen. Bewegungen stehen in regal_log.
+  if to_regclass('public.docs_history') is not null then
+    execute $q$delete from public.docs_history where col = 'regal' and op = 'update'$q$; end if;
 
   select coalesce(to_char(max(updated_at), 'YYYYMMDDHH24MISSUS'), '') || '-' || count(*) into v_rev from docs
     where (col = 'boxes' and data->>'vp' = 'true') or (col = 'regal' and data->>'art' <> 'geraet') or col = 'missions';

@@ -1,0 +1,7 @@
+/* Lagerregal: Terminal, Funk-Tags, Verlauf (Farben und Formen kommen aus design.css) */
+.rgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rgg .li small{white-space:normal}.rgg .li select{width:auto;max-width:60%}
+.rgd{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rgd>div{flex:1 1 240px}.rgd select{width:auto}
+.vps.rgo{background:var(--warnb);color:var(--warn)}.vps.rgi{background:var(--okb);color:var(--ok)}
+@media(max-width:800px){.rgg{grid-template-columns:minmax(0,1fr)}}
+.rgt summary{padding:12px 20px;min-height:44px;font-weight:600;cursor:pointer;border-top:1px solid var(--line)}#rpA,#rpB{width:100%}
