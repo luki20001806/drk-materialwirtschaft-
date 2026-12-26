@@ -301,6 +301,9 @@ R("  $('sBak').onclick = () => saveFile(`materialwirtschaft_${today()}.json`, JS
 R("  S[col] = S[col].filter(x => x.id !== id); local();\n  if (db) try { await db.doc(k).delete(); } catch (e) { toast('Löschen fehlgeschlagen.'); }",
   "  const old = S[col].find(x => x.id === id); S[col] = S[col].filter(x => x.id !== id); local();\n  if (db) try { await db.doc(k).delete(); } catch (e) { toast(/dürfen nur/.test(e?.message || '') ? e.message : 'Löschen fehlgeschlagen.'); if (old && !S[col].some(x => x.id === id)) { S[col].push(old); local(); render(); } }")
 R('<title>DRK- Materialwirtschaft</title>', '<title>DRK Materialwirtschaft</title>')
+# Neu laden auf einer Seite mit Rechteprüfung (z. B. #einstellungen): erst umleiten, wenn die Rolle feststeht
+R("  if (VIEW_SEE[view] && !VIEW_SEE[view]()) { view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }",
+  "  if (VIEW_SEE[view] && !VIEW_SEE[view]()) { if (!me.ready) { $('main').innerHTML = '<div class=\"empty\">Wird geladen …</div>'; return; } view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }")
 # Erscheinungsbild zuletzt, damit es die älteren Regeln überschreibt
 R('</style>\n</head>', mod('design.css') + '</style>\n</head>')
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf8').write(src); print('fertig:', len(src), 'Zeichen')

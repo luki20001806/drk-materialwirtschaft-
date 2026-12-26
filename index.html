@@ -2491,7 +2491,7 @@ function render() {
     if (a.dataset.v === 'uebersicht') a.innerHTML = 'Übersicht' + (n ? `<span class="c">${n}</span>` : '');
     if (a.dataset.v === 'maengel') a.innerHTML = 'Mängel' + (nd ? `<span class="c">${nd}</span>` : '');
   });
-  if (VIEW_SEE[view] && !VIEW_SEE[view]()) { view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }
+  if (VIEW_SEE[view] && !VIEW_SEE[view]()) { if (!me.ready) { $('main').innerHTML = '<div class="empty">Wird geladen …</div>'; return; } view = 'uebersicht'; try { history.replaceState(null, '', '#uebersicht'); } catch (_) {} }
   vpNav(); { const a = document.querySelector('#nav a[data-v=einsaetze]'), m = curMis(); if (a) a.innerHTML = 'Einsätze' + (m ? '<span class="live">läuft</span>' : ''); }
   ({ uebersicht: vDash, fahrzeuge: vVeh, fahrzeug: vVehPage, geraete: () => vInv('a'), material: () => vInv('a'), verpflegung: vVp, einsaetze: vOps, lagebild: vLagebild,
      pruefungen: vChecks, maengel: vDefects, melden: vMelden, berichte: vRep, einstellungen: vSet, kisten: () => vBoxesPage(null) })[view]();
